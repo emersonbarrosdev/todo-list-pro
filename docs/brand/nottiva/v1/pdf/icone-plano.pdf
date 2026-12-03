@@ -1,0 +1,74 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 75 75] /Resources << /Shading << /Sh1 5 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 538 >>
+stream
+q .75 0 0 -.75 0 75 cm
+q 1 0 0 1 0 0 cm
+0.5451 0.36078 0.96471 rg
+28 3 m
+72 3 l
+85.807 3 97 14.193 97 28 c
+97 72 l
+97 85.807 85.807 97 72 97 c
+28 97 l
+14.193 97 3 85.807 3 72 c
+3 28 l
+3 14.193 14.193 3 28 3 c
+h
+f
+0.96078 0.95294 1 RG 6 w 1 J 1 j
+50 80 m
+34 80 l
+25 80 22 75 22 67 c
+22 30 l
+22 22 27 19 35 19 c
+66 19 l
+78 32 l
+78 40 l
+66 19 m
+66 30 l
+66 32.66667 67.33333 34 70 34 c
+78 34 l
+S
+0.96078 0.95294 1 RG 6 w 1 J 1 j
+34 36 m
+59 36 l
+34 48 m
+58 48 l
+34 60 m
+47 60 l
+S
+0.96078 0.95294 1 RG 8 w 1 J 1 j
+56 66 m
+66 76 l
+82 54 l
+S
+Q
+Q
+endstream
+endobj
+5 0 obj
+<< /ShadingType 2 /ColorSpace /DeviceRGB /Coords [3 3 82.9 97] /Function << /FunctionType 3 /Domain [0 1] /Functions [<< /FunctionType 2 /Domain [0 1] /C0 [0.6549 0.51765 1] /C1 [0.5451 0.36078 0.96471] /N 1 >> << /FunctionType 2 /Domain [0 1] /C0 [0.5451 0.36078 0.96471] /C1 [0.26275 0.06667 0.5451] /N 1 >>] /Bounds [.48] /Encode [0 1 0 1] >> /Extend [true true] >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000243 00000 n 
+0000000831 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1215
+%%EOF
