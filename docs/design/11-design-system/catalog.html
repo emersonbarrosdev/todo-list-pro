@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="purple"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Nottiva — laboratório visual</title><style>
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --nv-bg: #F5F6FA;
+  --nv-surface: #FFFFFF;
+  --nv-raised: #EBEDF4;
+  --nv-text: #242331;
+  --nv-muted: #555568;
+  --nv-border: #D8DAE4;
+  --nv-control: #77788A;
+  --nv-accent: #6940C6;
+  --nv-primary: #6940C6;
+  --nv-hover: #5932AE;
+  --nv-on-primary: #FFFFFF;
+  --nv-focus: #6940C6;
+  --nv-success: #176C48;
+  --nv-info: #1E55A7;
+  --nv-warning: #80510B;
+  --nv-danger: #B42335;
+  --nv-neutral: #555568;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --nv-bg: #111318;
+  --nv-surface: #1D2027;
+  --nv-raised: #292D36;
+  --nv-text: #F5F5F7;
+  --nv-muted: #B9BEC9;
+  --nv-border: #363B46;
+  --nv-control: #858C9C;
+  --nv-accent: #C4AEFF;
+  --nv-primary: #B99AFF;
+  --nv-hover: #C9B2FF;
+  --nv-on-primary: #201136;
+  --nv-focus: #C4AEFF;
+  --nv-success: #72DBA6;
+  --nv-info: #91BAFF;
+  --nv-warning: #F6CF7D;
+  --nv-danger: #FF9CA8;
+  --nv-neutral: #B9BEC9;
+}
+
+[data-theme="purple"] {
+  color-scheme: dark;
+  --nv-bg: #0F0B1A;
+  --nv-surface: #1E1A2E;
+  --nv-raised: #2A2340;
+  --nv-text: #F5F3FF;
+  --nv-muted: #C0B6D3;
+  --nv-border: #443852;
+  --nv-control: #9083A9;
+  --nv-accent: #BFA5FF;
+  --nv-primary: #B49AFF;
+  --nv-hover: #C9B1FF;
+  --nv-on-primary: #201136;
+  --nv-focus: #BFA5FF;
+  --nv-success: #72DBA6;
+  --nv-info: #91BAFF;
+  --nv-warning: #F6CF7D;
+  --nv-danger: #FF9CA8;
+  --nv-neutral: #C0B6D3;
+}
+
+[data-theme="neo"] {
+  color-scheme: dark;
+  --nv-bg: #09171B;
+  --nv-surface: #10282D;
+  --nv-raised: #19393E;
+  --nv-text: #E7FAF7;
+  --nv-muted: #AED2CF;
+  --nv-border: #315350;
+  --nv-control: #7DA9A5;
+  --nv-accent: #5EEAD4;
+  --nv-primary: #5EEAD4;
+  --nv-hover: #99F6E4;
+  --nv-on-primary: #07322D;
+  --nv-focus: #5EEAD4;
+  --nv-success: #8BE5A9;
+  --nv-info: #A0C8FF;
+  --nv-warning: #FFE099;
+  --nv-danger: #FFADB8;
+  --nv-neutral: #AED2CF;
+}
+
+[data-theme="starpulse"] {
+  color-scheme: dark;
+  --nv-bg: #08070E;
+  --nv-surface: #1B1124;
+  --nv-raised: #302039;
+  --nv-text: #FFF2FD;
+  --nv-muted: #D1B8D3;
+  --nv-border: #4D2747;
+  --nv-control: #A286A7;
+  --nv-accent: #FF94D2;
+  --nv-primary: #FF94D2;
+  --nv-hover: #FFB5E1;
+  --nv-on-primary: #3B092A;
+  --nv-focus: #FF94D2;
+  --nv-success: #83E4AD;
+  --nv-info: #A5BDFF;
+  --nv-warning: #F9D381;
+  --nv-danger: #FFADB8;
+  --nv-neutral: #D1B8D3;
+}
+
+:root {
+  --nv-space-0: 0rem;
+  --nv-space-1: 0.25rem;
+  --nv-space-2: 0.5rem;
+  --nv-space-3: 0.75rem;
+  --nv-space-4: 1rem;
+  --nv-space-5: 1.25rem;
+  --nv-space-6: 1.5rem;
+  --nv-space-7: 2rem;
+  --nv-space-8: 2.5rem;
+  --nv-space-9: 3rem;
+  --nv-radius-0: 4px;
+  --nv-radius-1: 6px;
+  --nv-radius-2: 10px;
+  --nv-radius-3: 14px;
+  --nv-radius-4: 18px;
+  --nv-radius-5: 9999px;
+  --nv-font: Inter, system-ui, sans-serif;
+  --nv-code: "JetBrains Mono", ui-monospace, monospace;
+  --nv-fast: 120ms;
+  --nv-normal: 180ms;
+  --nv-overlay: 220ms;
+  --nv-sidebar: 248px;
+  --nv-rail: 64px;
+  --nv-target: 36px;
+  --nv-z-sticky: 10;
+  --nv-z-dropdown: 20;
+  --nv-z-overlay: 40;
+  --nv-z-toast: 50;
+}
+@media (pointer: coarse), (max-width: 767px) { :root { --nv-target: 48px; } }
+@media (prefers-reduced-motion: reduce) { :root { --nv-fast: 0ms; --nv-normal: 0ms; --nv-overlay: 0ms; } }
+[data-motion="off"] { --nv-fast: 0ms; --nv-normal: 0ms; --nv-overlay: 0ms; }
+
+
+* { box-sizing: border-box; }
+body { margin:0; background:var(--nv-bg); color:var(--nv-text); font:400 .875rem/1.5 var(--nv-font); }
+button, input, select, textarea { font:inherit; color:inherit; }
+button, select { cursor:pointer; }
+button:disabled { cursor:not-allowed; opacity:.65; }
+:focus-visible { outline:2px solid var(--nv-focus); outline-offset:3px; }
+a { color:var(--nv-accent); text-underline-offset:3px; }
+h1,h2,h3,p { margin:0; }
+h1 { font-size:1.5rem; line-height:1.25; letter-spacing:-.025em; }
+h2 { font-size:1.125rem; }
+h3 { font-size:.875rem; }
+small,.muted { color:var(--nv-muted); }
+.btn { display:inline-flex; justify-content:center; align-items:center; gap:var(--nv-space-2); min-height:var(--nv-target); padding:0 var(--nv-space-3); border:1px solid var(--nv-control); border-radius:var(--nv-radius-2); background:var(--nv-surface); color:var(--nv-text); font-weight:600; transition:background var(--nv-fast); text-decoration:none; }
+.btn:hover:not(:disabled) { background:var(--nv-raised); }
+.btn.primary { background:var(--nv-primary); color:var(--nv-on-primary); border-color:var(--nv-primary); }
+.btn.primary:hover:not(:disabled) { background:var(--nv-hover); }
+.btn.danger { color:var(--nv-danger); }
+.btn.ghost { border-color:transparent; background:transparent; }
+.icon-btn { min-width:var(--nv-target); padding:0; }
+.field { width:100%; min-height:var(--nv-target); padding:var(--nv-space-2) var(--nv-space-3); border:1px solid var(--nv-control); border-radius:var(--nv-radius-2); background:var(--nv-surface); }
+.field::placeholder { color:var(--nv-muted); }
+.field[aria-invalid="true"] { border-color:var(--nv-danger); }
+.panel { border:1px solid var(--nv-border); border-radius:var(--nv-radius-3); background:var(--nv-surface); padding:var(--nv-space-4); min-width:0; }
+.pill { display:inline-flex; align-items:center; gap:6px; padding:2px 8px; border:1px solid currentColor; border-radius:var(--nv-radius-5); font-size:.75rem; font-weight:600; color:var(--nv-neutral); }
+.success { color:var(--nv-success); } .info { color:var(--nv-info); } .warning { color:var(--nv-warning); } .danger-text { color:var(--nv-danger); }
+.skeleton { min-height:12px; border-radius:var(--nv-radius-1); background:var(--nv-raised); }
+[hidden] { display:none!important; }
+dialog { background:var(--nv-surface); color:var(--nv-text); border:1px solid var(--nv-control); border-radius:var(--nv-radius-3); padding:24px; width:min(440px,calc(100% - 32px)); max-height:90dvh; overflow:auto; }
+dialog::backdrop { background:rgba(0,0,0,.62); }
+.toast { position:fixed; z-index:var(--nv-z-toast); inset:auto 16px max(16px,env(safe-area-inset-bottom)) auto; background:var(--nv-surface); border:1px solid var(--nv-control); border-radius:var(--nv-radius-2); padding:12px; max-width:min(380px,calc(100% - 32px)); }
+
+.shell{display:grid;grid-template-columns:var(--nv-sidebar) minmax(0,1fr);min-height:100dvh}.sidebar{padding:20px 14px;border-right:1px solid var(--nv-border);background:var(--nv-surface);display:flex;flex-direction:column;gap:16px}.brand{display:flex;align-items:center;gap:10px;font-size:1.3rem;font-weight:700;letter-spacing:-.035em}.brand svg{width:36px;height:36px;flex:none}.nav{display:grid;gap:4px}.nav button{justify-content:flex-start}.nav button[aria-pressed=true]{background:var(--nv-raised);color:var(--nv-accent);border-color:var(--nv-control)}.sidebar footer{margin-top:auto}.main{min-width:0;padding:24px clamp(16px,3vw,36px);display:grid;align-content:start;gap:20px}.top,.toolbar,.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.top{justify-content:space-between}.top .field{width:auto;max-width:100%}.heading{display:grid;gap:5px}.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.column{min-width:0;background:var(--nv-raised);border-radius:14px;padding:10px;display:grid;align-content:start;gap:10px}.colhead{display:flex;align-items:center;gap:8px;justify-content:space-between}.task{display:grid;gap:10px;padding:12px;overflow-wrap:anywhere}.task .btn{justify-content:flex-start}.note-layout{display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,2fr);gap:12px}.note-layout textarea{min-height:240px;resize:vertical;line-height:1.65}.catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stack{display:grid;gap:10px}.mobile-menu{display:none}.skip{position:absolute;left:8px;top:8px;transform:translateY(-200%);background:var(--nv-surface);padding:8px;z-index:99}.skip:focus{transform:none}.shell.collapsed{grid-template-columns:var(--nv-rail) minmax(0,1fr)}.collapsed .sidebar .brand b,.collapsed .sidebar .nav-label,.collapsed .sidebar footer,.collapsed .sidebar .section-label{display:none}.collapsed .sidebar{padding:12px 8px}.collapsed .sidebar .btn{justify-content:center}.list .board{grid-template-columns:1fr}.list .column{background:transparent;border:1px solid var(--nv-border)}.list .task{grid-template-columns:minmax(0,1fr) auto;align-items:center}.list .task .meta{grid-column:1/-1}
+@media(max-width:1199px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:767px){.shell,.shell.collapsed{grid-template-columns:1fr}.sidebar{display:none;border-right:0;border-bottom:1px solid var(--nv-border)}.sidebar.open{display:flex}.mobile-menu{display:inline-flex}.desktop-menu{display:none}.main{padding:16px; padding-bottom:calc(16px + env(safe-area-inset-bottom));gap:16px}.board,.note-layout,.catalog{grid-template-columns:1fr}.list .task{grid-template-columns:1fr}.top{align-items:flex-start}.top .field{max-width:180px}.heading h1{font-size:1.25rem}}
+</style></head><body><a href="#main" class="skip">Ir ao conteúdo</a>
+<div class="shell" id="shell"><aside class="sidebar" id="sidebar" aria-label="Menu principal"><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><title>Nottiva - Suas ideias em ação</title><defs><linearGradient id="purple" x1="0" y1="0" x2="0.85" y2="1"><stop stop-color="#A784FF"/><stop offset=".48" stop-color="#8B5CF6"/><stop offset="1" stop-color="#43118B"/></linearGradient></defs><g transform="translate(0 0) scale(1 1)"><rect x="3" y="3" width="94" height="94" rx="25" fill="url(#purple)"/><path d="M50 80 H34 C25 80 22 75 22 67 V30 C22 22 27 19 35 19 H66 L78 32 V40 M66 19 V30 Q66 34 70 34 H78" fill="none" stroke="#F5F3FF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 36 H59 M34 48 H58 M34 60 H47" fill="none" stroke="#F5F3FF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M56 66 L66 76 L82 54" fill="none" stroke="#D39AFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g></svg><b>Nottiva<span style="color:var(--nv-accent)">.</span></b></div><button class="btn primary" id="new" aria-label="Nova tarefa">＋ <span class="nav-label">Nova tarefa</span></button><nav class="nav" aria-label="Espaço de trabalho"><button class="btn ghost" data-view="board" aria-pressed="true" aria-label="Tarefas">▦ <span class="nav-label">Tarefas</span></button><button class="btn ghost" data-view="notes" aria-pressed="false" aria-label="Notas">▤ <span class="nav-label">Notas</span></button><button class="btn ghost" data-view="catalog" aria-pressed="false" aria-label="Componentes">◇ <span class="nav-label">Componentes</span></button></nav><div class="section-label muted">PROJETOS · EXEMPLOS</div><div class="section-label">○ Site do cliente<br>○ Estudos</div><footer><small>Laboratório visual · dados fictícios</small></footer></aside>
+<main id="main" class="main" tabindex="-1"><header class="top"><div class="actions"><button id="mobileMenu" class="btn icon-btn mobile-menu" aria-expanded="false" aria-controls="sidebar" aria-label="Abrir menu">☰</button><button id="collapse" class="btn icon-btn desktop-menu" aria-label="Recolher menu" aria-expanded="true" aria-controls="sidebar">☰</button><span class="muted">Meu espaço</span></div><div class="actions"><label for="theme" class="muted">Tema</label><select class="field" id="theme"><option value="light">Claro</option><option value="dark">Dark</option><option value="purple" selected>Nottiva Purple · PRO</option><option value="neo">Neo · PRO</option><option value="starpulse">StarPulse · PRO</option></select></div></header>
+<section id="boardView" class="stack" aria-label="Tarefas"><div class="heading"><h1>Minhas tarefas</h1><p class="muted">Organize suas ideias e tarefas sem complicação.</p></div><div class="toolbar"><button class="btn" id="toggleList" aria-pressed="false">Visualizar em lista</button><button class="btn" id="demoLoading">Simular carregamento</button><span class="pill success">✓ Sincronizado (exemplo)</span></div><div id="loading" class="panel stack" hidden aria-busy="true"><span>Carregando tarefas (simulação)</span><div class="skeleton" style="width:60%"></div><div class="skeleton" style="height:70px"></div></div><div id="board" class="board"></div></section>
+<section id="notesView" class="stack" hidden aria-label="Notas"><div class="heading"><h1>Minhas notas</h1><p class="muted">Uma ideia hoje, uma ação amanhã.</p></div><div class="note-layout"><div class="panel stack"><h2>Notas</h2><p>▤ Planejamento semanal</p><small>Vinculada a Revisar proposta</small></div><div class="panel stack"><label for="noteTitle">Título</label><input class="field" id="noteTitle" value="Planejamento semanal"><label for="noteBody">Conteúdo de exemplo</label><textarea id="noteBody" class="field">Revisar a proposta do cliente.&#10;Preparar os próximos passos.&#10;&#10;Conferir as tarefas da semana.</textarea><div class="actions"><span id="saveState" class="muted" role="status">Exemplo sem persistência</span><button class="btn primary" id="saveNote">Simular salvar</button></div></div></div></section>
+<section id="catalogView" class="stack" hidden aria-label="Catálogo de componentes"><div class="heading"><h1>Componentes e estados</h1><p class="muted">Amostras de comportamento e aparência.</p></div><div class="catalog"><article class="panel stack"><h2>Botões</h2><div class="actions"><button class="btn primary" data-toast="Ação primária simulada">Salvar</button><button class="btn" data-toast="Ação secundária simulada">Cancelar</button><button class="btn" disabled>Indisponível</button><button class="btn danger" id="deleteDemo">Excluir</button></div></article><article class="panel stack"><h2>Formulário</h2><label for="inputExample">Nome</label><input id="inputExample" class="field" placeholder="Digite o nome"><label for="invalidExample">Título obrigatório</label><input id="invalidExample" class="field" aria-invalid="true" aria-describedby="fieldError"><small id="fieldError" class="danger-text">Informe um título.</small></article><article class="panel stack"><h2>Estados</h2><div class="actions"><span class="pill">A fazer</span><span class="pill info">Em andamento</span><span class="pill warning">Em revisão</span><span class="pill success">Concluído</span><span class="pill danger-text">! Impedida</span></div><div class="skeleton" style="width:65%"></div><div class="skeleton" style="height:45px"></div></article><article class="panel stack"><h2>Vazio e erro</h2><p>Nenhuma nota encontrada.</p><button class="btn" data-toast="Criação simulada">Criar nota</button><p class="danger-text">Não foi possível carregar as tarefas.</p><button class="btn" data-toast="Nova tentativa simulada">Tentar novamente</button></article><article class="panel stack"><h2>Código</h2><pre style="font: .875rem/1.6 var(--nv-code);white-space:pre-wrap;overflow-wrap:anywhere">const task = { status: 'todo' };</pre><small>Amostra com fonte de fallback; nenhum código é executado.</small></article><article class="panel stack"><h2>Movimento</h2><label><input id="motion" type="checkbox"> Desativar transições</label><small>O sistema respeita também prefers-reduced-motion.</small></article></div></section></main></div>
+<dialog id="dialog" aria-labelledby="dialogTitle"><form method="dialog" class="stack" id="dialogForm"><h2 id="dialogTitle">Nova tarefa</h2><label id="dialogLabel" for="taskTitle">Título</label><input id="taskTitle" class="field" maxlength="150"><p id="dialogCopy" hidden>Esta ação é apenas uma demonstração. Nenhum dado real será excluído.</p><div class="actions"><button class="btn" value="cancel">Cancelar</button><button class="btn primary" id="dialogConfirm" value="confirm">Confirmar</button></div></form></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script>
+const $=id=>document.getElementById(id);
+const statuses=[["A fazer",""],["Em andamento","info"],["Em revisão","warning"],["Concluído","success"]];
+const tasks=[{title:"Revisar proposta do cliente",project:"Site do cliente",status:0,note:true,blocked:false},{title:"Estudar arquitetura offline",project:"Estudos",status:1,note:true,blocked:false},{title:"Validar materiais da entrega",project:"Site do cliente",status:2,note:false,blocked:true},{title:"Organizar prioridades da semana",project:"Pessoal",status:3,note:false,blocked:false}];
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function draw(focusTask){const b=$("board");b.replaceChildren();statuses.forEach(([name,color],i)=>{const col=el("section","column");const head=el("div","colhead");head.append(el("h3",color,name),el("small","muted",String(tasks.filter(t=>t.status===i).length)));col.append(head);tasks.forEach((t,j)=>{if(t.status!==i)return;const card=el("article","panel task");card.append(el("strong","",t.title),el("small","muted",t.project));const meta=el("div","meta actions");if(t.note)meta.append(el("span","pill","1 nota"));if(t.blocked)meta.append(el("span","pill danger-text","! Impedida"));card.append(meta);if(i<3){const next=el("button","btn","Avançar →");next.dataset.task=String(j);next.setAttribute("aria-label","Avançar "+t.title);next.onclick=()=>{t.status++;draw(j);toast("Tarefa movida nesta demonstração.")};card.append(next)}else{const done=el("span","success","✓ Concluída");done.tabIndex=-1;done.dataset.task=String(j);card.append(done)}col.append(card)});if(!tasks.some(t=>t.status===i))col.append(el("small","muted","Nenhuma tarefa."));b.append(col)});if(focusTask!==undefined)b.querySelector('[data-task="'+focusTask+'"]')?.focus()}
+let timer;function toast(s){clearTimeout(timer);$("toast").hidden=false;$("toast").textContent=s;timer=setTimeout(()=>$("toast").hidden=true,4000)}
+function view(v){for(const n of ["board","notes","catalog"])$(n+"View").hidden=n!==v;document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===v)));$("sidebar").classList.remove("open");$("mobileMenu").setAttribute("aria-expanded","false");$("main").focus()}
+document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>view(b.dataset.view));
+$("theme").onchange=e=>document.documentElement.dataset.theme=e.target.value;
+$("collapse").onclick=()=>{const c=$("shell").classList.toggle("collapsed");$("collapse").setAttribute("aria-expanded",String(!c));$("collapse").setAttribute("aria-label",c?"Expandir menu":"Recolher menu")};
+$("mobileMenu").onclick=()=>{const o=$("sidebar").classList.toggle("open");$("mobileMenu").setAttribute("aria-expanded",String(o));$("mobileMenu").setAttribute("aria-label",o?"Fechar menu":"Abrir menu")};
+$("toggleList").onclick=()=>{const l=$("boardView").classList.toggle("list");$("toggleList").setAttribute("aria-pressed",String(l));$("toggleList").textContent=l?"Visualizar em quadro":"Visualizar em lista"};
+$("demoLoading").onclick=()=>{$("loading").hidden=false;$("board").hidden=true;$("demoLoading").disabled=true;setTimeout(()=>{$("loading").hidden=true;$("board").hidden=false;$("demoLoading").disabled=false;toast("Carregamento simulado concluído.")},800)};
+$("motion").onchange=e=>document.documentElement.dataset.motion=e.target.checked?"off":"on";
+for(const id of ["noteTitle","noteBody"])$(id).oninput=()=>$("saveState").textContent="Alterações não salvas (demonstração)";
+$("saveNote").onclick=()=>{$("saveState").textContent="Salvamento simulado — sem persistência";toast("Demonstração: nenhuma informação foi enviada.")};
+let dialogMode="new",opener;function dialog(mode){dialogMode=mode;opener=document.activeElement;$("dialog").returnValue="";$("dialogTitle").textContent=mode==="new"?"Nova tarefa":"Confirmar exclusão de exemplo";$("taskTitle").hidden=mode!=="new";$("dialogLabel").hidden=mode!=="new";$("dialogCopy").hidden=mode==="new";$("taskTitle").required=mode==="new";$("taskTitle").value="";$("dialogConfirm").textContent=mode==="new"?"Criar exemplo":"Confirmar demonstração";$("dialog").showModal();if(mode==="new")$("taskTitle").focus();else $("dialogForm").querySelector('button[value="cancel"]').focus()}
+$("new").onclick=()=>dialog("new");$("deleteDemo").onclick=()=>dialog("delete");$("dialogForm").querySelector('button[value="cancel"]').formNoValidate=true;
+$("dialog").onclose=()=>{if($("dialog").returnValue==="confirm"){if(dialogMode==="new"){const t=$("taskTitle").value.trim();if(t){tasks.push({title:t,project:"Sem projeto",status:0,note:false,blocked:false});draw();view("board");toast("Tarefa de exemplo criada.")}}else toast("Exclusão simulada. Nenhum dado removido.")}opener?.focus()};
+document.querySelectorAll("[data-toast]").forEach(b=>b.onclick=()=>toast(b.dataset.toast));draw();
+</script></body></html>
