@@ -1,0 +1,162 @@
+# Evidências T18
+153 verificações aprovadas em runtime JavaScript isolado, usando funções e fixtures serializadas nos arquivos indicator-policy.mjs/checks.mjs e tokens T11 relidos da branch. 63 checks de regras, 90 pares de contraste (6 tons x 3 superfícies x 5 temas). Reproduzir node docs/design/18-indicators/checks.mjs. Não executado Node local, navegador, Angular, D1 ou Android.
+- light mínimo calculado 5.482:1
+- dark mínimo calculado 6.943:1
+- purple mínimo calculado 7.107:1
+- neo mínimo calculado 7.029:1
+- starpulse mínimo calculado 7.488:1
+- PASS all four canonical states
+- PASS state todo
+- PASS state in_progress
+- PASS state in_review
+- PASS state done
+- PASS invalid state no invented badge
+- PASS civil leap date
+- PASS invalid dates excluded
+- PASS overdue
+- PASS due today
+- PASS due soon 1 day
+- PASS due soon boundary 3 days
+- PASS 4 days no urgency
+- PASS month transition
+- PASS no due date
+- PASS done not overdue
+- PASS archived no alerts
+- PASS deleted no alerts
+- PASS blocked independent of done
+- PASS missing legacy reason explicit
+- PASS resolved removes badge
+- PASS general hides QA
+- PASS QA not_started
+- PASS QA pending
+- PASS QA approved
+- PASS QA rejected
+- PASS stale QA explicit
+- PASS review stale on work revision
+- PASS review current
+- PASS legacy review unknown freshness
+- PASS critical precedence
+- PASS critical never hidden at zero secondary
+- PASS secondary overflow preserved
+- PASS synced no individual badge
+- PASS pending distinct
+- PASS normal priority hidden
+- PASS free basic seal excellent_work
+- PASS free basic seal goal_achieved
+- PASS free basic seal outstanding_delivery
+- PASS seal not automatic
+- PASS active cannot assign seal
+- PASS reopened seal dormant
+- PASS seal can be removed after reopen
+- PASS seal replacement one value
+- PASS seal invalid
+- PASS seal foreign
+- PASS seal stale revision
+- PASS seal idempotent nochange
+- PASS global unknown not synced
+- PASS global conflict priority
+- PASS global error priority
+- PASS global offline
+- PASS global pending
+- PASS global syncing
+- PASS global synced
+- PASS committed local feedback
+- PASS no feedback before commit
+- PASS no duplicate feedback
+- PASS no remote celebration
+- PASS no repeat done celebration
+- PASS OS reduce motion
+- PASS manual reduce motion
+- PASS opt-in animation
+- PASS contrast light neutral/bg
+- PASS contrast light neutral/surface
+- PASS contrast light neutral/raised
+- PASS contrast light info/bg
+- PASS contrast light info/surface
+- PASS contrast light info/raised
+- PASS contrast light warning/bg
+- PASS contrast light warning/surface
+- PASS contrast light warning/raised
+- PASS contrast light danger/bg
+- PASS contrast light danger/surface
+- PASS contrast light danger/raised
+- PASS contrast light success/bg
+- PASS contrast light success/surface
+- PASS contrast light success/raised
+- PASS contrast light accent/bg
+- PASS contrast light accent/surface
+- PASS contrast light accent/raised
+- PASS contrast dark neutral/bg
+- PASS contrast dark neutral/surface
+- PASS contrast dark neutral/raised
+- PASS contrast dark info/bg
+- PASS contrast dark info/surface
+- PASS contrast dark info/raised
+- PASS contrast dark warning/bg
+- PASS contrast dark warning/surface
+- PASS contrast dark warning/raised
+- PASS contrast dark danger/bg
+- PASS contrast dark danger/surface
+- PASS contrast dark danger/raised
+- PASS contrast dark success/bg
+- PASS contrast dark success/surface
+- PASS contrast dark success/raised
+- PASS contrast dark accent/bg
+- PASS contrast dark accent/surface
+- PASS contrast dark accent/raised
+- PASS contrast purple neutral/bg
+- PASS contrast purple neutral/surface
+- PASS contrast purple neutral/raised
+- PASS contrast purple info/bg
+- PASS contrast purple info/surface
+- PASS contrast purple info/raised
+- PASS contrast purple warning/bg
+- PASS contrast purple warning/surface
+- PASS contrast purple warning/raised
+- PASS contrast purple danger/bg
+- PASS contrast purple danger/surface
+- PASS contrast purple danger/raised
+- PASS contrast purple success/bg
+- PASS contrast purple success/surface
+- PASS contrast purple success/raised
+- PASS contrast purple accent/bg
+- PASS contrast purple accent/surface
+- PASS contrast purple accent/raised
+- PASS contrast neo neutral/bg
+- PASS contrast neo neutral/surface
+- PASS contrast neo neutral/raised
+- PASS contrast neo info/bg
+- PASS contrast neo info/surface
+- PASS contrast neo info/raised
+- PASS contrast neo warning/bg
+- PASS contrast neo warning/surface
+- PASS contrast neo warning/raised
+- PASS contrast neo danger/bg
+- PASS contrast neo danger/surface
+- PASS contrast neo danger/raised
+- PASS contrast neo success/bg
+- PASS contrast neo success/surface
+- PASS contrast neo success/raised
+- PASS contrast neo accent/bg
+- PASS contrast neo accent/surface
+- PASS contrast neo accent/raised
+- PASS contrast starpulse neutral/bg
+- PASS contrast starpulse neutral/surface
+- PASS contrast starpulse neutral/raised
+- PASS contrast starpulse info/bg
+- PASS contrast starpulse info/surface
+- PASS contrast starpulse info/raised
+- PASS contrast starpulse warning/bg
+- PASS contrast starpulse warning/surface
+- PASS contrast starpulse warning/raised
+- PASS contrast starpulse danger/bg
+- PASS contrast starpulse danger/surface
+- PASS contrast starpulse danger/raised
+- PASS contrast starpulse success/bg
+- PASS contrast starpulse success/surface
+- PASS contrast starpulse success/raised
+- PASS contrast starpulse accent/bg
+- PASS contrast starpulse accent/surface
+- PASS contrast starpulse accent/raised
+Limitações: contraste matemático não é auditoria WCAG da interface renderizada; sem testes de ícones/foco/forced colors reais, fontes, leitor de tela ou screenshot. Modelo não implementa autenticação, persistência durável, revisão de workRevision real, log, ack, timezones, dedup ledger, transição QA stale integrada ao T16 ou resolução real de impedimento. Protótipo HTML não renderizado/testado em navegador, dados fictícios e simulação de estado/commit, usa confirm nativo e símbolos de texto, não Lucide/CDK; não valida salvamento do motivo, não substitui T16. Não há arquivo SQL/migração efetiva. 
+Gates de integração: cinco temas x três idiomas e 320/390/768/1440, zoom 200%, contraste real e foco não encoberto, leitor de tela e toque, todos críticos coexistem sem truncar, disclosure overflow, status global offline/conflict/pending e cache incompleto, datas civil/fuso/midnight/DST, reabertura/arquivamento/lixeira, QA freshness e legado, selo assign/remove/replace/reopen/recomplete e Free/PRO/downgrade, revisão concorrente/owner, transação local e erro, D1 atomicity/log/ack, retry/remote replay sem duplicar feedback, OS/manual reduced motion, sem som/XP; testar performance 2000 resumos. Sem dados reais ou deploy.

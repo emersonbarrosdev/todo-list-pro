@@ -1,0 +1,17 @@
+/* Load after T11 tokens and T13 appearance. No fixed theme colors. */
+.nv-indicators{display:flex;flex-wrap:wrap;align-items:center;gap:var(--nv-space-2)}
+.nv-indicator{display:inline-flex;align-items:center;gap:var(--nv-space-1);max-width:100%;overflow-wrap:anywhere;font-size:.875rem;color:var(--nv-neutral)}
+.nv-indicator[data-tone="info"]{color:var(--nv-info)}
+.nv-indicator[data-tone="warning"]{color:var(--nv-warning)}
+.nv-indicator[data-tone="danger"]{color:var(--nv-danger)}
+.nv-indicator[data-tone="success"]{color:var(--nv-success)}
+.nv-indicator[data-tone="accent"]{color:var(--nv-accent)}
+.nv-indicator svg{flex:none;width:1rem;height:1rem;stroke:currentColor}
+.nv-critical{display:grid;gap:var(--nv-space-2)}
+.nv-indicator-action{min-height:var(--nv-target);color:var(--nv-text);background:var(--nv-surface);border:1px solid var(--nv-control);border-radius:var(--nv-radius-2)}
+.nv-indicator-action:focus-visible{outline:2px solid var(--nv-focus);outline-offset:3px}
+.nv-completion-pulse{animation:nv-completion var(--nv-normal) ease-out 1}
+@keyframes nv-completion{from{transform:scale(.98)}to{transform:scale(1)}}
+:root[data-motion="off"] .nv-completion-pulse{animation:none}
+@media(prefers-reduced-motion:reduce){.nv-completion-pulse{animation:none}}
+@media(forced-colors:active){.nv-indicator{color:CanvasText}.nv-indicator-action{border-color:ButtonText}}
