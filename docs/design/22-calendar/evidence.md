@@ -1,0 +1,66 @@
+# Evidências T22
+63 verificações aprovadas em runtime JavaScript isolado, com funções/fixtures serializadas em calendar-policy.mjs/checks.mjs. Reproduzir node docs/design/22-calendar/checks.mjs. Intl do runtime usado; não rodado Node local/Angular/Android/browser/D1. 
+- PASS civil leap
+- PASS invalid date/time
+- PASS year rollover
+- PASS leap add
+- PASS zone validation
+- PASS Sao Paulo explicit instant
+- PASS Los Angeles same instant different date
+- PASS civil date independent from zone
+- PASS invalid local hour
+- PASS NY DST gap rejected
+- PASS NY DST overlap requires choice
+- PASS NY earlier
+- PASS NY later
+- PASS half-hour zone
+- PASS due today
+- PASS overdue
+- PASS soon 3
+- PASS done no overdue
+- PASS calendar account and lifecycle scope
+- PASS same date no duplicate
+- PASS range bounded
+- PASS free daily
+- PASS free weekly anchor
+- PASS month clamp
+- PASS month anchor returns
+- PASS free advanced denied
+- PASS pro interval
+- PASS pro weekdays
+- PASS pro end date
+- PASS bad weekday
+- PASS skip missed one next
+- PASS idempotent occurrence
+- PASS quota pending
+- PASS paused series
+- PASS early completion anchored
+- PASS free one reminder
+- PASS free max one
+- PASS pro five
+- PASS pro six denied
+- PASS duplicate time denied
+- PASS free offset allowlist
+- PASS fixed offset invalid
+- PASS quiet same day
+- PASS quiet overnight
+- PASS quiet equal disabled
+- PASS relative instant
+- PASS permission denied no scheduling
+- PASS other account denied
+- PASS completed cancels
+- PASS archived cancels
+- PASS deleted cancels
+- PASS quiet inbox only
+- PASS past no new system schedule
+- PASS horizon limit
+- PASS reconcile idempotent
+- PASS reconcile cancellation
+- PASS changed schedule cancel old and add new
+- PASS delivered key no replay
+- PASS delivery eligible
+- PASS delivery duplicate
+- PASS late inbox only
+- PASS quiet inbox only at fire
+- PASS wrong account skip
+Limitações: resolução de timezone por amostragem de offsets não é substituto de Temporal em produção; fixtures validam NY DST, São Paulo e Kolkata, não todas zonas/tzdb. Modelo não executa permissão, agendamento nativo, inbox persistente, dedup ledger durável, atomicidade, recurrence quota/series count real, downgrade, relative reschedule a partir de agenda, cancelamento remoto offline, migração, autenticacão nem sync. desiredReminders exclui quiet e passado; inbox requer implementação separada; não prova entrega. Protótipo HTML não executado em navegador; simula mês/agenda/semana, criação e prévia sem OS, storage, i18n ou editor real. Sem cron/push/serviço contratado. Gates em contracts.md. Limites numéricos novos e geração por conclusão são candidatos, não preços/quota aprovados. A preferência por completion-driven evita automação periódica; validar com usuário antes da publicação.
