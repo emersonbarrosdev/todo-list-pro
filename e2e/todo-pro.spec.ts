@@ -1,7 +1,12 @@
-import { test, expect } from '@playwright/test';
+import { test as base, expect } from '@playwright/test';
+
+// A per-test record proves that the interceptor, not DNS/CORS, blocked a request.
+const test = base.extend<{ blockedRequests: string[] }>({
+  blockedRequests: async ({}, use) => { await use([]); },
+});
 
 test.describe('TODO PRO End-to-End Application Flow', () => {
-  test.beforeEach(async ({ context }) => {
+  test.beforeEach(async ({ context, blockedRequests }) => {
     // Test-only browser context: explicit mock auth and no external HTTP/API traffic.
     await context.addInitScript(() => {
       (window as Window & { __TODO_PRO_ENV__?: Record<string, string> }).__TODO_PRO_ENV__ = {
@@ -14,6 +19,7 @@ test.describe('TODO PRO End-to-End Application Flow', () => {
       const url = new URL(route.request().url());
       if (url.origin !== 'http://localhost:4288' || /^\/api(?:\/|$)/.test(url.pathname)) {
         await route.abort('blockedbyclient');
+        blockedRequests.push(url.href);
         return;
       }
       await route.continue();
@@ -129,9 +135,11 @@ test.describe('TODO PRO End-to-End Application Flow', () => {
     await expect(page.locator('.task-row')).toHaveCount(0);
   });
 
-  test('should block external and API requests in the isolated browser', async ({ page }) => {
+  test('should block external and API requests in the isolated browser', async ({ page, blockedRequests }) => {
     await page.goto('/auth');
     for (const url of ['https://example.invalid/no-network', '/api/health']) {
+      const target = new URL(url, page.url()).href;
+      const failed = page.waitForEvent('requestfailed', request => request.url() === target);
       const blocked = await page.evaluate(async target => {
         try {
           await fetch(target);
@@ -141,6 +149,9 @@ test.describe('TODO PRO End-to-End Application Flow', () => {
         }
       }, url);
       expect(blocked).toBe(true);
+      const request = await failed;
+      expect(request.failure()?.errorText).toContain('ERR_BLOCKED_BY_CLIENT');
+      await expect.poll(() => blockedRequests.filter(value => value === target).length).toBe(1);
     }
   });
 

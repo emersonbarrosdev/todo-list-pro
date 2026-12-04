@@ -149,3 +149,6 @@ npm run deploy
 ```
 
 Consulte [FREE_TIER.md](file:///c:/Users/emers/PROJETOS/APLICA%C3%87%C3%95ES/todo-list-pro/FREE_TIER.md) para detalhes de cotas gratuitas e boas práticas.
+
+### Toolchain de testes e extração (M00)
+O comando oficial de testes deste repositório é `npm test` (Vitest direto, incluindo Worker e domínio), não `ng test`. O target Karma legado foi removido para não indicar suporte a um runner ausente. Use `npm run test:watch` para modo contínuo. A extração Angular usa `npm run ng -- extract-i18n --output-path=tmp/i18n`; ela não substitui o catálogo de internacionalização planejado. Nenhuma atualização de stack ou dependência adicional para Karma.

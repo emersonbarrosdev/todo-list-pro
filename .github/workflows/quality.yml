@@ -40,7 +40,9 @@ jobs:
           package-manager-cache: false
       - run: node --version && npm --version
       - run: npm ci --no-audit
-      - run: npm run build -- --configuration production
+      - run: npm run build -- --configuration production --stats-json
+      - run: npm run ng -- extract-i18n --output-path=tmp/i18n
+      - run: test -f tmp/i18n/messages.xlf
       - run: npm test
       - run: npm run test:coverage
       - run: npm ls --all --omit=optional > /tmp/nottiva-npm-tree.txt
