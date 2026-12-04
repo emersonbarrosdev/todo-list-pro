@@ -1,4 +1,7 @@
 # Nottiva — Tarefa 09: banco de dados, migração e escalabilidade
+
+> **Revisão T30 — 04/12/2026:** Schema/fixtures históricos; migrar quotas T30 sem perda na T31, validar bytes/linhas. [Fonte vigente](../../product/30-growth/commercial-policy.md). A especificação original abaixo é histórica em caso de conflito comercial; evidências originais preservadas.
+
 Data: 03/12/2026. Status: desenho e protótipo SQLite isolado entregues; não é migração de produção. Complementa T06, T07 e [T08](../08-system-design/README.md). Nenhuma alteração em migrations/ ou runtime, nenhum dado real, credencial, cobrança, deploy ou merge.
 
 ## 15 decisões aprovadas

@@ -1,4 +1,7 @@
 # Política de Privacidade da Nottiva — MINUTA v0.1
+
+> **Revisão T30 — 04/12/2026:** Minuta histórica, incorporar analytics/coortes opcionais, Notti, admin, base legal/retenção/consentimento antes de publicar. [Fonte vigente](../../product/30-growth/commercial-policy.md). A especificação original abaixo é histórica em caso de conflito comercial; evidências originais preservadas.
+
 **NÃO PUBLICAR.** Data de preparação 03/12/2026. Política do produto-alvo, não descrição verificada do ambiente atual. Preencher e conferir todos os campos PENDENTE, excluir candidatos não integrados e revisar juridicamente antes de vigorar.
 ## 1. Identificação e escopo
 Controlador: [PENDENTE: identidade legal, endereço, CPF/CNPJ aplicável]. Canal de privacidade e encarregado quando aplicável: [PENDENTE: contato funcional]. Vigência: [PENDENTE]. Aplica-se à Web, Android, demonstração, suporte e operações associadas. Em conteúdo profissional de terceiros o papel de controlador/operador depende das circunstâncias e contrato; [PENDENTE: avaliação e DPA quando necessário].

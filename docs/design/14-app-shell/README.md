@@ -1,4 +1,7 @@
 # Nottiva — Tarefa 14: App Shell e navegação
+
+> **Revisão T30 — 04/12/2026:** Free inicia lista; quadro Kanban PRO; estados e ações básicas ambos. Layout desejado dormente após downgrade. [Fonte vigente](../../product/30-growth/commercial-policy.md). A especificação original abaixo é histórica em caso de conflito comercial; evidências originais preservadas.
+
 Data local 03/12/2026. Entrega de referência técnica, não integração funcional. As 14 decisões aprovadas: sidebar recolhível/rail, cabeçalho compacto, início tarefas com view salva, Hoje/Tarefas/Notas/Calendário/Todas, Criar tarefa/nota/projeto, seções fixados/projetos, pesquisa global, painel lateral expansível, Android bottom nav + menu, PRO discreto, preferências por dispositivo, indicadores úteis, atalhos opcionais, integração incremental. Nenhuma alteração src/, dependências, deploy ou cobrança.
 - architecture.md: estrutura Angular, componentes, responsividade e integração legado.
 - navigation-and-search.md: rotas, deep links, pesquisa e atalhos.

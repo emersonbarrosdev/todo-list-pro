@@ -1,4 +1,7 @@
 # Termos de Uso da Nottiva — MINUTA v0.1
+
+> **Revisão T30 — 04/12/2026:** Minuta histórica, atualizar preços/limites/tema/Kanban PRO e suporte/downgrade antes de aceitação. [Fonte vigente](../../product/30-growth/commercial-policy.md). A especificação original abaixo é histórica em caso de conflito comercial; evidências originais preservadas.
+
 **NÃO PUBLICAR / NÃO COLETAR ACEITE.** Preparado em 03/12/2026 para revisão jurídica. Descreve produto planejado, não funcionalidades já disponíveis. Preencher [PENDENTE] e conferir oferta real antes da vigência.
 ## 1. Quem oferece o serviço
 Nottiva é uma plataforma de produtividade individual operada por [PENDENTE: nome empresarial ou identificação legal do fornecedor, CPF/CNPJ conforme aplicável, endereço e contato]. Versão efetiva e data: [PENDENTE]. Suporte: [PENDENTE: canal e horário]. Estes termos regulam acesso Web e aplicativo Android, juntamente com a oferta do plano escolhido. A Política de Privacidade explica o tratamento de dados.

@@ -1,4 +1,7 @@
 # Nottiva — Tarefa 05: modelo de negócio e regras comerciais
+
+> **Revisão T30 — 04/12/2026:** R$14,90/mês e R$89,90/ano, equivalente R$7,49/mês, economia R$88,90/49,7%; Free Essencial, aquisição orgânica até gate 1000 seguidores; Notti gratuito. [Fonte vigente](30-growth/commercial-policy.md). A especificação original abaixo é histórica em caso de conflito comercial; evidências originais preservadas.
+
 Data: 03/12/2026. Status: decisões comerciais aprovadas; implementação, homologação de fornecedores e viabilidade pendentes. Complementa Tarefa 04, prevalece sobre hipóteses comerciais anteriores.
 
 ## Decisões aprovadas

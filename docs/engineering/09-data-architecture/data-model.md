@@ -1,4 +1,7 @@
 # Modelo relacional, ER e dicionário
+
+> **Revisão T30 — 04/12/2026:** Free 25/3/2 tarefas/notas/projetos e 1MiB; constraints antigas históricas, não executar migração sem T31. [Fonte vigente](../../product/30-growth/commercial-policy.md). A especificação original abaixo é histórica em caso de conflito comercial; evidências originais preservadas.
+
 ## Diagrama ER (núcleo)
 ```mermaid
 erDiagram

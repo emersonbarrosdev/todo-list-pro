@@ -1,4 +1,7 @@
 # Nottiva — Tarefa 06: viabilidade financeira, infraestrutura e custos
+
+> **Revisão T30 — 04/12/2026:** Usar receita e hipóteses de capacidade T30; limites físicos e regras de custo preservados, mídia R$0 até gate e aprovação expressa. [Fonte vigente](30-growth/commercial-policy.md). A especificação original abaixo é histórica em caso de conflito comercial; evidências originais preservadas.
+
 Data: 03/12/2026. Status: análise documental e modelo financeiro concluídos; viabilidade comercial condicionada a medições, homologação de fornecedores e revisão fiscal/jurídica. Nenhum plano, cartão, cobrança, deploy ou migração autorizado. Este documento complementa Tarefas 04/05.
 
 ## 1. Decisões aprovadas

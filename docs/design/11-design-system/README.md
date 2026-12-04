@@ -1,4 +1,7 @@
 # Nottiva — Tarefa 11: Design System v1.0 (fundação)
+
+> **Revisão T30 — 04/12/2026:** Tokens inalterados, Claro único Free, Dark e demais três PRO. Catálogo visual não comprova direitos. [Fonte vigente](../../product/30-growth/commercial-policy.md). A especificação original abaixo é histórica em caso de conflito comercial; evidências originais preservadas.
+
 Data 03/12/2026. 14 decisões aprovadas: minimalismo profissional, DS próprio + CDK, SCSS/CSS tokens, Inter + mono local, Lucide, densidade responsiva, 5 temas, motion reduzido, skeletons/empty/error, Android adaptado, WCAG 2.2 AA objetivo, feedback proporcional, catálogo/protótipos/testes, reaproveitamento progressivo. Kit de marca [v1](../../brand/nottiva/v1/README.md) preservado; SVG do ícone aprovado reutilizado no protótipo. 
 Entrega de referência e código técnico **isolado**, não mudança funcional em src/ ou instalação de bibliotecas. 
 - tokens.json: fonte canônica de paletas e escalas

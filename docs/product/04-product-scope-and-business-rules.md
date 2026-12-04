@@ -1,4 +1,7 @@
 # Nottiva — Tarefa 04: diferenciais, escopo e regras de negócio
+
+> **Revisão T30 — 04/12/2026:** Free Essencial 25 tarefas, 3 notas, 2 projetos, 1MiB, lista e Claro; Kanban e Dark PRO; preços 1490/8990 centavos. [Fonte vigente](30-growth/commercial-policy.md). A especificação original abaixo é histórica em caso de conflito comercial; evidências originais preservadas.
+
 Data: 03/12/2026. Status: escopo aprovado; especificação funcional concluída. Limites comerciais adicionais são propostas para aprovação na Tarefa 05 e validação econômica/técnica nas Tarefas 06/09. Não representa implementação. Este documento prevalece sobre preços e hipóteses anteriores em 01, 02 e 03.
 
 ## 1. Decisões aprovadas pelo proprietário

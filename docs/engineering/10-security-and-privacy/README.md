@@ -1,4 +1,7 @@
 # Nottiva — Tarefa 10: segurança, autenticação e LGPD
+
+> **Revisão T30 — 04/12/2026:** Minutas e mapa de dados devem incorporar analytics opcional, Notti e admin RBAC; não publicáveis. [Fonte vigente](../../product/30-growth/commercial-policy.md). A especificação original abaixo é histórica em caso de conflito comercial; evidências originais preservadas.
+
 Data: 03/12/2026. Entrega: especificação de segurança, minutas jurídicas NÃO publicáveis, controles e testes de política isolados. Não é certificação, revisão jurídica profissional, implementação ou homologação. Complementa T05/06, [T07](../07-codebase-audit.md), T08 e T09. Nenhum ambiente, dado real, configuração Clerk, cobrança ou código funcional alterado.
 
 ## Decisões aprovadas
