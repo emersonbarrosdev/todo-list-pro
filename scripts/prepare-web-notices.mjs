@@ -34,7 +34,29 @@ export function buildNotice(m = loadReviewedSdk()) {
       'Scope: '+c.scope+'\nSource: '+(c.sourceUrl||c.tarball)+'\n'+text+
       (c.additionalAttribution?'\nAdditional source attribution:\n'+c.additionalAttribution+'\n':'');
   });
-  return Buffer.concat([original,Buffer.from('\n\n=== Reviewed embedded SDK notices and supplemental attributions ===\n'+sections.join(''))]);
+  const graph = JSON.parse(readFileSync(join(noticeDir,'upstream-candidates.json'),'utf8'));
+  if (graph.source.commit !== 'ec91b9b1826328a327154d0f56ea928f57c277a7' ||
+      graph.candidates.length !== 63 || new Set(graph.candidates.map(c=>c.target)).size !== 63) {
+    throw Error('Upstream source candidate inventory changed; review required');
+  }
+  const groups = new Map();
+  for (const c of graph.candidates) {
+    if (!c.notices.length) {
+      if (!['@types/prop-types@15.7.15','@types/react@18.3.28'].includes(c.target)) throw Error('Missing source notice '+c.target);
+      continue; // type declarations, tracked in source evidence, not claimed as emitted JS.
+    }
+    for (const n of c.notices) {
+      const bytes = readFileSync(join(noticeDir,n.file));
+      if (sha256(bytes) !== n.sha256) throw Error('Upstream source license text changed: '+c.target);
+      if (c.scope === 'confirmed-embedded-covered-by-reviewed-inventory') continue;
+      const group = groups.get(n.sha256) || { text: bytes.toString('utf8'), packages: [] };
+      group.packages.push(c.target+' ('+c.license+') — '+c.tarball+' — '+n.sourcePath);
+      groups.set(n.sha256,group);
+    }
+  }
+  const conservative = [...groups.values()].map(g=>'\n\n'+g.packages.join('\n')+'\n'+g.text).join('');
+  return Buffer.concat([original,Buffer.from('\n\n=== Reviewed embedded SDK notices and supplemental attributions ===\n'+sections.join('')+
+    '\n\n=== Conservative source-lock candidate notices (not all confirmed distributed) ===\n'+conservative)]);
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const m = loadReviewedSdk();
