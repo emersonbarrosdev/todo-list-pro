@@ -1,0 +1,69 @@
+# Evidências T23
+66 verificações aprovadas no runtime JavaScript isolado, funções/fixtures serializadas nos arquivos versionados attachment-policy.mjs/checks.mjs. Reproduzir node docs/design/23-legacy-attachments/checks.mjs.
+- PASS new absent images
+- PASS old empty create compatible
+- PASS new attachment rejected ["data:image/png;base64,iVBORw0KGgo="]
+- PASS new attachment rejected ["https://example.invalid/a.png"]
+- PASS new attachment rejected null
+- PASS new attachment rejected {}
+- PASS new attachment rejected "data:image/png;base64,iVBORw0KGgo="
+- PASS unknown binary field rejected
+- PASS missing owner rejected
+- PASS cross owner rejected
+- PASS metadata change preserves exact raw
+- PASS legacy echo strips images
+- PASS legacy mutation rejected []
+- PASS legacy mutation rejected ["data:image/png;base64,iVBORw0KGgo="]
+- PASS legacy mutation rejected ["data:image/jpeg;base64,/9j/","data:image/png;bas
+- PASS legacy mutation rejected ["data:image/png;base64,iVBORw0KGgo=","data:image/
+- PASS legacy mutation rejected ["data:image/png;base64,iVBORw0KGgo=","new"]
+- PASS legacy mutation rejected null
+- PASS malformed raw omitted preserve
+- PASS malformed raw echo rejected
+- PASS legitimate text data URL retained
+- PASS legitimate image URL text retained
+- PASS raw missing not empty
+- PASS invalid JSON quarantined
+- PASS non-array quarantined
+- PASS empty array
+- PASS exact stored UTF8 bytes
+- PASS binary length padding
+- PASS unicode bytes
+- PASS duplicate entries counted
+- PASS non-string preserved raw
+- PASS external URL raw only
+- PASS SVG no preview
+- PASS HTML no preview
+- PASS invalid pad bits rejected
+- PASS invalid base64 rejected
+- PASS empty base64 rejected
+- PASS mime alone insufficient
+- PASS verified decoder preview candidate
+- PASS mismatched MIME denied
+- PASS pixel bomb denied
+- PASS raw exact
+- PASS raw malformed exact
+- PASS foreign denied
+- PASS summary no binary
+- PASS dup no attachments
+- PASS verified gate
+- PASS gate denies verifiedCount
+- PASS gate denies verifiedBytes
+- PASS gate denies unresolvedCount
+- PASS gate denies hashesMatch
+- PASS gate denies restoreTested
+- PASS gate denies writeFrozen
+- PASS gate denies capacityOK
+- PASS grandfather unchanged
+- PASS grandfather reduction
+- PASS grandfather growth blocked
+- PASS delete confirmation
+- PASS trash retains bytes
+- PASS restore within retention
+- PASS restore expired
+- PASS restore parent absent
+- PASS purge offline blocked
+- PASS purge requires phrase
+- PASS purge releases bytes
+- PASS stale deletion rejected
+Auditoria estática baseada na branch real, sem acesso a banco ou imagens reais. Não executado Node local, Angular, navegador, Worker, D1, backup, migration, export binário, decoder, Android ou benchmark. O modelo não verifica hash criptográfico (gate recebe booleanos sintéticos), nem prova integridade real de backup, segurança de decoder, auth, atomicidade, quota física ou exclusão real. Fixtures de base64 são sequências sintéticas e não imagens completas. Prototype simula consulta/export/arquivo/lixeira em memória, sem downloads reais, não testado em navegador. Regressões e runbook em audit.md/migration.md/security-and-contracts.md. Nenhum dado foi removido, nenhum serviço ativado.
