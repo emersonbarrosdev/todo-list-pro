@@ -1,0 +1,395 @@
+{
+  "schemaVersion": 1,
+  "scope": "Conservative dependency closure from upstream lock and workspace, not proof of code included in published SDK. Includes optional, type-only, native and tooling-like dependencies. Nested prebundles may differ.",
+  "source": {
+    "repository": "https://github.com/clerk/javascript",
+    "commit": "ec91b9b1826328a327154d0f56ea928f57c277a7",
+    "tag": "@clerk/clerk-js@6.40.0",
+    "lockGitBlobSha": "032116ad7a8c5df2a1df69fcc739b3dd03f9b84c",
+    "importers": [
+      "packages/clerk-js",
+      "packages/shared"
+    ],
+    "buildConfig": "https://github.com/clerk/javascript/blob/ec91b9b1826328a327154d0f56ea928f57c277a7/packages/clerk-js/rspack.config.mjs"
+  },
+  "candidates": [
+    {
+      "name": "@adraffy/ens-normalize",
+      "version": "1.11.1",
+      "target": "@adraffy/ens-normalize@1.11.1",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "@base-org/account",
+      "version": "2.0.1",
+      "target": "@base-org/account@2.0.1",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "@clerk/shared",
+      "version": "4.41.0",
+      "target": "@clerk/shared@4.41.0",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "@coinbase/wallet-sdk",
+      "version": "4.3.7",
+      "target": "@coinbase/wallet-sdk@4.3.7",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "@noble/ciphers",
+      "version": "1.3.0",
+      "target": "@noble/ciphers@1.3.0",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "@noble/curves",
+      "version": "1.9.1",
+      "target": "@noble/curves@1.9.1",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "@noble/curves",
+      "version": "1.9.7",
+      "target": "@noble/curves@1.9.7",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "@noble/hashes",
+      "version": "1.4.0",
+      "target": "@noble/hashes@1.4.0",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "@noble/hashes",
+      "version": "1.8.0",
+      "target": "@noble/hashes@1.8.0",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "@scure/base",
+      "version": "1.2.6",
+      "target": "@scure/base@1.2.6",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "@scure/bip32",
+      "version": "1.7.0",
+      "target": "@scure/bip32@1.7.0",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "@scure/bip39",
+      "version": "1.6.0",
+      "target": "@scure/bip39@1.6.0",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "@stripe/stripe-js",
+      "version": "5.6.0",
+      "target": "@stripe/stripe-js@5.6.0",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "@swc/helpers",
+      "version": "0.5.21",
+      "target": "@swc/helpers@0.5.21",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "@tanstack/query-core",
+      "version": "5.102.8",
+      "target": "@tanstack/query-core@5.102.8",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "@types/prop-types",
+      "version": "15.7.15",
+      "target": "@types/prop-types@15.7.15",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "@types/react",
+      "version": "18.3.28",
+      "target": "@types/react@18.3.28",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "@wallet-standard/app",
+      "version": "1.1.0",
+      "target": "@wallet-standard/app@1.1.0",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "@wallet-standard/base",
+      "version": "1.1.0",
+      "target": "@wallet-standard/base@1.1.0",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "@wallet-standard/core",
+      "version": "1.1.1",
+      "target": "@wallet-standard/core@1.1.1",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "@wallet-standard/errors",
+      "version": "0.1.1",
+      "target": "@wallet-standard/errors@0.1.1",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "@wallet-standard/features",
+      "version": "1.1.0",
+      "target": "@wallet-standard/features@1.1.0",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "@wallet-standard/wallet",
+      "version": "1.1.0",
+      "target": "@wallet-standard/wallet@1.1.0",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "@zxcvbn-ts/core",
+      "version": "3.0.4",
+      "target": "@zxcvbn-ts/core@3.0.4",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "@zxcvbn-ts/language-common",
+      "version": "3.0.4",
+      "target": "@zxcvbn-ts/language-common@3.0.4",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "abitype",
+      "version": "1.1.0",
+      "target": "abitype@1.1.0",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "abitype",
+      "version": "1.1.1",
+      "target": "abitype@1.1.1",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "alien-signals",
+      "version": "2.0.6",
+      "target": "alien-signals@2.0.6",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "browser-tabs-lock",
+      "version": "1.3.0",
+      "target": "browser-tabs-lock@1.3.0",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "bufferutil",
+      "version": "4.1.0",
+      "target": "bufferutil@4.1.0",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "chalk",
+      "version": "5.6.2",
+      "target": "chalk@5.6.2",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "clsx",
+      "version": "1.2.1",
+      "target": "clsx@1.2.1",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "commander",
+      "version": "13.1.0",
+      "target": "commander@13.1.0",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "core-js",
+      "version": "3.47.0",
+      "target": "core-js@3.47.0",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "crypto-js",
+      "version": "4.2.0",
+      "target": "crypto-js@4.2.0",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "csstype",
+      "version": "3.2.3",
+      "target": "csstype@3.2.3",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "dequal",
+      "version": "2.0.3",
+      "target": "dequal@2.0.3",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "eventemitter3",
+      "version": "5.0.1",
+      "target": "eventemitter3@5.0.1",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "eventemitter3",
+      "version": "5.0.4",
+      "target": "eventemitter3@5.0.4",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "fastest-levenshtein",
+      "version": "1.0.16",
+      "target": "fastest-levenshtein@1.0.16",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "glob-to-regexp",
+      "version": "0.4.1",
+      "target": "glob-to-regexp@0.4.1",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "idb-keyval",
+      "version": "6.2.1",
+      "target": "idb-keyval@6.2.1",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "isows",
+      "version": "1.0.7",
+      "target": "isows@1.0.7",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "js-cookie",
+      "version": "3.0.8",
+      "target": "js-cookie@3.0.8",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "js-tokens",
+      "version": "4.0.0",
+      "target": "js-tokens@4.0.0",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "lodash",
+      "version": "4.17.21",
+      "target": "lodash@4.17.21",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "loose-envify",
+      "version": "1.4.0",
+      "target": "loose-envify@1.4.0",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "node-gyp-build",
+      "version": "4.8.4",
+      "target": "node-gyp-build@4.8.4",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "ox",
+      "version": "0.6.9",
+      "target": "ox@0.6.9",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "ox",
+      "version": "0.9.6",
+      "target": "ox@0.9.6",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "preact",
+      "version": "10.24.2",
+      "target": "preact@10.24.2",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "preact",
+      "version": "10.27.3",
+      "target": "preact@10.27.3",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "react-dom",
+      "version": "18.3.1",
+      "target": "react-dom@18.3.1",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "react",
+      "version": "18.3.1",
+      "target": "react@18.3.1",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "scheduler",
+      "version": "0.23.2",
+      "target": "scheduler@0.23.2",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "tslib",
+      "version": "2.8.1",
+      "target": "tslib@2.8.1",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "typescript",
+      "version": "6.0.3",
+      "target": "typescript@6.0.3",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "use-sync-external-store",
+      "version": "1.6.0",
+      "target": "use-sync-external-store@1.6.0",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "utf-8-validate",
+      "version": "5.0.10",
+      "target": "utf-8-validate@5.0.10",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "viem",
+      "version": "2.38.6",
+      "target": "viem@2.38.6",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "ws",
+      "version": "8.18.3",
+      "target": "ws@8.18.3",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "zod",
+      "version": "4.6.5",
+      "target": "zod@4.6.5",
+      "scope": "upstream-lock-candidate"
+    },
+    {
+      "name": "zustand",
+      "version": "5.0.3",
+      "target": "zustand@5.0.3",
+      "scope": "upstream-lock-candidate"
+    }
+  ]
+}
