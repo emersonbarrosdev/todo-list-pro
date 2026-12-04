@@ -1,4 +1,7 @@
 # Nottiva — Tarefa 20: notas independentes e editor
+
+> **Revisão T30 — 04/12/2026:** Free 3 notas ativas inclusive cópias vinculadas, 1MiB agregado; editores/exportação mantidos. [Fonte vigente](../../product/30-growth/commercial-policy.md). A especificação original abaixo é histórica em caso de conflito comercial; evidências originais preservadas.
+
 03/12/2026 (Brasil). 14 decisões aprovadas. Fundação técnica em docs/design/20-notes-editor; não integração em src/, instalação, D1, deploy ou main. Relidos package.json, T04, T09 data-model/consistency, T19 rules. 
 CodeMirror 6 texto/código e ProseMirror rich são candidatos MIT (ver editors.md); não fixar versões até PoC/lockfile/SCA. Arquivos editors.md, content-and-security.md, history-and-sync.md, note-policy.mjs, checks.mjs, prototype.html, evidence.md.
 Complementos candidatos: título 150 pontos Unicode/600 bytes, rich v1 blocos planos h1–h3/parágrafo/lista, runs de texto com 3 marks, 20k runs, linguagem enum inicial; links clicáveis não incluídos no codec v1 (T04 previa links: preservar texto/URL literal, validar suporte seguro antes de release, não apagar legado), linha rich = bloco/item, bytes = JSON canônico, histórico por save de conteúdo/título (não por marcação), restauração gera nova revisão, preservar histórico existente até expiração em downgrade. 

@@ -1,4 +1,7 @@
 # Nottiva — Tarefa 27: assinaturas
+
+> **Revisão T30 — 04/12/2026:** Preço 1490/8990 centavos e quotas T30. Modelo/testes/protótipo T27 são baseline histórica, não checkout vigente. [Fonte vigente](../../product/30-growth/commercial-policy.md). A especificação original abaixo é histórica em caso de conflito comercial; evidências originais preservadas.
+
 04/12/2026. 15 decisões aprovadas: 990/7490 centavos BRL, avaliar gateways Web/Google Pay, Play Billing Android, uma conta/entitlement, evitar duplicidade, verificação servidor, cancelamento até fim pago, estados oficiais, downgrade sem perda, lease acesso 7d e PRO até 24h candidatos, sem trial, oferta discreta, central gestão, capacidade financeira, sandbox.
 Relidos T04/05/06, T09 schema.sql, T26 local-storage-and-security, FREE_TIER.md. Fundação técnica sem src/Worker/D1/Android runtime. Stripe Checkout+Billing candidato principal por portal/documentação; Asaas alternativa econômica, Mercado Pago alternativa. RTDN Pub/Sub dependência faturamento a resolver antes de vendas Android. Sem contratação, chave/cartão/cobrança/billing/deploy/merge.
 Reproduzir node docs/engineering/27-billing/checks.mjs. Protótipo sintético via HTTP local. Complementos: checkout lock por conta, reconciliação lease/fence, Stripe sem grace extra automática além período pago, mudanças de período próximo ciclo quando suportado, reserva financeira ilustrativa 6% tributos +3% riscos (não alíquota fiscal).

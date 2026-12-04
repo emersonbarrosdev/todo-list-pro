@@ -1,4 +1,7 @@
 # Nottiva — Tarefa 21: vínculos de notas
+
+> **Revisão T30 — 04/12/2026:** Cada instância conta para 3 notas Free; preservar vínculos e dados acima da quota. [Fonte vigente](../../product/30-growth/commercial-policy.md). A especificação original abaixo é histórica em caso de conflito comercial; evidências originais preservadas.
+
 04/12/2026 (Brasil). As 14 decisões aprovadas consolidam a independência de original/cópias, exclusividade, criação por seletor/drag, múltiplas abas, desvinculação preservando dados, ciclo de lixeira T19, COW e quotas, dirty guard e testes.
 Fundação técnica, sem alteração de src, produção, dependências ou main. Relidos T09 schema, T19 rules e T20 history/content. Arquivos rules.md, data-and-sync.md, ux-and-acceptance.md, link-guards.sql, test_links.py, prototype.html, evidence.md.
 Complementos candidatos: até 10/50 notas vinculadas ativas por tarefa (Free/PRO), permitir uma cópia por origem por tarefa como default, duplicação explícita distinta futura; biblioteca exibe cópias e exclusivas em filtro próprio; copiar somente snapshot salvo, sem histórico/marcações; detach mantém ID e limpa origem, vínculo aposentado não reativa; novo vínculo cria nova instância. Quotas e política comercial precisam validar antes da publicação.
