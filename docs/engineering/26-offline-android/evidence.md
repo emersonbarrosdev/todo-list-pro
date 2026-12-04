@@ -1,0 +1,55 @@
+# Evidências T26
+51 verificações JS isoladas aprovadas. Primeira execução falhou por argumentos omitidos na fixture save, corrigidos.
+- PASS typing no outbox
+- PASS disk failure retains draft
+- PASS local saved
+- PASS sent snapshot
+- PASS dependent waits
+- PASS dependent cannot send
+- PASS foreign owner denied
+- PASS server rollback
+- PASS quota rollback
+- PASS server revision
+- PASS lost ack replay
+- PASS changed payload same id
+- PASS foreign ack denied
+- PASS wrong body ack denied
+- PASS failed ack retains queue
+- PASS ack never jumps cursor
+- PASS dependency materializes base
+- PASS second confirmed
+- PASS foreign feed empty
+- PASS foreign page denied
+- PASS bounded page
+- PASS failed page no cursor
+- PASS stale row ignored
+- PASS replayed page rejected
+- PASS cursor reaches high
+- PASS concurrent conflict
+- PASS both versions
+- PASS no blind retry
+- PASS explicit confirm
+- PASS new id new base
+- PASS resolved revision
+- PASS tombstone
+- PASS no resurrection
+- PASS local edit preserved
+- PASS expired cursor
+- PASS old op window
+- PASS unverified bootstrap denied
+- PASS resync keeps drafts
+- PASS resync keeps op
+- PASS resync reconcile
+- PASS no expired replay
+- PASS 401 reauth
+- PASS 409 review
+- PASS 410 resync
+- PASS 429 bounded
+- PASS valid offline lease
+- PASS first online required
+- PASS expired denied
+- PASS wrong owner
+- PASS clock rollback
+- PASS locked denied
+15 verificações SQLite 3.46.1 em arquivo temporário local: draft no outbox; saved entity survives close; outbox survives close; draft removed on committed save; failed save rolls back entity; failed save retains draft; same id isolated by owner; conflict preserves both; failed page does not advance cursor; ack removes only own outbox; ack does not jump pull cursor; ack does not erase dirty draft; migration preserves pending op; migration version persists; integrity. Git blob esperado f8301226ea3804dae79e9ff34c2b7c6acc2796c1. WAL, synchronous FULL, FK ON. Close/reopen normal, não power loss/force-stop. Fixture não schema T09 integral nem adapter Android.
+Limitações: JS em memória, um recurso texto, numeric cursor interno, digest não crypto, owner/lease/window/bootstrap verified sintéticos, sem auth, D1, multi-entity tx, real cursor, retention, encrypted DB, IndexedDB, browser/concurrency. SQLite não prova plugin/device/SQLCipher/Keystore/crash. Prototype não rodado em browser. Node22.16.0 local, Java disponível, adb ausente; sem SDK/build Angular/Android/APK/AAB. appId/major/lease/limites candidatos. Nenhum src, dado real, deploy ou merge alterado. Gates release-and-tests.md.

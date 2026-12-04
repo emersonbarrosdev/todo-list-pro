@@ -1,0 +1,35 @@
+import {client,server,edit,save,prepare,commit,ack,page,pull,conflict,resolve,startResync,finishResync,status,retry,offlineAccess} from "./sync-policy.mjs";
+export function runChecks(){
+ const out=[],check=(name,ok)=>{if(!ok)throw Error(name);out.push(name)};
+ let s=server(),a=client("a");
+ a=edit(a,"t","first");check("typing no outbox",a.queue.length===0&&status(a,"t")==="draft");
+ check("disk failure retains draft",save(a,"t","x",{diskOK:false}).client===a);
+ a=save(a,"t","x").client;check("local saved",a.queue.length===1&&status(a,"t")==="local_saved");
+ let p=prepare(a,"x");a=p.client;const first=p.op;check("sent snapshot",first.body==="first");
+ a=save(edit(a,"t","second"),"t","y").client;check("dependent waits",a.queue[1].base===null&&a.queue[1].depends==="x");check("dependent cannot send",!prepare(a,"y").ok);
+ check("foreign owner denied",!commit(s,"b",first).ok);check("server rollback",commit(s,"a",first,{writeOK:false}).server===s);check("quota rollback",commit(s,"a",first,{quotaOK:false}).server===s);
+ let q=commit(s,"a",first);s=q.server;check("server revision",q.ack.row.rev===1&&s.events.length===1);
+ let replay=commit(s,"a",first);check("lost ack replay",replay.ok&&replay.replay&&replay.server===s&&replay.ack.seq===q.ack.seq);check("changed payload same id",!commit(s,"a",{...first,body:"changed"}).ok);
+ check("foreign ack denied",!ack(a,{...q.ack,owner:"b"}).ok);check("wrong body ack denied",!ack(a,{...q.ack,row:{...q.ack.row,body:"wrong"}}).ok);check("failed ack retains queue",ack(a,q.ack,{diskOK:false}).client===a);
+ a=ack(a,q.ack).client;check("ack never jumps cursor",a.cursor===0);check("dependency materializes base",a.queue[0].base===1&&a.queue[0].body==="second");
+ p=prepare(a,"y");a=p.client;q=commit(s,"a",p.op);s=q.server;a=ack(a,q.ack).client;check("second confirmed",a.remote.t.body==="second"&&status(a,"t")==="synced");
+ check("foreign feed empty",page(s,"b",0).events.length===0);check("foreign page denied",!pull(client("b"),page(s,"a",0)).ok);
+ let pa=page(s,"a",0,1);check("bounded page",pa.events.length===1&&pa.next===1);check("failed page no cursor",pull(a,pa,{diskOK:false}).client===a);a=pull(a,pa).client;check("stale row ignored",a.remote.t.rev===2);check("replayed page rejected",!pull(a,pa).ok);a=pull(a,page(s,"a",a.cursor)).client;check("cursor reaches high",a.cursor===s.seq);
+ let web=pull(client("a"),page(s,"a",0)).client;
+ a=save(edit(a,"t","android"),"t","z").client;web=save(edit(web,"t","web"),"t","w").client;
+ p=prepare(web,"w");web=p.client;q=commit(s,"a",p.op);s=q.server;web=ack(web,q.ack).client;
+ p=prepare(a,"z");a=p.client;q=commit(s,"a",p.op);check("concurrent conflict",q.code==="REVISION_CONFLICT");a=conflict(a,"z",q.remote).client;check("both versions",a.conflicts.t.local==="android"&&a.conflicts.t.remote.body==="web");check("no blind retry",!prepare(a,"z").ok);check("explicit confirm",!resolve(a,"t","reapply","new").ok);
+ a=resolve(a,"t","reapply","new",{confirmed:true}).client;check("new id new base",a.queue[0].opId==="new"&&a.queue[0].base===3);p=prepare(a,"new");a=p.client;q=commit(s,"a",p.op);s=q.server;a=ack(a,q.ack).client;check("resolved revision",a.remote.t.rev===4);
+ web=pull(web,page(s,"a",web.cursor)).client;web=save(web,"t","del",{kind:"delete"}).client;p=prepare(web,"del");web=p.client;q=commit(s,"a",p.op);s=q.server;check("tombstone",q.ack.row.deleted&&q.ack.row.body===null);
+ a=save(edit(a,"t","offline edit"),"t","old").client;p=prepare(a,"old");a=p.client;q=commit(s,"a",p.op);a=conflict(a,"old",q.remote).client;check("no resurrection",!resolve(a,"t","reapply","restore",{confirmed:true}).ok);check("local edit preserved",a.conflicts.t.local==="offline edit");
+ a=edit(a,"n","unsaved note");const oldDraft=JSON.stringify(a.drafts);s.floor.a=s.seq;
+ check("expired cursor",page(s,"a",0).code==="RESYNC_REQUIRED");check("old op window",commit(s,"a",p.op,{validWindow:false}).code==="RESYNC_REQUIRED");
+ a=startResync(a);check("unverified bootstrap denied",!finishResync(a,[],s.seq).ok);
+ a=finishResync(a,Object.values(s.rows).filter(r=>r.owner==="a"),s.seq,{verified:true}).client;
+ check("resync keeps drafts",JSON.stringify(a.drafts)===oldDraft);check("resync keeps op",a.queue[0].opId==="old"&&a.queue[0].body==="offline edit");check("resync reconcile",a.queue[0].state==="reconcile");check("no expired replay",!prepare(a,"old").ok);
+ check("401 reauth",retry(401,0)==="reauth");check("409 review",retry(409,0)==="review");check("410 resync",retry(410,0)==="resync");check("429 bounded",retry(429,2)==="bounded_retry"&&retry(429,3)==="manual");
+ const g={owner:"a",grant:{owner:"a",verified:true,validUntil:2000},now:1000,lastSeen:900,firstOnline:true,unlocked:true};
+ check("valid offline lease",offlineAccess(g));check("first online required",!offlineAccess({...g,firstOnline:false}));check("expired denied",!offlineAccess({...g,now:2000}));check("wrong owner",!offlineAccess({...g,owner:"b"}));check("clock rollback",!offlineAccess({...g,lastSeen:1001}));check("locked denied",!offlineAccess({...g,unlocked:false}));
+ return out;
+}
+const r=runChecks();for(const n of r)console.log("PASS "+n);console.log(r.length+" checks passed");
