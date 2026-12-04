@@ -1,0 +1,1 @@
+import {writeFileSync} from "node:fs";import {catalogs} from "./catalogs.mjs";import {render,files} from "./render.mjs";for(const [l,f] of Object.entries(files))writeFileSync(new URL(f,import.meta.url),render(catalogs[l],l));

@@ -1,0 +1,4 @@
+# Nottiva — Tarefa 28: landing page
+04/12/2026. 15 decisões aprovadas: proposta tarefas+notas, marca roxa, CTA gratuito/demo, dados fictícios, diferenciais, inteligência somente homologada, planos 990/7490 centavos, Quem somos/FAQ, provas reais, PT-BR/EN/ES, SSG/SEO, privacidade e testes. Relidos T01/02, T11 tokens, T12 i18n, T27, app.routes.ts, wrangler.json e FREE_TIER.md.
+Protótipo estático index.html/en.html/es.html, sem registro/checkout/analytics/rede externa; ações em memória. Servir raiz do repo por HTTP local (python -m http.server 8000) e abrir /docs/design/28-landing/index.html. node docs/design/28-landing/checks.mjs verifica regras e HTML; node docs/design/28-landing/generate.mjs regenera páginas.
+Complementos candidatos: headline, rotas /en/ /es/, pré-renderização pública, budgets/métricas. Sem src/DNS/deploy/main. Domínio e registro de marca pendentes, copy e oferta sujeitos à revisão e capacidade. Protótipo não é lançamento.
