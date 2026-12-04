@@ -89,7 +89,8 @@ npm test
 # Medir cobertura V8 das regras de domínio compartilhadas (mínimo 80% por arquivo)
 npm run test:coverage
 
-# Inventariar licenças após build, sem aprovação jurídica automática
+# Preparar aviso Web e inventariar licenças após build de produção
+npm run quality:prepare-web-notices
 npm run quality:licenses
 
 # Executar testes em modo watch

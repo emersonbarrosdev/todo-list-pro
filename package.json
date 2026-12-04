@@ -10,10 +10,11 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "deploy": "npm run build && wrangler deploy --config wrangler.json",
+    "deploy": "npm run build -- --configuration production && npm run quality:prepare-web-notices && wrangler deploy --config wrangler.json",
     "preview": "wrangler dev --config wrangler.json",
     "test:coverage": "vitest run --coverage",
-    "quality:licenses": "node scripts/quality-licenses.mjs"
+    "quality:licenses": "node scripts/quality-licenses.mjs",
+    "quality:prepare-web-notices": "node scripts/prepare-web-notices.mjs"
   },
   "private": true,
   "dependencies": {

@@ -45,7 +45,10 @@ jobs:
       - run: npm run test:coverage
       - run: npm ls --all --omit=optional > /tmp/nottiva-npm-tree.txt
       - run: npx --no-install wrangler --version
+      - run: npm run quality:prepare-web-notices
       - run: npm run quality:licenses
+      - run: npm sbom --sbom-format=cyclonedx --package-lock-only > /tmp/nottiva-sbom.json
+      - run: node -e "const b=require('/tmp/nottiva-sbom.json'); if(b.bomFormat!=='CycloneDX'||!b.components?.length) process.exit(1); console.log('SBOM components:',b.components.length)"
       - run: npm audit --audit-level=high
       - run: npm audit --omit=dev --audit-level=high
   e2e:
