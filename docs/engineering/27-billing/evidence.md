@@ -1,0 +1,65 @@
+# Evidências
+62 verificações JS isoladas aprovadas.
+- PASS free default
+- PASS invalid signature
+- PASS reject verified
+- PASS reject bound
+- PASS reject productOK
+- PASS reject paid
+- PASS wrong environment
+- PASS wrong merchant
+- PASS rollback
+- PASS active PRO
+- PASS other owner Free
+- PASS expiry by clock
+- PASS replayed event
+- PASS stale fetch
+- PASS immutable owner
+- PASS cancel retains period
+- PASS refund revoke
+- PASS late snapshot rejected
+- PASS pending no grant
+- PASS pending no ack
+- PASS play account PRO
+- PASS durable ack job fixture
+- PASS duplicate purchased no extra job
+- PASS hold denies
+- PASS grace retains
+- PASS cross owner replacement
+- PASS unverified link
+- PASS old token superseded
+- PASS superseded token cannot regrant
+- PASS duplicate not stacked
+- PASS one revoked other valid
+- PASS monthly price
+- PASS annual price
+- PASS checkout gate enabled
+- PASS checkout gate capacity
+- PASS checkout gate online
+- PASS no web checkout Android
+- PASS Play checkout Android
+- PASS active blocks purchase
+- PASS pending blocks purchase
+- PASS uncertain intent blocks
+- PASS downgrade unchanged
+- PASS downgrade reduction
+- PASS downgrade growth denied
+- PASS independent dimensions
+- PASS negative invalid
+- PASS offline PRO
+- PASS PRO expires Free
+- PASS access expiry locks
+- PASS device mismatch
+- PASS clock rollback
+- PASS provider expiry
+- PASS overlong grant
+- PASS stripe 990
+- PASS stripe 7490
+- PASS asaas 990
+- PASS asaas 7490
+- PASS play 990
+- PASS play 7490
+- PASS annual savings
+- PASS 50 subscribers
+- PASS contribution below net
+Primeira execução falhou em Stripe mensal: arredondamento separado dos componentes resulta 86 centavos, não 85; corrigida fixture e documentação. Valores ilustrativos, não extrato real. Autenticidade/vínculo/pagamento/fence/clock/assinatura são fixtures; não prova criptografia, webhook, D1, concorrência de checkout, lock real, reconciliação provider, execução de ack job, fiscal ledger ou refund. Prototype em memória não executado navegador. Nenhuma conta/chave/cartão/billing/compra/sandbox real, SDK instalado, runtime, deploy ou merge. Propostas e blockers README/providers/test-plan.
