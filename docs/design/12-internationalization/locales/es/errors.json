@@ -1,0 +1,19 @@
+{
+  "errors.UNKNOWN": "Algo salió mal. Inténtalo de nuevo.",
+  "errors.BAD_REQUEST": "No se pudo procesar la solicitud.",
+  "errors.UNAUTHENTICATED": "Inicia sesión de nuevo para continuar.",
+  "errors.FORBIDDEN": "No tienes acceso a este recurso.",
+  "errors.NOT_FOUND": "El elemento no se encontró o no está disponible.",
+  "errors.REVISION_CONFLICT": "Este elemento se modificó en otro dispositivo.",
+  "errors.IDEMPOTENCY_CONFLICT": "No se pudo confirmar esta operación. Revísala antes de reintentar.",
+  "errors.QUOTA_EXCEEDED": "Se ha alcanzado el límite del plan. Tus datos se han conservado.",
+  "errors.RESYNC_REQUIRED": "Debemos actualizar tus datos locales. Los cambios pendientes se conservarán.",
+  "errors.PAYLOAD_TOO_LARGE": "El contenido supera el tamaño permitido.",
+  "errors.VALIDATION_ERROR": "Comprueba los campos introducidos.",
+  "errors.RATE_LIMITED": "Demasiadas solicitudes. Espera antes de reintentar.",
+  "errors.SERVICE_UNAVAILABLE": "Servicio temporalmente no disponible.",
+  "errors.NOTE_LIMIT": "La nota supera los límites del plan.",
+  "errors.HISTORY_LIMIT": "No se pudo registrar otra versión en el historial.",
+  "errors.NETWORK": "No se pudo conectar. Comprueba tu conexión.",
+  "errors.REQUIRED": "Completa este campo."
+}

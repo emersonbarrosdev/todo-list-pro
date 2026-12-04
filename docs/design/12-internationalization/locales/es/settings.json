@@ -1,0 +1,20 @@
+{
+  "settings.title": "Configuración",
+  "settings.language": "Idioma de la interfaz",
+  "settings.language.pt-BR": "Português (Brasil)",
+  "settings.language.en": "English",
+  "settings.language.es": "Español",
+  "settings.appearance": "Apariencia",
+  "settings.theme": "Tema",
+  "settings.theme.light": "Claro",
+  "settings.theme.dark": "Oscuro",
+  "settings.theme.purple": "Nottiva Purple",
+  "settings.theme.neo": "Neo",
+  "settings.theme.starpulse": "StarPulse",
+  "settings.reduceMotion": "Reducir movimiento",
+  "settings.storage": "Almacenamiento",
+  "settings.storageUsed": "{{used}} de {{limit}} utilizados",
+  "settings.account": "Mi cuenta",
+  "settings.timeZone": "Zona horaria",
+  "settings.savePreferences": "Guardar preferencias"
+}

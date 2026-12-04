@@ -1,0 +1,19 @@
+{
+  "sync.draft": "Unsaved changes",
+  "sync.saving": "Saving…",
+  "sync.local": "Saved on this device",
+  "sync.pending": "Waiting for connection",
+  "sync.syncing": "Syncing…",
+  "sync.synced": "Synced",
+  "sync.offline": "You are offline.",
+  "sync.error": "Sync failed. Your content has been preserved.",
+  "sync.conflict": "Sync conflict",
+  "sync.compare": "Compare versions",
+  "sync.keepRemote": "Keep server version",
+  "sync.keepCopy": "Save my version as a copy",
+  "sync.closeWarning": "You have unsaved changes. What would you like to do?",
+  "sync.discard": "Discard changes",
+  "sync.keepEditing": "Keep editing",
+  "sync.recoverDraft": "Recover local draft",
+  "sync.localFailure": "Couldn't save on this device. Do not close the editor."
+}

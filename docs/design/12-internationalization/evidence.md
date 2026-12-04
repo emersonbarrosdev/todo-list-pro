@@ -1,0 +1,42 @@
+# Evidências e plano de testes
+Executados 39 checks em JavaScript isolado usando os mesmos dados/funções serializados em locales, reference.mjs e checks.mjs. Reproduzir com node checks.mjs em runtime com Intl/ICU. Não executado via Angular/ngx-translate, navegador ou Android. 258 chaves x 3 idiomas, 774 entradas, 15 domínios. 
+- PASS pt-BR keys match
+- PASS pt-BR values nonempty and text only
+- PASS pt-BR placeholder parity
+- PASS pt-BR tasks.count plural 0,1,2,1000000
+- PASS pt-BR notes.count plural 0,1,2,1000000
+- PASS pt-BR notes.lines plural 0,1,2,1000000
+- PASS pt-BR trash.days plural 0,1,2,1000000
+- PASS pt-BR unknown API error safe fallback
+- PASS pt-BR civil date stable
+- PASS pt-BR BRL no conversion
+- PASS en keys match
+- PASS en values nonempty and text only
+- PASS en placeholder parity
+- PASS en tasks.count plural 0,1,2,1000000
+- PASS en notes.count plural 0,1,2,1000000
+- PASS en notes.lines plural 0,1,2,1000000
+- PASS en trash.days plural 0,1,2,1000000
+- PASS en unknown API error safe fallback
+- PASS en civil date stable
+- PASS en BRL no conversion
+- PASS es keys match
+- PASS es values nonempty and text only
+- PASS es placeholder parity
+- PASS es tasks.count plural 0,1,2,1000000
+- PASS es notes.count plural 0,1,2,1000000
+- PASS es notes.lines plural 0,1,2,1000000
+- PASS es trash.days plural 0,1,2,1000000
+- PASS es unknown API error safe fallback
+- PASS es civil date stable
+- PASS es BRL no conversion
+- PASS normalize regional variants
+- PASS unsupported and invalid fallback
+- PASS browser language order
+- PASS local explicit pending wins
+- PASS remote preference wins over device
+- PASS invalid date rejected
+- PASS instant uses independent zone
+- PASS annual savings cents
+- PASS no UI translation of user data
+Limites: testes de chaves e placeholders não demonstram qualidade linguística; check de moeda exemplifica formatação sem conversão, não valida checkout; teste de conteúdo original é fixture de política, não integração. Não há teste visual, offline real, sincronização real, plural em UI, recurso nativo ou build. T07 DNS/Node não revalidados. Testes obrigatórios: importar JSON e trocar idioma sem reload com ngx-translate; ausência de flash/mixed locale; fallback por chave somente em falha, telemetria minimizada de chave, CI falha para tradução ausente; login/logout/troca conta/conflito e preview/cancel/save; offline web previamente cacheada e APK cold start; idioma do OS não sobrescreve escolha salva; texto usuário/código imutáveis; componentes, aria labels, Clerk e notificações localizados; layout 320/390/768/1440, expansão 30–50%, zoom e leitores de tela; formatos/datas civis/timezones/DST e entrada numérica; plural zero/one/many/other relevantes; teste de caracteres Unicode, placeholders e sanitização; oferta mensal/anual em BRL e total, versão legal aprovada; nenhum texto hardcoded no escopo final (inventário e lint durante refatoração). Não publicar claims/termos provisórios. Revisão humana PT-BR/EN/ES. Gate T31, testes de feature em cada etapa.

@@ -1,0 +1,10 @@
+{
+  "trash.title": "Lixeira",
+  "trash.empty": "A lixeira está vazia.",
+  "trash.move": "Mover para a lixeira",
+  "trash.permanent": "Excluir definitivamente",
+  "trash.warning": "Esta ação não poderá ser desfeita.",
+  "trash.days.zero": "Exclusão programada para hoje",
+  "trash.days.one": "Exclusão em {{count}} dia",
+  "trash.days.other": "Exclusão em {{count}} dias"
+}

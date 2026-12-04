@@ -1,0 +1,19 @@
+{
+  "sync.draft": "Alterações não salvas",
+  "sync.saving": "Salvando…",
+  "sync.local": "Salvo no dispositivo",
+  "sync.pending": "Aguardando conexão",
+  "sync.syncing": "Sincronizando…",
+  "sync.synced": "Sincronizado",
+  "sync.offline": "Você está offline.",
+  "sync.error": "Não foi possível sincronizar. Seu conteúdo foi preservado.",
+  "sync.conflict": "Conflito de sincronização",
+  "sync.compare": "Comparar versões",
+  "sync.keepRemote": "Manter versão do servidor",
+  "sync.keepCopy": "Salvar minha versão como cópia",
+  "sync.closeWarning": "Você tem alterações não salvas. O que deseja fazer?",
+  "sync.discard": "Descartar alterações",
+  "sync.keepEditing": "Continuar editando",
+  "sync.recoverDraft": "Recuperar rascunho local",
+  "sync.localFailure": "Não foi possível salvar neste dispositivo. Não feche o editor."
+}

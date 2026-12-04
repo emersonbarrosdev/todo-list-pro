@@ -1,0 +1,18 @@
+{
+  "intelligence.translate": "Traducir contenido",
+  "intelligence.selection": "Traducir selección",
+  "intelligence.all": "Traducir todo el texto",
+  "intelligence.target": "Idioma de destino",
+  "intelligence.original": "Original",
+  "intelligence.result": "Resultado",
+  "intelligence.keepOriginal": "Conservar original",
+  "intelligence.apply": "Aplicar resultado",
+  "intelligence.local": "Procesamiento en el dispositivo",
+  "intelligence.remote": "Procesamiento externo",
+  "intelligence.review": "Revisa el contenido antes de continuar.",
+  "intelligence.provider": "Proveedor: {{provider}}",
+  "intelligence.send": "Enviar y generar resultado",
+  "intelligence.summarize": "Resumir texto",
+  "intelligence.suggest": "Sugerir próximos pasos",
+  "intelligence.exhausted": "Se ha alcanzado la cuota disponible."
+}

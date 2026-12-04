@@ -1,0 +1,11 @@
+{
+  "calendar.title": "My calendar",
+  "calendar.month": "Month",
+  "calendar.week": "Week",
+  "calendar.day": "Day",
+  "calendar.today": "Today",
+  "calendar.previous": "Previous period",
+  "calendar.next": "Next period",
+  "calendar.reminder": "Reminder",
+  "calendar.noEvents": "No scheduled items in this period."
+}

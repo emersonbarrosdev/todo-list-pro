@@ -1,0 +1,11 @@
+{
+  "calendar.title": "Mi calendario",
+  "calendar.month": "Mes",
+  "calendar.week": "Semana",
+  "calendar.day": "Día",
+  "calendar.today": "Hoy",
+  "calendar.previous": "Periodo anterior",
+  "calendar.next": "Periodo siguiente",
+  "calendar.reminder": "Recordatorio",
+  "calendar.noEvents": "No hay elementos programados en este periodo."
+}

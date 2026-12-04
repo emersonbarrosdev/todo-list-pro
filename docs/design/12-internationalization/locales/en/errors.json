@@ -1,0 +1,19 @@
+{
+  "errors.UNKNOWN": "Something went wrong. Try again.",
+  "errors.BAD_REQUEST": "The request could not be processed.",
+  "errors.UNAUTHENTICATED": "Sign in again to continue.",
+  "errors.FORBIDDEN": "You do not have access to this resource.",
+  "errors.NOT_FOUND": "The item was not found or is unavailable.",
+  "errors.REVISION_CONFLICT": "This item was changed on another device.",
+  "errors.IDEMPOTENCY_CONFLICT": "This operation could not be confirmed. Review it before trying again.",
+  "errors.QUOTA_EXCEEDED": "Your plan limit has been reached. Your data has been preserved.",
+  "errors.RESYNC_REQUIRED": "Your local data needs to be refreshed. Pending changes will be preserved.",
+  "errors.PAYLOAD_TOO_LARGE": "The content exceeds the allowed size.",
+  "errors.VALIDATION_ERROR": "Check the information you entered.",
+  "errors.RATE_LIMITED": "Too many requests. Wait before trying again.",
+  "errors.SERVICE_UNAVAILABLE": "Service temporarily unavailable.",
+  "errors.NOTE_LIMIT": "The note exceeds your plan limits.",
+  "errors.HISTORY_LIMIT": "Another historical version could not be recorded.",
+  "errors.NETWORK": "Couldn't connect. Check your connection.",
+  "errors.REQUIRED": "Fill in this field."
+}

@@ -1,0 +1,12 @@
+{
+  "projects.title": "Meus projetos",
+  "projects.new": "Novo projeto",
+  "projects.name": "Nome do projeto",
+  "projects.none": "Sem projeto",
+  "projects.folder": "Pasta",
+  "projects.newFolder": "Nova pasta",
+  "projects.pin": "Fixar",
+  "projects.unpin": "Desafixar",
+  "projects.archived": "Projetos arquivados",
+  "projects.empty": "Nenhum projeto criado."
+}

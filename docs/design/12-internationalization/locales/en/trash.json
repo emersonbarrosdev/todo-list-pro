@@ -1,0 +1,10 @@
+{
+  "trash.title": "Trash",
+  "trash.empty": "The trash is empty.",
+  "trash.move": "Move to trash",
+  "trash.permanent": "Delete permanently",
+  "trash.warning": "This action cannot be undone.",
+  "trash.days.zero": "Scheduled for deletion today",
+  "trash.days.one": "Deletion in {{count}} day",
+  "trash.days.other": "Deletion in {{count}} days"
+}

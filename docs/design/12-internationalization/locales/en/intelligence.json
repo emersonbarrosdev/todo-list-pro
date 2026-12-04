@@ -1,0 +1,18 @@
+{
+  "intelligence.translate": "Translate content",
+  "intelligence.selection": "Translate selection",
+  "intelligence.all": "Translate all text",
+  "intelligence.target": "Target language",
+  "intelligence.original": "Original",
+  "intelligence.result": "Result",
+  "intelligence.keepOriginal": "Keep original",
+  "intelligence.apply": "Apply result",
+  "intelligence.local": "On-device processing",
+  "intelligence.remote": "External processing",
+  "intelligence.review": "Review the content before continuing.",
+  "intelligence.provider": "Provider: {{provider}}",
+  "intelligence.send": "Send and generate result",
+  "intelligence.summarize": "Summarize text",
+  "intelligence.suggest": "Suggest next steps",
+  "intelligence.exhausted": "The available allowance has been reached."
+}

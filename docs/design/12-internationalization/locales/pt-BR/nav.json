@@ -1,0 +1,17 @@
+{
+  "nav.workspace": "Meu espaço",
+  "nav.tasks": "Tarefas",
+  "nav.notes": "Notas",
+  "nav.projects": "Projetos",
+  "nav.calendar": "Calendário",
+  "nav.today": "Hoje",
+  "nav.all": "Todas as tarefas",
+  "nav.pinned": "Fixados",
+  "nav.trash": "Lixeira",
+  "nav.settings": "Configurações",
+  "nav.statistics": "Estatísticas",
+  "nav.assistant": "Assistente",
+  "nav.expand": "Expandir menu",
+  "nav.collapse": "Recolher menu",
+  "nav.open": "Abrir menu"
+}

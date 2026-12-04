@@ -1,0 +1,12 @@
+{
+  "projects.title": "My projects",
+  "projects.new": "New project",
+  "projects.name": "Project name",
+  "projects.none": "No project",
+  "projects.folder": "Folder",
+  "projects.newFolder": "New folder",
+  "projects.pin": "Pin",
+  "projects.unpin": "Unpin",
+  "projects.archived": "Archived projects",
+  "projects.empty": "No projects created."
+}

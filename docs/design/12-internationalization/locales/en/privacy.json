@@ -1,0 +1,14 @@
+{
+  "privacy.title": "Privacy and security",
+  "privacy.terms": "Terms of Use",
+  "privacy.policy": "Privacy Policy",
+  "privacy.accept": "I have read and accept the Terms of Use.",
+  "privacy.acknowledge": "I acknowledge the Privacy Policy.",
+  "privacy.export": "Export my data",
+  "privacy.deleteAccount": "Delete my account",
+  "privacy.sessions": "Sessions and devices",
+  "privacy.providers": "External services",
+  "privacy.preferences": "Privacy preferences",
+  "privacy.contact": "Privacy contact",
+  "privacy.revoke": "Withdraw optional consent"
+}

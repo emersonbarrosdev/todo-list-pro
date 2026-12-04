@@ -1,0 +1,19 @@
+{
+  "errors.UNKNOWN": "Algo deu errado. Tente novamente.",
+  "errors.BAD_REQUEST": "Não foi possível processar a solicitação.",
+  "errors.UNAUTHENTICATED": "Entre novamente para continuar.",
+  "errors.FORBIDDEN": "Você não tem acesso a este recurso.",
+  "errors.NOT_FOUND": "O item não foi encontrado ou não está disponível.",
+  "errors.REVISION_CONFLICT": "Este item foi alterado em outro dispositivo.",
+  "errors.IDEMPOTENCY_CONFLICT": "Não foi possível confirmar esta operação. Revise antes de tentar novamente.",
+  "errors.QUOTA_EXCEEDED": "O limite do plano foi atingido. Seus dados foram preservados.",
+  "errors.RESYNC_REQUIRED": "Precisamos atualizar seus dados locais. As alterações pendentes serão preservadas.",
+  "errors.PAYLOAD_TOO_LARGE": "O conteúdo ultrapassa o tamanho permitido.",
+  "errors.VALIDATION_ERROR": "Verifique os campos informados.",
+  "errors.RATE_LIMITED": "Muitas solicitações. Aguarde antes de tentar novamente.",
+  "errors.SERVICE_UNAVAILABLE": "Serviço temporariamente indisponível.",
+  "errors.NOTE_LIMIT": "A nota ultrapassa os limites do plano.",
+  "errors.HISTORY_LIMIT": "Não foi possível registrar outra versão histórica.",
+  "errors.NETWORK": "Não foi possível conectar. Verifique sua conexão.",
+  "errors.REQUIRED": "Preencha este campo."
+}

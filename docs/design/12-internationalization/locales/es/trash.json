@@ -1,0 +1,10 @@
+{
+  "trash.title": "Papelera",
+  "trash.empty": "La papelera está vacía.",
+  "trash.move": "Mover a la papelera",
+  "trash.permanent": "Eliminar definitivamente",
+  "trash.warning": "Esta acción no se puede deshacer.",
+  "trash.days.zero": "Eliminación programada para hoy",
+  "trash.days.one": "Eliminación en {{count}} día",
+  "trash.days.other": "Eliminación en {{count}} días"
+}
