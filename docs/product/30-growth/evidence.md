@@ -1,0 +1,73 @@
+# Evidências T30
+70 verificações JS isoladas aprovadas:
+- PASS new price
+- PASS annual savings
+- PASS free quotas
+- PASS pro quotas preserved
+- PASS kanban gated
+- PASS dark gated
+- PASS purple gated
+- PASS neo gated
+- PASS starpulse gated
+- PASS list free
+- PASS light free
+- PASS notes free
+- PASS export free
+- PASS sync free
+- PASS offline free
+- PASS support free
+- PASS accessibility free
+- PASS unready feature blocked
+- PASS unknown blocked
+- PASS free fallback
+- PASS pro restores desired
+- PASS downgrade preserve
+- PASS downgrade reduce
+- PASS no growth
+- PASS independent dimensions
+- PASS bad data denied
+- PASS stripe monthly
+- PASS stripe annual
+- PASS play monthly
+- PASS play annual
+- PASS asaas monthly
+- PASS asaas annual
+- PASS MRR
+- PASS contribution
+- PASS invalid finance
+- PASS all gates
+- PASS 999 blocked
+- PASS gate organicValidated
+- PASS gate released
+- PASS gate retentionMeasured
+- PASS gate unitEconomics
+- PASS gate capacity
+- PASS gate privacy
+- PASS gate budgetApproved
+- PASS zero budget blocked
+- PASS capacity monitor
+- PASS capacity pause
+- PASS capacity protect
+- PASS unknown capacity
+- PASS event accepted
+- PASS no consent
+- PASS no text
+- PASS no arbitrary source
+- PASS no fake paid event
+- PASS task verified
+- PASS wrong owner denied
+- PASS draft denied
+- PASS seed denied
+- PASS opt out denied
+- PASS D7 exact
+- PASS D6 not D7
+- PASS zero denominator
+- PASS invalid ratio
+- PASS ratio
+- PASS admin role
+- PASS no MFA
+- PASS no ordinary access
+- PASS small cell
+- PASS review independent sentiment
+- PASS no first launch review
+Modelo financeiro 1000 contas: {"paid":50,"gross":522.75,"afterFees":466.925,"contribution":419.8775}. Fixtures role/receipt/consent, no real auth/MFA/crypto/DB/events/campaign. No browser, SEO indexing, Play Store, real billing, acquisition or user tests. Pricing exact approved; interpretation of 25 tasks/3 notes and one channel 1000 follows proposed for validation. Historical specs/fixtures intentionally retained and superseded, not evidence of runtime changes. No service/expense/deploy/merge.
