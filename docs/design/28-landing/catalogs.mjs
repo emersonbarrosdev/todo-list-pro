@@ -20,7 +20,7 @@ export const catalogs={
     "pain": "Transforme informação dispersa em ação.",
     "painText": "Uma tarefa no quadro, uma nota em outro aplicativo, um prazo perdido entre mensagens. A Nottiva propõe conectar o contexto ao trabalho.",
     "demo": "Veja como suas ideias se conectam",
-    "help": "Exemplos fictícios apenas em memória. Não insira dados pessoais. Recarregar, mudar de idioma ou reiniciar descarta o exemplo.",
+    "help": "Experimente o Kanban PRO e notas com exemplos fictícios apenas em memória. Não insira dados pessoais. Recarregar, mudar de idioma ou reiniciar descarta o exemplo.",
     "board": "Meu planejamento",
     "states": [
       "A fazer",
@@ -54,7 +54,7 @@ export const catalogs={
     "benefits": "Um espaço para suas ideias e seu trabalho",
     "features": [
       [
-        "Kanban",
+        "Kanban PRO",
         "Quatro estados para acompanhar o progresso."
       ],
       [
@@ -80,28 +80,28 @@ export const catalogs={
     ],
     "plans": "Comece simples. Evolua quando precisar.",
     "intro": "Preços planejados para o Brasil. Sem vendas nesta demonstração.",
-    "free": "Gratuito",
+    "free": "Gratuito Essencial",
     "month": "mês",
     "year": "ano",
     "monthly": "Mensal",
     "annual": "Anual",
-    "equiv": "Equivalente a R$ 6,24/mês. Cobrança anual integral de R$ 74,90.",
-    "saving": "Economia aproximada de 37% (R$ 43,90) frente a 12 mensalidades.",
+    "equiv": "Equivalente a R$ 7,49/mês. Cobrança anual integral de R$ 89,90.",
+    "saving": "Economia aproximada de 50% (R$ 88,90) frente a 12 mensalidades.",
     "freeFeatures": [
-      "200 tarefas ativas",
-      "100 notas ativas",
-      "5 projetos",
-      "Calendário básico",
-      "Temas claro e escuro",
-      "Exportação e sincronização previstas"
+      "25 tarefas ativas",
+      "3 notas ativas",
+      "2 projetos",
+      "Visualização em lista",
+      "Tema Claro",
+      "1 MiB por conta, calendário básico, exportação e sincronização previstas"
     ],
     "proFeatures": [
       "2.000 tarefas ativas",
       "1.000 notas ativas",
       "50 projetos",
-      "Histórico e filtros salvos",
+      "Kanban completo, histórico e filtros salvos",
       "Calendário avançado",
-      "Cinco temas"
+      "Cinco temas, incluindo Dark"
     ],
     "about": "Quem somos",
     "history": "A Nottiva é a evolução do projeto TODO-PRO, criada para reunir tarefas e anotações em uma experiência individual mais simples.",
@@ -183,7 +183,7 @@ export const catalogs={
     "pain": "Turn scattered information into action.",
     "painText": "A task on a board, a note in another app, a deadline lost in messages. Nottiva aims to connect context with work.",
     "demo": "See how your ideas connect",
-    "help": "Fictional examples in memory only. Do not enter personal data. Reloading, switching language or resetting discards the example.",
+    "help": "Try PRO Kanban and notes with fictional examples in memory only. Do not enter personal data. Reloading, switching language or resetting discards the example.",
     "board": "My planning",
     "states": [
       "To do",
@@ -217,7 +217,7 @@ export const catalogs={
     "benefits": "One space for ideas and work",
     "features": [
       [
-        "Kanban",
+        "Kanban PRO",
         "Four stages to track progress."
       ],
       [
@@ -243,28 +243,28 @@ export const catalogs={
     ],
     "plans": "Start simple. Grow when you need to.",
     "intro": "Planned Brazilian prices in BRL. No sales in this demo.",
-    "free": "Free",
+    "free": "Essential Free",
     "month": "month",
     "year": "year",
     "monthly": "Monthly",
     "annual": "Annual",
-    "equiv": "Equivalent to BRL 6.24/month. BRL 74.90 billed annually.",
-    "saving": "Save about 37% (BRL 43.90) versus 12 monthly payments.",
+    "equiv": "Equivalent to BRL 7.49/month. BRL 89.90 billed annually.",
+    "saving": "Save about 50% (BRL 88.90) versus 12 monthly payments.",
     "freeFeatures": [
-      "200 active tasks",
-      "100 active notes",
-      "5 projects",
-      "Basic calendar",
-      "Light and dark themes",
-      "Planned export and sync"
+      "25 active tasks",
+      "3 active notes",
+      "2 projects",
+      "List view",
+      "Light theme",
+      "1 MiB per account, basic calendar, planned export and sync"
     ],
     "proFeatures": [
       "2,000 active tasks",
       "1,000 active notes",
       "50 projects",
-      "History and saved filters",
+      "Full Kanban, history and saved filters",
       "Advanced calendar",
-      "Five themes"
+      "Five themes including Dark"
     ],
     "about": "About us",
     "history": "Nottiva is the evolution of the TODO-PRO project, designed to bring tasks and notes together in a simpler personal experience.",
@@ -346,7 +346,7 @@ export const catalogs={
     "pain": "Convierte información dispersa en acción.",
     "painText": "Una tarea en el tablero, una nota en otra aplicación, un plazo perdido entre mensajes. Nottiva propone conectar el contexto con el trabajo.",
     "demo": "Descubre cómo se conectan tus ideas",
-    "help": "Ejemplos ficticios solo en memoria. No introduzcas datos personales. Recargar, cambiar de idioma o reiniciar descarta el ejemplo.",
+    "help": "Prueba el Kanban PRO y las notas con ejemplos ficticios solo en memoria. No introduzcas datos personales. Recargar, cambiar de idioma o reiniciar descarta el ejemplo.",
     "board": "Mi planificación",
     "states": [
       "Por hacer",
@@ -380,7 +380,7 @@ export const catalogs={
     "benefits": "Un espacio para tus ideas y tu trabajo",
     "features": [
       [
-        "Kanban",
+        "Kanban PRO",
         "Cuatro estados para seguir el progreso."
       ],
       [
@@ -406,28 +406,28 @@ export const catalogs={
     ],
     "plans": "Empieza de forma sencilla. Amplía cuando lo necesites.",
     "intro": "Precios previstos para Brasil en BRL. Sin ventas en esta demostración.",
-    "free": "Gratuito",
+    "free": "Gratuito Esencial",
     "month": "mes",
     "year": "año",
     "monthly": "Mensual",
     "annual": "Anual",
-    "equiv": "Equivale a BRL 6,24/mes. Cobro anual de BRL 74,90.",
-    "saving": "Ahorra aproximadamente un 37 % (BRL 43,90) frente a 12 mensualidades.",
+    "equiv": "Equivale a BRL 7,49/mes. Cobro anual de BRL 89,90.",
+    "saving": "Ahorra aproximadamente un 50 % (BRL 88,90) frente a 12 mensualidades.",
     "freeFeatures": [
-      "200 tareas activas",
-      "100 notas activas",
-      "5 proyectos",
-      "Calendario básico",
-      "Temas claro y oscuro",
-      "Exportación y sincronización previstas"
+      "25 tareas activas",
+      "3 notas activas",
+      "2 proyectos",
+      "Vista de lista",
+      "Tema Claro",
+      "1 MiB por cuenta, calendario básico, exportación y sincronización previstas"
     ],
     "proFeatures": [
       "2.000 tareas activas",
       "1.000 notas activas",
       "50 proyectos",
-      "Historial y filtros guardados",
+      "Kanban completo, historial y filtros guardados",
       "Calendario avanzado",
-      "Cinco temas"
+      "Cinco temas, incluido Oscuro"
     ],
     "about": "Quiénes somos",
     "history": "Nottiva es la evolución del proyecto TODO-PRO, concebida para reunir tareas y notas en una experiencia personal más sencilla.",

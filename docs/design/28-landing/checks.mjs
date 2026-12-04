@@ -1,7 +1,7 @@
 import {readFileSync} from "node:fs";import {LOCALES,STATES,price,seed,add,advance,link,saveCopy,publishable,salesGate,analyticsEvent} from "./landing-policy.mjs";import {catalogs} from "./catalogs.mjs";import {render,esc,files} from "./render.mjs";
 export function runChecks(){
  const out=[],check=(n,v)=>{if(!v)throw Error(n);out.push(n)};
- const p=price();check("price",p.monthly===990&&p.annual===7490&&p.savings===4390&&Math.round(p.percent)===37&&p.equivalent===624);
+ const p=price();check("price",p.monthly===1490&&p.annual===8990&&p.savings===8890&&Math.round(p.percent)===50&&p.equivalent===749);
  const keys=Object.keys(catalogs["pt-BR"]).sort().join(",");
  for(const l of LOCALES){const c=catalogs[l],h=render(c,l);
  check(l+" parity",Object.keys(c).sort().join(",")===keys&&Object.values(c).every(x=>typeof x==="string"?x.trim():Array.isArray(x)&&x.length));

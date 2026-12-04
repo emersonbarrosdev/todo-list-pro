@@ -71,3 +71,4 @@
 - PASS review independent sentiment
 - PASS no first launch review
 Modelo financeiro 1000 contas: {"paid":50,"gross":522.75,"afterFees":466.925,"contribution":419.8775}. Fixtures role/receipt/consent, no real auth/MFA/crypto/DB/events/campaign. No browser, SEO indexing, Play Store, real billing, acquisition or user tests. Pricing exact approved; interpretation of 25 tasks/3 notes and one channel 1000 follows proposed for validation. Historical specs/fixtures intentionally retained and superseded, not evidence of runtime changes. No service/expense/deploy/merge.
+Follow-up: 71 checks passed after fail-closed unknown plan guard and stricter milestone receipt. T28 62 reference checks passed with revised catalog/price and three regenerated pages. Finance per subscriber 9.3385 after fees, 8.39755 after hypothetical reserves. No browser/real API.

@@ -63,3 +63,6 @@
 - PASS unknown event rejected
 - PASS bad locale rejected
 Primeira tentativa interrompida por TextEncoder indisponível após as regras; removida medição. HTML gerado do catálogo/renderer. checks.mjs inclui 3 comparações de arquivos adicionais no Node; verificar readback GitHub. Comparação de strings Intl depende de runtime/ICU, validar Node real. Sem browser/render visual, Lighthouse/CWV, indexação, acessibilidade assistiva, user tests, Angular/Clerk/Worker/D1, checkout ou analytics. Demo em memória, reset/reload descarta, não app real. Copy EN/ES human review pendente. Headline/rotas/budgets/métricas candidatos. Domínio/marca/legal/homologação pendentes. Sem src/serviço/custo/deploy/merge.
+
+## Revisão T30 (04/12/2026)
+62 verificações JS repetidas com preços e catálogos revisados. HTML regenerado nos três idiomas. Verificação visual/runtime continua pendente; manter histórico acima como T28, não resultado comercial vigente.
