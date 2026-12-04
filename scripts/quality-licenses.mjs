@@ -2,7 +2,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
-import { buildNotice, loadReviewedSdk } from './prepare-web-notices.mjs';
+import { buildNotice, loadReviewedSdk, loadNestedInventory, sourceDir, sourceFiles } from './prepare-web-notices.mjs';
 
 const lock = JSON.parse(readFileSync('package-lock.json', 'utf8'));
 const counts = {};
@@ -48,6 +48,11 @@ const expected = buildNotice(sdk);
 if (!publicNotice || !originalNotice || !readFileSync(publicNotice.path).equals(expected)) {
   throw new Error('Public notice missing or incomplete: preserve Angular notices and every original reviewed SDK attribution');
 }
+for (const [name,bytes] of Object.entries(sourceFiles())) {
+  if (!existsSync(join(sourceDir,name)) || !readFileSync(join(sourceDir,name)).equals(bytes)) throw Error('Public MPL source missing or changed: '+name);
+}
+const nested = loadNestedInventory();
+console.log('NESTED_NOTICE_VERIFIED '+JSON.stringify({observations:nested.observations.length,candidates:nested.candidates.length,sources:nested.sources.length}));
 for (const component of sdk.components) console.log('EMBEDDED_NOTICE_VERIFIED '+component.name+'@'+component.version);
 for (const entry of review) console.log('LICENSE_REVIEW ' + JSON.stringify(entry));
 console.log('LICENSE_INVENTORY ' + JSON.stringify({ locked: Object.keys(lock.packages).length - 1, installed, missingMetadata, missingTexts, runtimeMissingTexts, counts, emitted }));

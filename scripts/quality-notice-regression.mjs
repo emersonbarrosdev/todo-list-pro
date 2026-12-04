@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
-import { buildNotice, loadReviewedSdk, noticeDir, publicPath } from './prepare-web-notices.mjs';
+import { buildNotice, loadReviewedSdk, loadNestedInventory, noticeDir, publicPath, sourceDir } from './prepare-web-notices.mjs';
 
 const inventoryPath=join(noticeDir,'inventory.json');
 const manifest=loadReviewedSdk();
@@ -27,4 +27,12 @@ mutate(inventoryPath,b=>{
 mutate(inventoryPath,b=>{
   const m=JSON.parse(b);m.sdk.sha256='0'.repeat(64);return JSON.stringify(m);
 },()=>assert.throws(()=>loadReviewedSdk(),/SDK changed/));
-console.log('NOTICE_NEGATIVE_TESTS 4 passed (public truncation, source truncation, missing component, SDK drift)');
+mutate(join(noticeDir,'nested-inventory.json'),b=>{
+  const m=JSON.parse(b);m.observations=m.observations.slice(1);return JSON.stringify(m);
+},()=>assert.throws(()=>loadNestedInventory(),/inventory incomplete/));
+mutate(join(sourceDir,'ethereumjs-util.cjs.txt'),b=>b.subarray(0,b.length-10),()=>{
+  const run=spawnSync(process.execPath,['scripts/quality-licenses.mjs'],{encoding:'utf8'});
+  assert.equal(run.status,1);
+  assert.match(run.stderr,/Public MPL source missing or changed/);
+});
+console.log('NOTICE_NEGATIVE_TESTS 6 passed (public truncation, source truncation, missing component, SDK drift, missing nested observation, changed MPL source)');

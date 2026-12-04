@@ -59,6 +59,7 @@ jobs:
           path: |
             tmp/quality/*.json
             dist/todo-list/browser/3rdpartylicenses.txt
+            dist/todo-list/browser/third-party-source/
       - run: npm audit --audit-level=high
       - run: npm audit --omit=dev --audit-level=high
   e2e:

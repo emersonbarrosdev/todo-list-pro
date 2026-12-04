@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Verified embedded components of the reviewed Clerk SDK; not a complete upstream SBOM",
+  "scope": "Verified exact/reference-correlated components and separately identified embedded code with unresolved versions; not a complete SDK SBOM",
   "sdk": {
     "name": "@clerk/clerk-js",
     "version": "6.40.0",
@@ -10,7 +10,9 @@
   "evidence": {
     "independentReview": "e8b748c",
     "npmTarballsRun": 47442840434,
-    "job": 145424741064
+    "job": 145424741064,
+    "nestedRun": 47449224937,
+    "vendoredRun": 47449523308
   },
   "components": [
     {
@@ -81,25 +83,8 @@
       "noticeFile": "viem_2.38.6.txt",
       "sourcePath": "LICENSE",
       "scope": "confirmed-embedded",
-      "evidence": "Version string in SDK and emitted JS",
+      "evidence": "Version marker in emitted JS and exact 2.38.6 in upstream Clerk pnpm dependency graph",
       "noticeGitBlobSha": "bac2027ae94db0b4c4715e57701259ec54eb3ea5"
-    },
-    {
-      "target": "ox@0.1.1",
-      "name": "ox",
-      "version": "0.1.1",
-      "license": "MIT",
-      "integrity": "sha512-KnObgOOAH6cWG/N8RhXX5XSEt+kVXGx5iKoriVePfjEzRcLRSEvsOnLE57rwOJnROmUPyH0Fp8JriW5KOS/ymg==",
-      "tarball": "https://registry.npmjs.org/ox/-/ox-0.1.1.tgz",
-      "repository": {
-        "url": "git+https://github.com/wevm/ox.git",
-        "type": "git"
-      },
-      "noticeFile": "ox_0.1.1.txt",
-      "sourcePath": "LICENSE",
-      "scope": "confirmed-embedded",
-      "evidence": "Version string in SDK and emitted JS",
-      "noticeGitBlobSha": "4ad154633f32e17e64bd8a7c291c7d186ab2c21d"
     }
   ],
   "additionalNotices": [
@@ -121,6 +106,23 @@
       "sourceUrl": "https://github.com/standard-webhooks/standard-webhooks/blob/b4d2c14fc5b4ccff3ff271e3b087dff812254c59/libraries/LICENSE",
       "additionalAttribution": "// Copyright 2018-2022 the Deno authors. All rights reserved. MIT license.\n// https://github.com/denoland/deno_std/blob/main/crypto/timing_safe_equal.ts",
       "noticeGitBlobSha": "55b14b3a3ce649a2f1b05428dcc9c6db95b37c04"
+    },
+    {
+      "target": "ox@0.1.1",
+      "name": "ox",
+      "version": "0.1.1",
+      "license": "MIT",
+      "integrity": "sha512-KnObgOOAH6cWG/N8RhXX5XSEt+kVXGx5iKoriVePfjEzRcLRSEvsOnLE57rwOJnROmUPyH0Fp8JriW5KOS/ymg==",
+      "tarball": "https://registry.npmjs.org/ox/-/ox-0.1.1.tgz",
+      "repository": {
+        "url": "git+https://github.com/wevm/ox.git",
+        "type": "git"
+      },
+      "noticeFile": "ox_0.1.1.txt",
+      "sourcePath": "LICENSE",
+      "scope": "reference-version-only-not-confirmed",
+      "evidence": "Version marker ox@0.1.1 is present in published 0.1.1, 0.6.9 and 0.9.6; cannot identify exact version",
+      "noticeGitBlobSha": "4ad154633f32e17e64bd8a7c291c7d186ab2c21d"
     }
   ]
 }

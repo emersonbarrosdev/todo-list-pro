@@ -335,7 +335,7 @@
       "name": "@types/prop-types",
       "version": "15.7.15",
       "target": "@types/prop-types@15.7.15",
-      "scope": "type-declaration-candidate-root-notice-not-located",
+      "scope": "upstream-type-declaration-not-confirmed-emitted",
       "license": "MIT",
       "integrity": "sha512-F6bEyamV9jKGAFBEmlQnesRPGOQqS2+Uwi0Em15xenOxHaf2hv6L8YCVn3rPdPJOiJfPiCnLIRyvwVaqMY3MIw==",
       "tarball": "https://registry.npmjs.org/@types/prop-types/-/prop-types-15.7.15.tgz",
@@ -345,13 +345,19 @@
         "type": "git",
         "directory": "types/prop-types"
       },
-      "notices": []
+      "notices": [
+        {
+          "file": "nested-notices/c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383.txt",
+          "sourcePath": "prop-types/LICENSE",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+        }
+      ]
     },
     {
       "name": "@types/react",
       "version": "18.3.28",
       "target": "@types/react@18.3.28",
-      "scope": "type-declaration-candidate-root-notice-not-located",
+      "scope": "upstream-type-declaration-not-confirmed-emitted",
       "license": "MIT",
       "integrity": "sha512-z9VXpC7MWrhfWipitjNdgCauoMLRdIILQsAEV+ZesIzBq/oUlxk0m3ApZuMFCXdnS4U7KrI+l3WRUEGQ8K1QKw==",
       "tarball": "https://registry.npmjs.org/@types/react/-/react-18.3.28.tgz",
@@ -361,7 +367,13 @@
         "type": "git",
         "directory": "types/react"
       },
-      "notices": []
+      "notices": [
+        {
+          "file": "nested-notices/c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383.txt",
+          "sourcePath": "react v18.3/LICENSE",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+        }
+      ]
     },
     {
       "name": "@wallet-standard/app",
