@@ -1,0 +1,61 @@
+# Evidências T20
+57 verificações aprovadas em runtime JavaScript isolado usando funções e fixtures serializadas em note-policy.mjs e checks.mjs. Reproduzir node docs/design/20-notes-editor/checks.mjs. Não executado Node local, Angular, CodeMirror/ProseMirror, browser, Android, D1 ou benchmark.
+- PASS LF normalization
+- PASS empty is one line
+- PASS trailing blank line
+- PASS unicode bytes
+- PASS NUL invalid
+- PASS surrogate invalid
+- PASS free lines 500
+- PASS free lines 501
+- PASS pro lines 5000
+- PASS pro lines 5001
+- PASS free bytes exact
+- PASS free bytes over
+- PASS pro bytes exact
+- PASS pro bytes over
+- PASS 3000 lines code
+- PASS indentation preserved
+- PASS blank title
+- PASS title boundary
+- PASS invalid language
+- PASS plain language rejected
+- PASS rich logical lines
+- PASS rich canonical bytes
+- PASS canonical merges runs
+- PASS canonical marks stable
+- PASS reject arbitrary block
+- PASS reject attributes
+- PASS reject nested lists
+- PASS reject unknown marks
+- PASS reject raw newline in run
+- PASS literal script as text
+- PASS rich conversion needs consent
+- PASS rich conversion loss flag
+- PASS rich flatten
+- PASS plain to rich roundtrip
+- PASS conversion retains original
+- PASS downgrade reduction
+- PASS downgrade growth blocked
+- PASS TXT exact LF code
+- PASS JSON rich roundtrip
+- PASS Markdown escaped rich HTML
+- PASS Markdown safe fence
+- PASS plain markdown raw text
+- PASS history max five
+- PASS history bytes rotation
+- PASS expiry boundary
+- PASS free no new history
+- PASS current save priority over history
+- PASS account quota rejection
+- PASS restore new revision
+- PASS restore owner scope
+- PASS restore stale
+- PASS restore expired
+- PASS local save fail dirty
+- PASS local commit pending
+- PASS network failure pending
+- PASS conflict remains
+- PASS ack does not clear dirty
+Limitações: codec puro não valida integração PM, paste DOM, CSP, parser depth/payload, auth, hash real, quota DB, atomicidade, histórico concorrente ou armazenamento local. HistoryPlan recebe bytes agregados e snapshots sintéticos; não implementa dedup/GC, no-op confiável, restore completo ou cleanup real. Protótipo textarea/blocos usa controles simplificados de marks por bloco, não edição por seleção, undo/redo, realce, virtualização, histórico UI ou download real; preview export e conversão em memória, não renderizado em navegador. Markdown é projeção, não roundtrip exato de rich; JSON mantém formato canônico, não bytes originais CRLF. Links T04 ainda pendentes de revisão. 
+Próximos testes: PoC pacotes e licenças transitivas/SBOM, Angular real Node suportado, browser e WebView Android, rich schema e paste adversarial, marks/listas/IME/undo/redo/teclado, conversão sem perda textual e export com nomes seguros, 500/5000 linhas/64/512KiB/linha única/3000 linhas, fixtures 100/1000 notes e benchmark p95, history transactional e expiry/rotation, restore/downgrade, D1 constraints e COW T21, sync/offline/dirty guard/crash/conta, cinco temas/três idiomas/WCAG. Sem deploy.
