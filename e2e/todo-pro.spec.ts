@@ -113,7 +113,7 @@ test.describe('TODO PRO End-to-End Application Flow', () => {
     await expect(page.locator('.task-row')).toHaveCount(0);
 
     // Filter "Done" should show the completed task
-    await page.locator('.filter-pill', { hasText: 'Concluídas' }).click();
+    await page.locator('.filter-pill', { hasText: 'Done' }).click();
     await expect(page.locator('.task-row')).toHaveCount(1);
 
     // Return to "Todas"
@@ -127,6 +127,21 @@ test.describe('TODO PRO End-to-End Application Flow', () => {
     await expect(detailsSheet).toBeHidden();
 
     await expect(page.locator('.task-row')).toHaveCount(0);
+  });
+
+  test('should block external and API requests in the isolated browser', async ({ page }) => {
+    await page.goto('/auth');
+    for (const url of ['https://example.invalid/no-network', '/api/health']) {
+      const blocked = await page.evaluate(async target => {
+        try {
+          await fetch(target);
+          return false;
+        } catch {
+          return true;
+        }
+      }, url);
+      expect(blocked).toBe(true);
+    }
   });
 
   test('should support keyboard shortcuts N, Ctrl+K, and Esc', async ({ page }) => {
