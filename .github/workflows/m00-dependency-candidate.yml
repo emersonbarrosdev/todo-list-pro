@@ -32,9 +32,14 @@ jobs:
           else
             echo "M00_AUDIT_FIX_EXIT $?"
           fi
+          # First candidate left Vite vulnerable via the Angular builder's exact pin.
+          # Resolve the first non-affected stable patch from the audit's range.
+          npm view @angular/build@22.2.5 version dependencies.vite engines peerDependencies --json
+          npm view @angular/cli@22.2.5 version engines --json
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund --save-dev --save-exact @angular/build@22.2.5 @angular/cli@22.2.5
           VITEST_VERSION=$(node -p "require('./package-lock.json').packages['node_modules/vitest'].version")
           npm install --package-lock-only --ignore-scripts --no-audit --no-fund --save-dev --save-exact "@vitest/coverage-v8@$VITEST_VERSION"
-          npm install --package-lock-only --ignore-scripts --no-audit --no-fund --save-dev --save-exact wrangler@4
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund --save-dev --save-exact wrangler@4.171.0
       - name: Emit candidate delta for manual review
         run: node scripts/m00-lock-candidate.mjs
       - run: npm ci --no-audit
