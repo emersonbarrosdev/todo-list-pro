@@ -1,4 +1,4 @@
-// @vitest-environment node
+// Uses the existing jsdom/Angular test setup; the policy itself has no DOM dependency.
 import { describe, expect, it } from 'vitest';
 import { COMMERCIAL, PRO_FEATURES, permitted, quota, view, price, effectivePlan, authorize, offer, migrationView } from './commercial-policy.mjs';
 
