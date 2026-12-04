@@ -55,7 +55,7 @@
 
 - **Node.js:** 24.15.0 real (use `nvm install` e `nvm use` conforme `.nvmrc`; sem shim de versão)
 - **NPM:** 10.x ou superior
-- **Wrangler:** Cloudflare CLI integrado no projeto via `npx wrangler`
+- **Wrangler:** CLI local fixado em 4.171.0 no lockfile; `npm run preview` / `npm run deploy` (deploy apenas com autorização).
 
 ---
 
@@ -85,6 +85,12 @@ A aplicação abrirá em `http://localhost:4200/`.
 ```bash
 # Executar a suite de testes unitários com Vitest
 npm test
+
+# Medir cobertura V8 das regras de domínio compartilhadas (mínimo 80% por arquivo)
+npm run test:coverage
+
+# Inventariar licenças após build, sem aprovação jurídica automática
+npm run quality:licenses
 
 # Executar testes em modo watch
 npm run test:watch

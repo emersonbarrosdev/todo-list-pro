@@ -10,19 +10,21 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "deploy": "npm run build && npx wrangler deploy --config wrangler.json",
-    "preview": "npx wrangler dev --config wrangler.json"
+    "deploy": "npm run build && wrangler deploy --config wrangler.json",
+    "preview": "wrangler dev --config wrangler.json",
+    "test:coverage": "vitest run --coverage",
+    "quality:licenses": "node scripts/quality-licenses.mjs"
   },
   "private": true,
   "dependencies": {
-    "@angular/animations": "^22.2.3",
-    "@angular/common": "^22.2.3",
-    "@angular/compiler": "^22.2.3",
-    "@angular/core": "^22.2.3",
-    "@angular/forms": "^22.2.3",
-    "@angular/platform-browser": "^22.2.3",
-    "@angular/platform-browser-dynamic": "^22.2.3",
-    "@angular/router": "^22.2.3",
+    "@angular/animations": "22.2.5",
+    "@angular/common": "22.2.5",
+    "@angular/compiler": "22.2.5",
+    "@angular/core": "22.2.5",
+    "@angular/forms": "22.2.5",
+    "@angular/platform-browser": "22.2.5",
+    "@angular/platform-browser-dynamic": "22.2.5",
+    "@angular/router": "22.2.5",
     "@clerk/backend": "^3.26.1",
     "@clerk/clerk-js": "^6.40.0",
     "rxjs": "~7.8.2",
@@ -30,12 +32,14 @@
     "zone.js": "~0.16.3"
   },
   "devDependencies": {
-    "@angular/build": "^22.2.3",
-    "@angular/cli": "^22.2.3",
-    "@angular/compiler-cli": "^22.2.3",
+    "@angular/build": "22.2.5",
+    "@angular/cli": "22.2.5",
+    "@angular/compiler-cli": "22.2.5",
     "@playwright/test": "^1.64.1",
+    "@vitest/coverage-v8": "5.0.5",
     "jsdom": "^29.1.1",
     "typescript": "~6.0.3",
-    "vitest": "^5.0.5"
+    "vitest": "^5.0.5",
+    "wrangler": "4.171.0"
   }
 }

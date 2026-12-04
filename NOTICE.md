@@ -1,0 +1,8 @@
+# Nottiva — avisos de dependências (M00)
+Este documento registra o escopo da revisão de licenças do candidato aprovado tecnicamente em CI 47386882353. Não substitui os textos de licença originais ou revisão jurídica de distribuição.
+- npm lockfile: 580 entradas, todas com metadados de licença e integridade.
+- MIT 463; Apache-2.0 45; Apache-2.0 AND BSD-3-Clause 1; MIT-0 2; ISC 16; CC-BY-4.0 1; BSD-2-Clause 11; Unlicense 1; BSD-3-Clause 6; MPL-2.0 12; BlueOak-1.0.0 1; CC0-1.0 2; 0BSD 1; MIT OR Apache-2.0 4; LGPL-3.0-or-later 10; Apache-2.0 AND LGPL-3.0-or-later AND MIT 1; Apache-2.0 AND LGPL-3.0-or-later 3.
+- LGPL: 14 entradas opcionais dev de sharp/libvips para diferentes plataformas. Não distribuir node_modules de ferramentas de desenvolvimento com o Web/Android; confirmar exclusão nos artefatos finais e cumprir obrigações se redistribuídas.
+- MPL-2.0: preservar avisos e obrigações sobre arquivos cobertos modificados/distribuídos; CC-BY-4.0: preservar atribuição e indicar mudanças conforme aplicável. Apache/BSD/MIT/ISC e demais: manter avisos e textos exigidos.
+- Após npm ci e build, npm run quality:licenses registra presença e hashes de textos relevantes, lacunas e arquivos de avisos produzidos pelo Angular. Não inferir inclusão no bundle somente de dev=false; revisar avisos efetivamente distribuídos. Ausência de LICENSE na raiz de um pacote exige verificar README, fonte ou distribuição.
+- O aviso gerado pelo Angular deve acompanhar os assets distribuídos. Worker e APK/AAB exigem revisão separada dos componentes realmente empacotados, incluindo SDKs, fontes, imagens e licenças nativas. Não aprovar gate SCA/licenças de release sem revisão independente das evidências.

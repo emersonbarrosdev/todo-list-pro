@@ -42,7 +42,12 @@ jobs:
       - run: npm ci --no-audit
       - run: npm run build -- --configuration production
       - run: npm test
+      - run: npm run test:coverage
+      - run: npm ls --all --omit=optional > /tmp/nottiva-npm-tree.txt
+      - run: npx --no-install wrangler --version
+      - run: npm run quality:licenses
       - run: npm audit --audit-level=high
+      - run: npm audit --omit=dev --audit-level=high
   e2e:
     name: isolated-browser-e2e
     runs-on: ubuntu-latest
