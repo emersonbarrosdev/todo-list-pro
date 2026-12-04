@@ -1,0 +1,165 @@
+{
+  "version": "2026-12-04-t32",
+  "state": "planning_complete",
+  "releaseReady": false,
+  "modules": [
+    {
+      "id": "M00",
+      "slug": "quality-baseline",
+      "priority": "P0",
+      "dependsOn": [],
+      "taskRefs": "T07,T31,T32",
+      "status": "planned",
+      "prompt": "prompts/M00-quality-baseline.md"
+    },
+    {
+      "id": "M01",
+      "slug": "contracts-auth",
+      "priority": "P0",
+      "dependsOn": [
+        "M00"
+      ],
+      "taskRefs": "T08,T10,T27,T29,T31",
+      "status": "planned",
+      "prompt": "prompts/M01-contracts-auth.md"
+    },
+    {
+      "id": "M02",
+      "slug": "data-migration",
+      "priority": "P0",
+      "dependsOn": [
+        "M01"
+      ],
+      "taskRefs": "T09,T15,T19,T21,T23,T31",
+      "status": "planned",
+      "prompt": "prompts/M02-data-migration.md"
+    },
+    {
+      "id": "M03",
+      "slug": "durable-sync",
+      "priority": "P0",
+      "dependsOn": [
+        "M02"
+      ],
+      "taskRefs": "T08,T09,T17,T19,T26,T31",
+      "status": "planned",
+      "prompt": "prompts/M03-durable-sync.md"
+    },
+    {
+      "id": "M04",
+      "slug": "shell-design-i18n",
+      "priority": "P1",
+      "dependsOn": [
+        "M01",
+        "M03"
+      ],
+      "taskRefs": "T11,T12,T13,T14,T28,T31",
+      "status": "planned",
+      "prompt": "prompts/M04-shell-design-i18n.md"
+    },
+    {
+      "id": "M05",
+      "slug": "tasks-organization",
+      "priority": "P1",
+      "dependsOn": [
+        "M03",
+        "M04"
+      ],
+      "taskRefs": "T15,T16,T17,T18,T19",
+      "status": "planned",
+      "prompt": "prompts/M05-tasks-organization.md"
+    },
+    {
+      "id": "M06",
+      "slug": "notes-legacy",
+      "priority": "P1",
+      "dependsOn": [
+        "M03",
+        "M05"
+      ],
+      "taskRefs": "T20,T21,T23",
+      "status": "planned",
+      "prompt": "prompts/M06-notes-legacy.md"
+    },
+    {
+      "id": "M07",
+      "slug": "calendar-reminders",
+      "priority": "P1",
+      "dependsOn": [
+        "M05"
+      ],
+      "taskRefs": "T22,T18,T26",
+      "status": "planned",
+      "prompt": "prompts/M07-calendar-reminders.md"
+    },
+    {
+      "id": "M08",
+      "slug": "android-platform",
+      "priority": "P1",
+      "dependsOn": [
+        "M03",
+        "M04",
+        "M06",
+        "M07"
+      ],
+      "taskRefs": "T08,T10,T22,T24,T26,T32",
+      "status": "planned",
+      "prompt": "prompts/M08-android-platform.md"
+    },
+    {
+      "id": "M09",
+      "slug": "billing-entitlement",
+      "priority": "P1",
+      "dependsOn": [
+        "M02",
+        "M03",
+        "M08"
+      ],
+      "taskRefs": "T05,T06,T27,T30,T31",
+      "status": "planned",
+      "prompt": "prompts/M09-billing-entitlement.md"
+    },
+    {
+      "id": "M10",
+      "slug": "intelligence",
+      "priority": "P1",
+      "dependsOn": [
+        "M06",
+        "M08",
+        "M09"
+      ],
+      "taskRefs": "T24,T25,T06,T10",
+      "status": "planned",
+      "prompt": "prompts/M10-intelligence.md"
+    },
+    {
+      "id": "M11",
+      "slug": "landing-onboarding-growth-support",
+      "priority": "P1",
+      "dependsOn": [
+        "M04",
+        "M05",
+        "M06",
+        "M09"
+      ],
+      "taskRefs": "T01–T06,T28,T29,T30",
+      "status": "planned",
+      "prompt": "prompts/M11-landing-onboarding-growth-support.md"
+    },
+    {
+      "id": "M12",
+      "slug": "release-homologation",
+      "priority": "P0 release",
+      "dependsOn": [
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11"
+      ],
+      "taskRefs": "T31,T32",
+      "status": "planned",
+      "prompt": "prompts/M12-release-homologation.md"
+    }
+  ]
+}

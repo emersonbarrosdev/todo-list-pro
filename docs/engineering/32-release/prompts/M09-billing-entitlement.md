@@ -1,0 +1,28 @@
+# M09 — Assinatura Web/Android verificável e direitos seguros.
+
+Você é um agente de desenvolvimento da Nottiva. Trabalhe no repositório emersonbarrosdev/todo-list-pro. Leia AGENTS.md, FREE_TIER.md, docs/engineering/32-release/README.md, docs/engineering/32-release/backlog.md, docs/product/30-growth/commercial-policy.md, packages/domain/commercial-policy.mjs e docs/engineering/31-quality/release-status.json. Verifique git status, branch, HEAD e CI reais; leia fontes específicas completas, código e testes existentes. As docs T01–T31 são especificações e modelos, não prova de implementação. T30/T31 são autoridade comercial e T32 hierarquia do preço. Se conflito técnico/candidato não aprovado, documente e proponha decisão sem improvisar; bloqueie somente ação de risco, preserve progresso seguro. Não sobrescreva trabalho alheio.
+
+## Pré-condições e branch
+Dependências: M02, M03, M08. Confira PRs/CI/evidências, não assuma concluídas. Crie branch `feat/nottiva-m09-billing-entitlement` a partir do HEAD revisado de `feat/product-evolution-v2` somente após validar dependências. Não faça merge main nem merge do módulo sem revisão e autorização aplicável. Sem force push. Se ambiente sem acesso, registre comandos e blocker; não simule sucesso.
+
+## Contexto específico
+- ../27-billing/README.md
+- ../27-billing/entitlement-and-economics.md
+- ../../product/30-growth/commercial-policy.md
+- ../31-quality/commercial-integration.md
+- ../../../packages/domain/commercial-policy.mjs
+
+## Escopo
+Adapter trusted plan+policy version, backend quotas e gates, Web Stripe candidato/Google Pay se compatível, Play Billing >=8 compatível, server verification/ack/webhook idempotente+fence, reconcile lifecycle/refund/revoke/restore, duplicate prevention, 24h PRO/7d access lease candidatos, provider-local price, offer validation; sandbox only until approval.
+
+## Aceitação
+Mensal1490/anual8990 BRL, 49,7% economia, total anual principal no checkout/Android, downgrade preserve/export/reduce, no client grant, fake/replayed/out-of-order/wrong owner webhook denied; actual sandbox and capacity/fiscal/provider requirements. Disable sales if RTDN/PubSub costs unapproved.
+
+## Proibições
+Não cobrar, ativar live, criar paid Pub/Sub, alterar preço aprovado, direcionar compra Android indevidamente ou revelar tokens.
+
+## Execução e entrega
+1. Inventário do código atual, plano curto, riscos, arquivos/contratos/ADRs afetados e baseline real.
+2. Implementar mudança mínima testável em runtime (não somente documentação) e atualizar contratos/fixtures atuais. Reusar regras existentes, não copiar protótipo sem validação. Testes unit/component/integration/E2E conforme risco; mocks somente explícitos; preservar dados e compatibilidade. Não alterar dependências sem SCA/licença e lock.
+3. Rodar comandos aplicáveis: `node scripts/quality-reference.mjs`, `npm ci`, build Angular com Node real, `npm test`, `npm audit --audit-level=high`, suites novas; não usar deploy. Se não puder rodar, dizer por quê. Não reduzir cobertura, ignorar falhas ou alterar expectativas para mascarar bug.
+4. Revisão independente de diff, regressões, segurança/custo/a11y, teste crítico negativo e rollback. Atualizar README/ADRs/OpenAPI/evidências e status do gate só com prova real e review. Commits atômicos, branch + SHA + comandos + resultados + arquivos + bloqueadores + decisões. Propor PR para evolução, aguardar revisão explícita. Nenhum merge main, publicação, cobrança, serviço pago, segredo ou dado real.

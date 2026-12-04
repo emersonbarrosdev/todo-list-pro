@@ -1,4 +1,8 @@
-# TODO PRO
+# Nottiva — evolução do TODO PRO
+
+> **Status:** planejamento T01–T32 consolidado; o código executável atual ainda é o legado TODO PRO. Não é uma release Nottiva pronta. [Plano mestre](docs/engineering/32-release/README.md) · [Backlog e prompts](docs/engineering/32-release/backlog.md) · [Política comercial](docs/product/30-growth/commercial-policy.md) · [Gate de publicação](docs/engineering/31-quality/release-status.json). Abaixo, documentação histórica do runtime legado; não confundir autosave/mock/claims antigos com requisitos vigentes. Nenhum merge main ou publicação autorizado.
+
+## Runtime legado — documentação histórica
 
 > **TODO PRO** é uma aplicação web moderna, ultra-rápida e intuitiva para gerenciamento de tarefas de alta produtividade. Projetada para ser direta e focada no essencial — criar, descrever, organizar, priorizar, concluir e remover tarefas — com design escuro elegante e arquitetura 100% serverless gratuita no Edge.
 

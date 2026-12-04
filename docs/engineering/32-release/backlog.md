@@ -1,0 +1,22 @@
+# Backlog mestre — ordem de execução
+13 módulos com dependências conservadoras. Status inicial planned, não tarefas já feitas. P0 primeiro; M04–M07 após integridade; Android e billing antes lançamento; M10/M11 podem ser desenvolvidos em ramos paralelos só após dependências e coordenação de contratos. M12 exige todos. Módulo não substitui tarefas originais nem estimativa de prazo. Não abrir 13 branches vazias; abrir uma quando pré-condições satisfeitas.
+| ID | Prioridade | Módulo | Depende | Prompt |
+|---|---|---|---|---|
+| M00 | P0 | Estabilizar toolchain e CI antes de mudar produto. | — | [Executar](prompts/M00-quality-baseline.md) |
+| M01 | P0 | Contratos compartilhados e autenticação fail closed. | M00 | [Executar](prompts/M01-contracts-auth.md) |
+| M02 | P0 | Banco canônico e migração reversível, sem perda de legado. | M01 | [Executar](prompts/M02-data-migration.md) |
+| M03 | P0 | Salvamento real, fila offline, conflitos e lixeira. | M02 | [Executar](prompts/M03-durable-sync.md) |
+| M04 | P1 | Fundação visual, navegação e idiomas no runtime. | M01, M03 | [Executar](prompts/M04-shell-design-i18n.md) |
+| M05 | P1 | Tarefas e organização completas, lista e Kanban. | M03, M04 | [Executar](prompts/M05-tasks-organization.md) |
+| M06 | P1 | Biblioteca, editor e vínculos independentes com legado preservado. | M03, M05 | [Executar](prompts/M06-notes-legacy.md) |
+| M07 | P1 | Calendário e lembretes locais com datas civis e recorrência. | M05 | [Executar](prompts/M07-calendar-reminders.md) |
+| M08 | P1 | Android nativo híbrido e adaptadores offline homologados. | M03, M04, M06, M07 | [Executar](prompts/M08-android-platform.md) |
+| M09 | P1 | Assinatura Web/Android verificável e direitos seguros. | M02, M03, M08 | [Executar](prompts/M09-billing-entitlement.md) |
+| M10 | P1 | Tradução e assistente PRO com privacidade e custo controlado. | M06, M08, M09 | [Executar](prompts/M10-intelligence.md) |
+| M11 | P1 | Landing, ativação, Notti e administração privados. | M04, M05, M06, M09 | [Executar](prompts/M11-landing-onboarding-growth-support.md) |
+| M12 | P0 release | Homologar todos os fluxos e preparar release reproduzível. | M07, M08, M09, M10, M11 | [Executar](prompts/M12-release-homologation.md) |
+## Critérios transversais
+DoR: escopo + docs e runtime reais + dependências revisadas + dados sintéticos + baseline CI conhecida + riscos + licença/custo. DoD: testes reais relevantes, regressões, cobertura 80% domínio e matriz crítica integral, SCA e licença, sem P0 novo, sem falso sucesso, revisão independente, documentação e rollback, evidências por SHA. P0 antigos continuam abertos até testes integrados. Gates em T31 não são preenchidos automaticamente pelo agente; revisão humana independente. 
+P0 rastreio: A01/A02/A05 M02; A03/A04/A11 M03; A06/A07/A08 M01. A09 M05/M06, A10 M05, A12 M05, A13 M06, A14/A15/A16 M00, A17 M11/M12, A18 M04/M12, A19 M05/M07, A20 M00/M12. Prioridade P0 release para M12. Dependências atualizadas após aprovação somente.
+Branches: main estável; feat/product-evolution-v2 integração; feat/nottiva-mXX-slug por módulo. git status e fetch, registrar base SHA, evitar rebase/force em trabalho compartilhado, commits pequenos; PR direcionado à evolução, revisão, CI obrigatória, aprovação aplicável. Só iniciar dependente após integrar e validar. Release PR main somente após todos os critérios e autorização do proprietário; nunca merge/deploy por agente.
+Roadmap de agentes: implementador faz diff; revisor independente revisa riscos sem editar inicialmente; QA reproduz com fixtures e reporta; proprietário aprova mudanças de regra, custo, credencial, integração e release. Agente não pode declarar testes que não executou. RAG inicial = ler fontes/SQL autorizado; MCP apenas ferramenta aprovada, não expor secrets; sem fine-tuning, sem agente autônomo para pagamentos/deploy. Sem estimativa fictícia de duração.
