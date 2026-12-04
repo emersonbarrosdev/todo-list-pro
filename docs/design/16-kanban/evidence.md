@@ -1,0 +1,60 @@
+# Evidências
+57 verificações aprovadas em runtime JavaScript isolado com as funções e fixtures serializadas nos arquivos kanban-policy.mjs e checks.mjs. Reproduzir: node docs/design/16-kanban/checks.mjs. Não executado o arquivo via Node local, Angular/CDK, navegador, Android, SQL/D1 ou integração sync. 
+- PASS legacy backlog
+- PASS legacy doing
+- PASS legacy in_progress
+- PASS legacy qa
+- PASS legacy ready_for_test
+- PASS legacy done
+- PASS unknown legacy quarantined
+- PASS menu todo -> todo
+- PASS menu todo -> in_progress
+- PASS menu todo -> in_review
+- PASS menu todo -> done
+- PASS menu in_progress -> todo
+- PASS menu in_progress -> in_progress
+- PASS menu in_progress -> in_review
+- PASS menu in_progress -> done
+- PASS menu in_review -> todo
+- PASS menu in_review -> in_progress
+- PASS menu in_review -> in_review
+- PASS menu in_review -> done
+- PASS menu done -> todo
+- PASS menu done -> in_progress
+- PASS menu done -> in_review
+- PASS menu done -> done
+- PASS advance sequence
+- PASS advance cannot skip
+- PASS cross owner
+- PASS archived
+- PASS deleted
+- PASS stale revision
+- PASS block needs reason
+- PASS block preserves state
+- PASS blocked forward requires confirmation
+- PASS confirmed forward preserves block
+- PASS blocked backwards allowed
+- PASS resolve clears reason
+- PASS complete timestamp
+- PASS reopen clears timestamp
+- PASS same status no celebration
+- PASS review reason required
+- PASS review rejected reason preserved
+- PASS general review rejected
+- PASS professional completion confirmation
+- PASS professional bypass explicit
+- PASS approved completes
+- PASS position midpoint
+- PASS append
+- PASS missing neighbor
+- PASS stale column
+- PASS filtered reorder blocked
+- PASS automatic reorder blocked
+- PASS rebalance no gap
+- PASS summary excludes content
+- PASS manual order owner scope
+- PASS pending conflict retained
+- PASS clean remote applies
+- PASS remote stale ignored
+- PASS remote foreign rejected
+Limitações: modelo puro não prova persistência, autorização, idempotência, concorrência ou atomicidade; revisão de coluna origem e eventos multi-entidade ainda não implementados; fixtures sintéticas, sem carga 2000 tarefas; não executado teste de migração. Prototype HTML usa drag nativo desktop e botões, dados em memória, não CDK; sem browser QA, sem animação de conclusão, sem edição QA completa ou arquivados recuperáveis no demo, sem gate real PRO. Testar foco, modal, drag, cancelamento, touch, 320/390/768/1440, zoom e 3 idiomas, reduced motion, cinco temas, latência, page size, cursor e contagem, offline e conflitos em D1/local, acessibilidade e regressão do legado antes de release. T07 baseline precisa revalidar. 

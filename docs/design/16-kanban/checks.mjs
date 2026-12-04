@@ -1,0 +1,50 @@
+import {STATES,STEP,legacyStatus,nextState,setBlock,review,transition,manualOrder,place,appendNeighbors,summary,reconcileMove} from "./kanban-policy.mjs";
+export function runChecks(){
+ const results=[];const check=(n,v)=>{if(!v)throw Error(n);results.push(n)};
+ const owner="a",now="2026-12-04T00:00:00Z",t={id:"t",owner,status:"todo",position:1024,revision:1,title:"Tarefa",description:"texto privado",mode:"general",blocked:false,archived:false,deletedAt:null};
+ const move=(task,target,extra={})=>transition(task,{owner,target,source:"menu",baseRevision:task.revision,now,...extra});
+ for(const [old,n] of Object.entries({backlog:"todo",doing:"in_progress",in_progress:"in_progress",qa:"in_review",ready_for_test:"in_review",done:"done"}))check("legacy "+old,legacyStatus(old)===n);
+ check("unknown legacy quarantined",legacyStatus("unknown")===null&&legacyStatus("constructor")===null);
+ for(const [i,s] of STATES.entries())for(const target of STATES){const r=move({...t,status:s},target);check("menu "+s+" -> "+target,r.ok&&r.task.status===target&&(s===target?r.noChange:r.task.revision===2))}
+ check("advance sequence",STATES.slice(0,3).every((s,i)=>move({...t,status:s},STATES[i+1],{source:"advance"}).ok)&&nextState("done")===null);
+ check("advance cannot skip",move(t,"done",{source:"advance"}).code==="INVALID_ADVANCE");
+ check("cross owner",move({...t,owner:"b"},"done").code==="NOT_FOUND");
+ check("archived",move({...t,archived:true},"done").code==="NOT_FOUND");
+ check("deleted",move({...t,deletedAt:now},"done").code==="NOT_FOUND");
+ check("stale revision",move(t,"done",{baseRevision:0}).code==="REVISION_CONFLICT");
+ check("block needs reason",setBlock(t,true,"  ",1).code==="BLOCK_REASON_REQUIRED");
+ check("block preserves state",setBlock(t,true,"Dependência externa",1).task.status==="todo");
+ const b=setBlock(t,true,"Dependência externa",1).task;
+ check("blocked forward requires confirmation",move(b,"in_review").code==="CONFIRM_BLOCKED");
+ check("confirmed forward preserves block",move(b,"done",{confirmBlocked:true}).task.blocked);
+ check("blocked backwards allowed",move({...b,status:"in_review"},"todo").ok);
+ check("resolve clears reason",setBlock(b,false,"",2).task.blockReason===null);
+ check("complete timestamp",move(t,"done").task.completedAt===now&&move(t,"done").celebrate);
+ check("reopen clears timestamp",move({...t,status:"done",completedAt:now},"todo").task.completedAt===null);
+ check("same status no celebration",move({...t,status:"done",completedAt:now},"done").noChange===true);
+ const p={...t,mode:"professional",qaResult:"pending"};
+ check("review reason required",review(p,"rejected","",1).code==="REVIEW_REASON_REQUIRED");
+ check("review rejected reason preserved",review(p,"rejected","Teste falhou",1).task.qaNotes==="Teste falhou");
+ check("general review rejected",review(t,"approved","",1).code==="INVALID_REVIEW");
+ check("professional completion confirmation",move(p,"done").code==="CONFIRM_REVIEW");
+ check("professional bypass explicit",move(p,"done",{confirmReview:true}).ok);
+ check("approved completes",move({...p,qaResult:"approved"},"done").ok);
+ const rows=[t,{...t,id:"x",status:"in_progress",position:1024},{...t,id:"y",status:"in_progress",position:2048},{...t,id:"z",owner:"b",status:"in_progress",position:1536}];
+ const opts={owner,id:"t",target:"in_progress",beforeId:"x",afterId:"y",expectedColumnRevision:2,columnRevision:2};
+ check("position midpoint",place(rows,opts).positions[0].position===1536);
+ check("append",place(rows,{...opts,...appendNeighbors(rows,owner,"in_progress","t")}).positions[0].position===3072);
+ check("missing neighbor",place(rows,{...opts,afterId:"z"}).code==="ORDER_CONFLICT");
+ check("stale column",place(rows,{...opts,expectedColumnRevision:1}).code==="ORDER_CONFLICT");
+ check("filtered reorder blocked",place(rows,{...opts,filtered:true}).code==="ORDER_VIEW_RESTRICTED");
+ check("automatic reorder blocked",place(rows,{...opts,sort:"priority"}).code==="ORDER_VIEW_RESTRICTED");
+ check("rebalance no gap",place(rows.map(r=>r.id==="y"?{...r,position:1025}:r),opts).positions.map(x=>x.position).join(",")==="1024,2048,3072");
+ check("summary excludes content",!Object.hasOwn(summary(t),"description"));
+ check("manual order owner scope",manualOrder(rows,owner,"in_progress").map(x=>x.id).join(",")==="x,y");
+ check("pending conflict retained",reconcileMove({local:t,remote:{...t,revision:2},owner,pending:true})==="conflict-preserve-intent");
+ check("clean remote applies",reconcileMove({local:t,remote:{...t,revision:2},owner,pending:false})==="apply-remote");
+ check("remote stale ignored",reconcileMove({local:t,remote:{...t,revision:0},owner,pending:false})==="ignore-stale");
+ check("remote foreign rejected",reconcileMove({local:t,remote:{...t,owner:"b"},owner,pending:false})==="reject");
+ return results;
+}
+
+const r=runChecks();for(const n of r)console.log("PASS "+n);console.log(r.length+" checks passed");
