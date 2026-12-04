@@ -10,8 +10,8 @@ export function runChecks(){
  check("missing owner rejected",!taskWrite({method:"POST",body:{title:"x"}}).ok);
  check("cross owner rejected",!taskWrite({...edit,existingOwner:"b",body:{title:"x"}}).ok);
  const p=taskWrite({...edit,body:{title:"novo"}});
- check("metadata change preserves exact raw",p.ok&&p.attachmentAction==="preserve_exact"&&!own(p.patch,"images"));
- check("legacy echo strips images",taskWrite({...edit,body:{images:[png,jpg],priority:"high"}}).ok&&!own(taskWrite({...edit,body:{images:[png,jpg]}}).patch,"images"));
+ check("metadata change preserves exact raw",p.ok&&p.attachmentAction==="preserve_exact"&&!Object.hasOwn(p.patch,"images"));
+ check("legacy echo strips images",taskWrite({...edit,body:{images:[png,jpg],priority:"high"}}).ok&&!Object.hasOwn(taskWrite({...edit,body:{images:[png,jpg]}}).patch,"images"));
  for(const v of [[],[png],[jpg,png],[png,jpg,png],[png,"new"],null])check("legacy mutation rejected "+JSON.stringify(v).slice(0,50),!taskWrite({...edit,body:{images:v}}).ok);
  check("malformed raw omitted preserve",taskWrite({...edit,existingRaw:"[malformed",body:{title:"new"}}).ok);
  check("malformed raw echo rejected",!taskWrite({...edit,existingRaw:"[malformed",body:{images:[]}}).ok);
@@ -41,8 +41,8 @@ export function runChecks(){
  check("raw export exact",rawExport({owner:"a",recordOwner:"a",raw}).body===raw);
  check("raw export malformed exact",rawExport({owner:"a",recordOwner:"a",raw:"[oops"}).body==="[oops");
  check("foreign export denied",!rawExport({owner:"b",recordOwner:"a",raw}).ok);
- check("summary no binary",!own(listSummary({id:"t",images:raw}),"images")&&listSummary({id:"t",images:raw}).legacyAttachmentCount===2);
- check("dup no attachments",duplicateTask({id:"t",images:raw,legacyAttachmentCount:2},"n").legacyAttachmentCount===0&&!own(duplicateTask({id:"t",images:raw},"n"),"images"));
+ check("summary no binary",!Object.hasOwn(listSummary({id:"t",images:raw}),"images")&&listSummary({id:"t",images:raw}).legacyAttachmentCount===2);
+ check("dup no attachments",duplicateTask({id:"t",images:raw,legacyAttachmentCount:2},"n").legacyAttachmentCount===0&&!Object.hasOwn(duplicateTask({id:"t",images:raw},"n"),"images"));
  const gate={sourceCount:2,verifiedCount:2,unresolvedCount:0,sourceBytes:100,verifiedBytes:100,hashesMatch:true,restoreTested:true,writeFrozen:true,capacityOK:true};
  check("verified gate",manifestGate(gate));
  for(const [k,v] of [["verifiedCount",1],["verifiedBytes",99],["unresolvedCount",1],["hashesMatch",false],["restoreTested",false],["writeFrozen",false],["capacityOK",false]])check("gate denies "+k,!manifestGate({...gate,[k]:v}));
