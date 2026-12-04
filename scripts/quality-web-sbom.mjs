@@ -4,8 +4,8 @@ import { join } from 'node:path';
 import { loadReviewedSdk, sha256 } from './prepare-web-notices.mjs';
 
 const root='dist/todo-list';
-const statsCandidates=[join(root,'stats.json'),join(root,'browser','stats.json')].filter(existsSync);
-if(statsCandidates.length!==1)throw Error('Expected exactly one Angular stats.json; found '+JSON.stringify(statsCandidates)+'; output: '+JSON.stringify(readdirSync(root)));
+const statsCandidates=[join(root,'browser-stats.json'),join(root,'stats.json'),join(root,'browser','stats.json')].filter(existsSync);
+if(statsCandidates.length!==1)throw Error('Expected exactly one Angular build statistics file; found '+JSON.stringify(statsCandidates)+'; output: '+JSON.stringify(readdirSync(root)));
 const statsPath=statsCandidates[0];
 const stats=JSON.parse(readFileSync(statsPath,'utf8'));
 // Keep build internals outside the public assets directory, alongside the evidence.
