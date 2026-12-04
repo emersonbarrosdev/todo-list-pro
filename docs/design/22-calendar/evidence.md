@@ -64,3 +64,15 @@
 - PASS quiet inbox only at fire
 - PASS wrong account skip
 Limitações: resolução de timezone por amostragem de offsets não é substituto de Temporal em produção; fixtures validam NY DST, São Paulo e Kolkata, não todas zonas/tzdb. Modelo não executa permissão, agendamento nativo, inbox persistente, dedup ledger durável, atomicidade, recurrence quota/series count real, downgrade, relative reschedule a partir de agenda, cancelamento remoto offline, migração, autenticacão nem sync. desiredReminders exclui quiet e passado; inbox requer implementação separada; não prova entrega. Protótipo HTML não executado em navegador; simula mês/agenda/semana, criação e prévia sem OS, storage, i18n ou editor real. Sem cron/push/serviço contratado. Gates em contracts.md. Limites numéricos novos e geração por conclusão são candidatos, não preços/quota aprovados. A preferência por completion-driven evita automação periódica; validar com usuário antes da publicação.
+
+## Revisão complementar — 04/12/2026
+Reexecução das 63 verificações originais e 9 adicionais no runtime JavaScript isolado, diretamente a partir dos arquivos relidos da branch: 72 aprovadas. Corrigido escopo do limite experimental de 50 alarmes: composição global por dispositivo/conta, não apenas por tarefa; ledger exclui ocorrências entregues antes do corte, ordenação por instante, dedup e escopo owner. Ainda depende de projeção autorizada, reconciliador persistente, adapter OS e testes reais. Não executado Node local/browser/D1/Android.
+- PASS device-wide cap 50 across 60 tasks
+- PASS nearest occurrences first
+- PASS delivered keys free capacity
+- PASS duplicate rows do not consume cap
+- PASS cross-owner projection rejected
+- PASS other-owner reminder rejected
+- PASS denied permission yields no alarms
+- PASS completed task frees capacity
+- PASS reconcile remains idempotent

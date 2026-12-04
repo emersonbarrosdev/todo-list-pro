@@ -1,4 +1,4 @@
-import {DAY,MINUTE,LIMITS,civil,addDays,zoneOK,localParts,resolveWall,dueState,calendarRows,validateRule,nextOccurrence,recurrenceDecision,validateReminders,inQuiet,desiredReminders,reconcile,deliveryDecision} from "./calendar-policy.mjs";
+import {DAY,MINUTE,LIMITS,civil,addDays,zoneOK,localParts,resolveWall,dueState,calendarRows,validateRule,nextOccurrence,recurrenceDecision,validateReminders,inQuiet,desiredReminders,reconcile,deliveryDecision,deviceReminderPlan} from "./calendar-policy.mjs";
 export function runChecks(){
  const out=[];const check=(n,v)=>{if(!v)throw Error(n);out.push(n)};
  check("civil leap",civil("2028-02-29")&&!civil("2026-02-29"));
@@ -79,4 +79,24 @@ export function runChecks(){
  check("wrong account skip",deliveryDecision({...e,accountMatches:false})==="skip");
  return out;
 }
-const result=runChecks();for(const n of result)console.log("PASS "+n);console.log(result.length+" checks passed");
+
+export function runDeviceChecks(){
+ const out=[];const check=(n,v)=>{if(!v)throw Error(n);out.push(n)};
+ const now=Date.parse("2026-12-04T00:00Z"),device={id:"d",owner:"a",enabled:true,permission:"granted"},settings={enabled:true,quietEnabled:false};
+ const tasks=Array.from({length:60},(_,i)=>({id:"t"+i,owner:"a",status:"todo"}));
+ const reminders=tasks.map((t,i)=>({id:"r"+i,owner:"a",taskId:t.id,enabled:true,revision:1,kind:"fixed",date:"2026-12-10",time:String(Math.floor(i/6)).padStart(2,"0")+":"+String(i%6*10).padStart(2,"0"),zone:"UTC",offsetMinutes:0}));
+ const plan=(ts=tasks,rs=reminders,d=device,seen=[])=>deviceReminderPlan(ts,rs,settings,now,d,seen);
+ const first=plan();
+ check("device-wide cap 50 across 60 tasks",first.length===50);
+ check("nearest occurrences first",first[0].reminderId==="r0"&&first[49].reminderId==="r49");
+ check("delivered keys free capacity",plan(tasks,reminders,device,[first[0].key]).at(-1).reminderId==="r50");
+ check("duplicate rows do not consume cap",plan([...tasks,tasks[0]],[...reminders,reminders[0]]).length===50);
+ check("cross-owner projection rejected",plan([{...tasks[0],owner:"b"}],reminders).length===0);
+ check("other-owner reminder rejected",plan([tasks[0]],[{...reminders[0],owner:"b"}]).length===0);
+ check("denied permission yields no alarms",plan(tasks,reminders,{...device,permission:"denied"}).length===0);
+ check("completed task frees capacity",plan(tasks.map((t,i)=>i===0?{...t,status:"done"}:t)).at(-1).reminderId==="r50");
+ check("reconcile remains idempotent",reconcile(first,first,[]).schedule.length===0);
+ return out;
+}
+
+const result=[...runChecks(),...runDeviceChecks()];for(const n of result)console.log('PASS '+n);console.log(result.length+' checks passed');

@@ -73,3 +73,19 @@ export function desiredReminders(task,reminders,settings,now,device){
 }
 export function reconcile(desired,scheduled,deliveredKeys){const target=new Map(desired.map(x=>[x.key,x]));const current=new Map(scheduled.map(x=>[x.key,x]));return {cancel:scheduled.filter(x=>!target.has(x.key)||deliveredKeys.includes(x.key)),schedule:desired.filter(x=>!current.has(x.key)&&!deliveredKeys.includes(x.key))}}
 export function deliveryDecision({key,ledger,taskActive,permission,accountMatches,quiet,now,at}){if(!accountMatches||!taskActive||ledger.includes(key)||now<at)return "skip";if(permission!=="granted"||quiet||now-at>15*MINUTE)return "inbox_only";return "notify"}
+
+// Account/device-level horizon budget, not per-task. Exclude delivered keys before applying cap.
+// Repository supplies authorized complete local projection; no network or OS calls here.
+export function deviceReminderPlan(tasks,reminders,settings,now,device,deliveredKeys=[]){
+ const delivered=new Set(deliveredKeys), byTask=new Map(), unique=new Map();
+ for(const r of reminders){if(r.owner!==device.owner)continue;const a=byTask.get(r.taskId)||[];a.push(r);byTask.set(r.taskId,a)}
+ for(const task of tasks){
+  if(task.owner!==device.owner)continue;
+  const eligible=(byTask.get(task.id)||[]).filter(r=>{
+   const x=resolveWall(r.date,r.time,r.zone,r.choice);
+   return x.ok&&!delivered.has(JSON.stringify([device.owner,device.id,r.id,r.revision,x.instant-r.offsetMinutes*MINUTE]));
+  });
+  for(const x of desiredReminders(task,eligible,settings,now,device))unique.set(x.key,x);
+ }
+ return [...unique.values()].sort((a,b)=>a.at-b.at||a.key.localeCompare(b.key)).slice(0,50);
+}
