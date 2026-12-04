@@ -1,0 +1,70 @@
+# Evidências T25
+67 verificações aprovadas em runtime JavaScript isolado, funções/fixtures serializadas em assistant-policy.mjs e checks.mjs. Reproduzir node docs/design/25-assistant/checks.mjs.
+- PASS PRO active
+- PASS Free blocked
+- PASS expired blocked
+- PASS cross account entitlement blocked
+- PASS active owner scope
+- PASS overdue first
+- PASS today before high
+- PASS blockers separated
+- PASS ranking pure
+- PASS invalid civil date
+- PASS local checklist four
+- PASS existing no duplicates
+- PASS English local
+- PASS Spanish local
+- PASS only selection
+- PASS no owner or entity ID in provider context
+- PASS foreign context denied
+- PASS stale revision
+- PASS deleted unavailable
+- PASS archived unavailable
+- PASS duplicate range
+- PASS invalid range
+- PASS no arbitrary fields
+- PASS code only explicit explain
+- PASS explicit code explain
+- PASS context limit
+- PASS remote allowed only after gates
+- PASS disabled default
+- PASS offline remote denied
+- PASS Gemini blocked
+- PASS paid fallback denied
+- PASS consent required
+- PASS context change denied
+- PASS provider change denied
+- PASS secret blocked
+- PASS private key blocked
+- PASS token limit input
+- PASS token limit output
+- PASS valid structured output
+- PASS unknown property rejected
+- PASS destructive type denied
+- PASS invented reference denied
+- PASS markup denied
+- PASS duplicate suggestion denied
+- PASS model chosen target denied
+- PASS invalid output not applied
+- PASS draft only
+- PASS confirmation required
+- PASS account switched
+- PASS stale draft
+- PASS quota rechecked
+- PASS invalid selection
+- PASS action mismatch
+- PASS injection remains text
+- PASS reserve 50 before dispatch
+- PASS retry no dispatch
+- PASS changed digest rejected
+- PASS one in flight
+- PASS uncertain counted
+- PASS daily account cap
+- PASS not sent releases
+- PASS monthly account cap
+- PASS Workers global cap
+- PASS Groq token cap
+- PASS capacity 480 average
+- PASS 500 exceeds average
+- PASS peak 80 PRO
+Primeira execução falhou por range da fixture de injection truncar o último caractere; corrigido usando attack.length e repetido. Limitações: nenhum LLM chamado, nenhuma qualidade linguística/semântica ou resistência real a prompt injection comprovada. Contexto/entitlement/consent/token counts e quota são fixtures; sem JWT, SQL, HMAC, tokenizer, D1 atomicity, dispatch claim, rate limit minute, network inspection, provider usage, parser/editor, storage ou Android. Regras locais implementadas apenas ranking e template checklist; outras ações especificadas, não implementadas. Saída validada por allowlist não garante veracidade ou ausência de instruções enganosas; nenhum executor. Prototype não executado em navegador, sem persistência real, mostra regras locais e provider desativado. Propostas numéricas não aprovadas comercialmente. Nenhum serviço ativado, deploy, merge, chave ou custo. Gates em architecture.md, prompts-and-safety.md, quota-and-contracts.md.
