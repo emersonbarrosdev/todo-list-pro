@@ -1,0 +1,49 @@
+# Evidências
+46 verificações JS isoladas aprovadas:
+- PASS optional initial
+- PASS goal allowlist
+- PASS free text not stored
+- PASS skip no lock
+- PASS step bounded
+- PASS dismiss reversible
+- PASS dismiss no false completion
+- PASS draft not milestone
+- PASS foreign receipt
+- PASS seed not milestone
+- PASS unverified receipt
+- PASS task milestone
+- PASS note activation
+- PASS link milestone
+- PASS auth required
+- PASS new empty board
+- PASS existing deep link
+- PASS open redirect denied
+- PASS explicit user import
+- PASS no silent import
+- PASS no anonymous import
+- PASS seed denied
+- PASS draft denied
+- PASS unknown item denied
+- PASS duplicate selected denied
+- PASS quota blocks
+- PASS receipt replay
+- PASS wrong receipt no replay
+- PASS FAQ public
+- PASS email auth
+- PASS email secure route
+- PASS refund human
+- PASS unknown no action
+- PASS bug preview
+- PASS reset onboarding only route
+- PASS delete account secure route
+- PASS no consent
+- PASS approved event
+- PASS no email
+- PASS no arbitrary event
+- PASS approved unchanged
+- PASS candidate distinct
+- PASS candidate discount
+- PASS near70 alternative
+- PASS annual net
+- PASS invalid discount
+Fixtures simulated verified/durable receipts, no real auth/storage/transactions/import byte checks/analytics/billing. Prototype PT-BR no browser test, no signup, no real support ticket. Research public listings not actual app onboarding, no metrics/conversion proof. New pricing/Free Essencial/paid-only not approved; original T27 unchanged. Notti name candidate and limits proposed. CNPJ/fiscal/legal review needed; no company registration/store/payment. No src, SDK, service, deploy or merge.
