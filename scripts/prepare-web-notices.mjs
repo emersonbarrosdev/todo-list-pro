@@ -25,7 +25,10 @@ export function buildNotice(m = loadReviewedSdk()) {
   const original = readFileSync(originalPath);
   if (!original.length) throw new Error('Empty Angular third-party notice');
   const sections = [...m.components, ...m.additionalNotices].map(c => {
-    const text = readFileSync(join(noticeDir,c.noticeFile),'utf8');
+    const bytes = readFileSync(join(noticeDir,c.noticeFile));
+    const blobHash = createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+    if (blobHash !== c.noticeGitBlobSha) throw new Error('Original license text changed: '+c.target);
+    const text = bytes.toString('utf8');
     if (!text.trim() || !text.includes('Copyright')) throw new Error('Missing original attribution: '+c.target);
     return '\n\n--- '+c.name+'@'+c.version+' ('+c.license+') ---\n'+
       'Scope: '+c.scope+'\nSource: '+(c.sourceUrl||c.tarball)+'\n'+text+

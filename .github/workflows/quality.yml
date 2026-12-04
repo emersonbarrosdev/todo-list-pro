@@ -47,8 +47,19 @@ jobs:
       - run: npx --no-install wrangler --version
       - run: npm run quality:prepare-web-notices
       - run: npm run quality:licenses
-      - run: npm sbom --sbom-format=cyclonedx --package-lock-only > /tmp/nottiva-sbom.json
-      - run: node scripts/quality-web-sbom.mjs /tmp/nottiva-sbom.json /tmp/nottiva-web-embedded-sbom.json
+      - run: node scripts/quality-notice-regression.mjs
+      - run: mkdir -p tmp/quality
+      - run: npm sbom --sbom-format=cyclonedx --package-lock-only > tmp/quality/nottiva-sbom.json
+      - run: node scripts/quality-web-sbom.mjs tmp/quality/nottiva-sbom.json tmp/quality/nottiva-web-embedded-sbom.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: nottiva-m00-web-quality-evidence
+          retention-days: 7
+          if-no-files-found: error
+          path: |
+            tmp/quality/*.json
+            dist/todo-list/stats.json
+            dist/todo-list/browser/3rdpartylicenses.txt
       - run: npm audit --audit-level=high
       - run: npm audit --omit=dev --audit-level=high
   e2e:

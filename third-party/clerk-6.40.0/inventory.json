@@ -28,7 +28,8 @@
       "noticeFile": "glob-to-regexp_0.4.1.txt",
       "sourcePath": "README.md",
       "scope": "confirmed-embedded",
-      "evidence": "Independent reviewer matched implementation and SDK package reference"
+      "evidence": "Independent reviewer matched implementation and SDK package reference",
+      "noticeGitBlobSha": "11ffa9a3489263fb304041d026c57a5d7d61a85b"
     },
     {
       "target": "browser-tabs-lock@1.3.0",
@@ -45,7 +46,8 @@
       "noticeFile": "browser-tabs-lock_1.3.0.txt",
       "sourcePath": "LICENSE",
       "scope": "confirmed-embedded",
-      "evidence": "Independent reviewer matched browser-tabs-lock-key and lock implementation"
+      "evidence": "Independent reviewer matched browser-tabs-lock-key and lock implementation",
+      "noticeGitBlobSha": "ab488efda5b0db5340e033208a3394621cfdc32a"
     },
     {
       "target": "@zxcvbn-ts/language-common@3.0.4",
@@ -62,7 +64,8 @@
       "noticeFile": "_zxcvbn-ts_language-common_3.0.4.txt",
       "sourcePath": "LICENSE.txt",
       "scope": "confirmed-embedded",
-      "evidence": "Independent reviewer matched both dictionaries in original order"
+      "evidence": "Independent reviewer matched both dictionaries in original order",
+      "noticeGitBlobSha": "fc05119533146b99f2665ff10de1fd3b9f3996e9"
     },
     {
       "target": "viem@2.38.6",
@@ -78,7 +81,8 @@
       "noticeFile": "viem_2.38.6.txt",
       "sourcePath": "LICENSE",
       "scope": "confirmed-embedded",
-      "evidence": "Version string in SDK and emitted JS"
+      "evidence": "Version string in SDK and emitted JS",
+      "noticeGitBlobSha": "bac2027ae94db0b4c4715e57701259ec54eb3ea5"
     },
     {
       "target": "ox@0.1.1",
@@ -94,7 +98,8 @@
       "noticeFile": "ox_0.1.1.txt",
       "sourcePath": "LICENSE",
       "scope": "confirmed-embedded",
-      "evidence": "Version string in SDK and emitted JS"
+      "evidence": "Version string in SDK and emitted JS",
+      "noticeGitBlobSha": "4ad154633f32e17e64bd8a7c291c7d186ab2c21d"
     }
   ],
   "additionalNotices": [
@@ -114,7 +119,8 @@
       "noticeFile": "standardwebhooks_1.1.1.txt",
       "sourcePath": "libraries/LICENSE",
       "sourceUrl": "https://github.com/standard-webhooks/standard-webhooks/blob/b4d2c14fc5b4ccff3ff271e3b087dff812254c59/libraries/LICENSE",
-      "additionalAttribution": "// Copyright 2018-2022 the Deno authors. All rights reserved. MIT license.\n// https://github.com/denoland/deno_std/blob/main/crypto/timing_safe_equal.ts"
+      "additionalAttribution": "// Copyright 2018-2022 the Deno authors. All rights reserved. MIT license.\n// https://github.com/denoland/deno_std/blob/main/crypto/timing_safe_equal.ts",
+      "noticeGitBlobSha": "55b14b3a3ce649a2f1b05428dcc9c6db95b37c04"
     }
   ]
 }
