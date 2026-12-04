@@ -53,7 +53,7 @@
 
 ## 🛠️ Requisitos de Ambiente
 
-- **Node.js:** Versão 22.x ou 24.x (recomendado via `.nvmrc`)
+- **Node.js:** 24.15.0 real (use `nvm install` e `nvm use` conforme `.nvmrc`; sem shim de versão)
 - **NPM:** 10.x ou superior
 - **Wrangler:** Cloudflare CLI integrado no projeto via `npx wrangler`
 
@@ -66,7 +66,10 @@
 git clone https://github.com/emersonbarrosdev/todo-list-pro.git
 cd todo-list-pro
 
-# 2. Instalar dependências
+# 2. Selecionar Node real e instalar dependências
+nvm install
+nvm use
+node --version
 npm ci
 
 # 3. Executar o servidor de desenvolvimento Angular
