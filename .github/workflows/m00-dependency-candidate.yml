@@ -36,13 +36,27 @@ jobs:
           # Resolve the first non-affected stable patch from the audit's range.
           npm view @angular/build@22.2.5 version dependencies.vite engines peerDependencies --json
           npm view @angular/cli@22.2.5 version engines --json
-          npm install --package-lock-only --ignore-scripts --no-audit --no-fund --save-dev --save-exact @angular/build@22.2.5 @angular/cli@22.2.5
+          # npm selected mismatched compiler-cli 22.3.2 when resolving caret ranges.
+          # Keep all Angular framework/compiler/CLI packages on the same 22.2 patch.
+          node --input-type=module -e '
+            import { readFileSync, writeFileSync } from "node:fs";
+            const p = JSON.parse(readFileSync("package.json", "utf8"));
+            for (const group of ["dependencies", "devDependencies"]) {
+              for (const name of Object.keys(p[group])) {
+                if (name.startsWith("@angular/")) p[group][name] = "22.2.5";
+              }
+            }
+            writeFileSync("package.json", JSON.stringify(p, null, 2) + "\n");
+          '
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
           VITEST_VERSION=$(node -p "require('./package-lock.json').packages['node_modules/vitest'].version")
           npm install --package-lock-only --ignore-scripts --no-audit --no-fund --save-dev --save-exact "@vitest/coverage-v8@$VITEST_VERSION"
           npm install --package-lock-only --ignore-scripts --no-audit --no-fund --save-dev --save-exact wrangler@4.171.0
       - name: Emit candidate delta for manual review
         run: node scripts/m00-lock-candidate.mjs
       - run: npm ci --no-audit
+      - run: npm ls --all --omit=optional > /tmp/m00-npm-tree.txt
+      - run: npx --no-install wrangler --version
       - run: npm run build -- --configuration production
       - run: npm test
       - run: npx --no-install vitest run --coverage
