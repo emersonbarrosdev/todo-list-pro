@@ -1,0 +1,27 @@
+/* Reference bridge; load after T11 tokens.css and before migrated components. */
+:root {
+  --nv-card-padding: var(--nv-space-4);
+  --nv-card-gap: var(--nv-space-3);
+  --nv-font-scale: 1;
+  font-size: calc(100% * var(--nv-font-scale));
+  background: var(--nv-bg);
+  color: var(--nv-text);
+}
+:root[data-density="compact"] { --nv-card-padding: var(--nv-space-3); --nv-card-gap: var(--nv-space-2); }
+:root[data-scale="110"] { --nv-font-scale: 1.1; }
+:root[data-scale="125"] { --nv-font-scale: 1.25; }
+:root[data-scale="150"] { --nv-font-scale: 1.5; }
+:root[data-motion="off"] { --nv-fast:0ms; --nv-normal:0ms; --nv-overlay:0ms; }
+:root[data-motion="off"] .skeleton { animation:none; }
+@media (prefers-reduced-motion:reduce) { .skeleton { animation:none; } }
+@media (pointer:coarse), (max-width:767px) {
+  :root { --nv-target:48px; }
+  :root[data-density="compact"] { --nv-card-padding:var(--nv-space-3); }
+}
+/* Use :root data-theme for CDK overlays; preview inside settings may use a scoped
+   data-theme container. All token values remain defined in T11. */
+.nv-appearance-card { padding:var(--nv-card-padding); gap:var(--nv-card-gap); background:var(--nv-surface); color:var(--nv-text); }
+.nv-control { min-height:var(--nv-target); }
+.nv-primary { color:var(--nv-on-primary); background:var(--nv-primary); }
+.nv-primary:hover:not(:disabled) { background:var(--nv-hover); }
+.nv-control:focus-visible { outline:2px solid var(--nv-focus); outline-offset:3px; }

@@ -1,0 +1,52 @@
+# Evidências — Tarefa 13
+Executados 48 checks JavaScript isolados com as funções serializadas em appearance.mjs e checks.mjs e tokens/css relidos do T11. Comando reproduzível: node docs/design/13-appearance/checks.mjs a partir da raiz. A execução foi das mesmas funções/dados em runtime JS isolado, não do arquivo via Node nem navegador.
+- PASS five themes and plan parity
+- PASS CSS token parity light
+- PASS CSS token parity dark
+- PASS CSS token parity purple
+- PASS CSS token parity neo
+- PASS CSS token parity starpulse
+- PASS system defaults light
+- PASS system follows dark
+- PASS explicit light ignores system
+- PASS invalid values normalized
+- PASS active PRO
+- PASS canceled but still paid
+- PASS grace only within validated window
+- PASS expired
+- PASS revoked
+- PASS pending and on hold
+- PASS unknown entitlement
+- PASS other account denied
+- PASS invalid expiry denied
+- PASS free preview no mutation
+- PASS free save PRO rejected
+- PASS expired during preview rejected
+- PASS PRO save preserves free fallback
+- PASS free can save accessibility after downgrade
+- PASS downgrade keeps remembered PRO
+- PASS renewal restores saved preferred PRO
+- PASS explicit free choice prevents surprise PRO restoration
+- PASS system fallback after downgrade
+- PASS OS reduced motion cannot be overridden
+- PASS manual reduced motion
+- PASS touch target remains 48 compact
+- PASS narrow viewport target 48
+- PASS desktop target 36
+- PASS remote newer applies only clean
+- PASS pending save preserved
+- PASS dirty preview preserved
+- PASS stale remote ignored
+- PASS same revision same content
+- PASS same revision different content conflict
+- PASS different owner rejected
+- PASS bootstrap hint free only
+- PASS bootstrap invalid input fallback
+- PASS cancel preview leaves saved state unchanged
+- PASS contrast light
+- PASS contrast dark
+- PASS contrast purple
+- PASS contrast neo
+- PASS contrast starpulse
+Contraste verifica novamente 39 pares por tema (195 pares agregados dentro de 5 checks), não renderização. Os checks não comprovam autorização real, armazenamento durável, entitlement autenticado, expiração offline anti-tamper, CSP, boot antes de paint, integração Angular ou Android. Protótipo HTML não executado em navegador; sem testes de screenshots/axe/TalkBack. T07 DNS/Node não revalidado. Sem integração real, nenhuma correção de runtime afirmada. 
+Plano obrigatório: (1) instalar e testar no baseline compatível; (2) unit/facade com mock matchMedia e mudanças, listener teardown, draft/cancel/save e falha de persistência; (3) integração storage/outbox por conta, duas sessões, logout, migração de cache, conflito e retry, entitlement servidor e offline; (4) Playwright 5 temas + system, 3 idiomas, 320/390/768/1440, zoom 200%, motion OS/manual, contraste real e forced colors, screenshot estável e revisão humana, overlays/CDK, editor e skeleton, foco não perdido; (5) testar first paint com storage vazio/corrompido/bloqueado, auth desconhecida, tema Free salvo, retorno PRO e sem rede; (6) Android aparelho/emulador com system theme, status/navigation bars, font scale, keyboard, cold start, resume, TalkBack, 48dp alvos, troca de conta e expiração; (7) confirmar todos os temas com o backend de pagamento sandbox e sem chamada paga. Não prometer UI idêntica ao protótipo. Gate: tema efetivo autorizado, free preview não grava, downgrade sem apagar preferências, nenhuma perda de draft, zero regressão crítica, contraste e foco nos estados reais. 
