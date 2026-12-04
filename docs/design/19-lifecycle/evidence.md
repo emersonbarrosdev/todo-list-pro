@@ -1,0 +1,52 @@
+# Evidências T19
+48 verificações aprovadas no runtime JavaScript isolado com as funções e fixtures serializadas em lifecycle-policy.mjs e checks.mjs. Reproduzir node docs/design/19-lifecycle/checks.mjs. Não executado Node local, SQL/D1, navegador, Angular ou Android.
+- PASS all includes done
+- PASS owner scoped list
+- PASS archive preserves done
+- PASS archive releases active count
+- PASS archive retains bytes
+- PASS archive does not cascade
+- PASS folder archive denied
+- PASS foreign target denied
+- PASS stale target denied
+- PASS project requires destination confirmation
+- PASS project moves task preserves status
+- PASS project preserves all notes
+- PASS invalid destination
+- PASS folder preserves project
+- PASS trash task and exclusive note
+- PASS copy and original preserved
+- PASS trash retains bytes
+- PASS expiry exact 30 days
+- PASS offline incomplete inventory denied
+- PASS offline complete logical delete
+- PASS offline permanent denied
+- PASS restore prior status and exclusive note
+- PASS restore before deadline
+- PASS restore exact deadline denied
+- PASS exclusive restore separate denied
+- PASS preexisting note trash not restored
+- PASS restore archived retains archived
+- PASS restore quota rejects atomic batch
+- PASS purge plan keeps independent copies
+- PASS purge exclusive note and task
+- PASS purge releases bytes
+- PASS purge active denied
+- PASS purge needs confirmation
+- PASS purge typed confirmation
+- PASS purge confirmed
+- PASS dependent revision changes impact
+- PASS origin purge preserves copy content reference
+- PASS no mutation to input
+- PASS cleanup not yet expired
+- PASS cleanup exact expiry only root
+- PASS cleanup bounded
+- PASS batch duplicate rejected
+- PASS batch stale no result
+- PASS batch over cap rejected
+- PASS sync floor
+- PASS retired id
+- PASS old operation
+- PASS valid sync still validates
+Limitações: modelo puro de planejamento com registros sintéticos, não prova atomicidade de banco, autorização, persistência, tokens, sync, clock, quotas físicas, backup, GC ou cron; limpeza candidata não cobre exclusiva previamente excluída com pai ativo; sobreposição de seleção pai/filha, todos efeitos T15/T17/T21/T22 e revalidação destino/relacionamentos devem ser implementados. Protótipo HTML não renderizado, ações de tarefas/arquivadas/lixeira em memória, não implementa UI completa de projetos/notas/pastas, filtro simples, sem dados reais; data fixa. 
+Gates: testar schema integral e migrações T09/T15/17 com FK, bytes e contadores, projeto/pasta/links exclusivos e independentes, expiração/restore concorrentes e rollback D1, token/owner/impacto alterado/retry, lixeira esvaziar snapshot, lote parcial explícito, limpeza limitada, GC content referenciado, histórico/legacy/backup, tombstone/floor/rebootstrap sem ressurreição, offline/outbox e rascunhos, WCAG/teclado/TalkBack/3 idiomas/5 temas, capacidade e métricas reais. Nenhuma operação de dados reais, deploy ou contratação.
