@@ -35,4 +35,10 @@ mutate(join(sourceDir,'ethereumjs-util.cjs.txt'),b=>b.subarray(0,b.length-10),()
   assert.equal(run.status,1);
   assert.match(run.stderr,/Public MPL source missing or changed/);
 });
-console.log('NOTICE_NEGATIVE_TESTS 6 passed (public truncation, source truncation, missing component, SDK drift, missing nested observation, changed MPL source)');
+mutate(join(noticeDir,'nested-inventory.json'),b=>{
+  const m=JSON.parse(b);m.candidates=m.candidates.filter(c=>c.target!=='md5@2.3.0');return JSON.stringify(m);
+},()=>assert.throws(()=>loadNestedInventory(),/Nested reference inventory incomplete/));
+mutate(join(noticeDir,'nested-inventory.json'),b=>{
+  const m=JSON.parse(b);m.sources=m.sources.filter(s=>!s.file.endsWith('eth-eip712-util.LICENSE.txt'));return JSON.stringify(m);
+},()=>assert.throws(()=>loadNestedInventory(),/Vendored source inventory incomplete/));
+console.log('NOTICE_NEGATIVE_TESTS 8 passed (public truncation, source truncation, missing component, SDK drift, missing nested observation, changed MPL source, missing reference, missing vendored attribution)');

@@ -61,6 +61,7 @@ jobs:
             tmp/quality/*.json
             dist/todo-list/browser/3rdpartylicenses.txt
             dist/todo-list/browser/third-party-source/
+      - run: node -e "const a=require('./tmp/quality/clerk-reference-advisories.json'); const hits=a.results.filter(x=>x.advisoryIds.length && x.scopes.some(s=>s==='sdk-exact'||s==='reviewed-exact')); if(hits.length){console.error('Exact embedded reference advisory review required:',JSON.stringify(hits));process.exit(1)}"
       - run: npm audit --audit-level=high
       - run: npm audit --omit=dev --audit-level=high
   e2e:

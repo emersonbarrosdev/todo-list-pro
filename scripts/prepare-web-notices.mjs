@@ -26,6 +26,13 @@ export function loadNestedInventory() {
   const mandatory = ['ox','md5','crypt','charenc','is-buffer','perfume.js','web-vitals','ua-parser-js','react','eth-eip712-util','ethereumjs-abi','ethereumjs-util'];
   const ids = m.observations.map(o=>o.name);
   if (ids.length!==mandatory.length || new Set(ids).size!==ids.length || mandatory.some(id=>!ids.includes(id))) throw Error('Nested observation inventory incomplete');
+  const requiredReferences=['md5@2.3.0','crypt@0.0.2','charenc@0.0.2','is-buffer@1.1.6','perfume.js@9.0.0-rc.3','web-vitals@3.1.0','ua-parser-js@1.0.35','ethereumjs-abi@0.6.8','ethereumjs-util@5.2.1','ethereumjs-util@6.2.1','path-to-regexp@6.3.0','path-to-regexp@6.2.1'];
+  const refs=m.candidates.map(c=>c.target);
+  if(refs.length!==requiredReferences.length||new Set(refs).size!==refs.length||requiredReferences.some(id=>!refs.includes(id))||m.candidates.some(c=>!c.notices?.length)) throw Error('Nested reference inventory incomplete');
+  const requiredSources=['vendored/path-to-regexp.LICENSE.txt','vendored/eth-eip712-util.LICENSE.txt','vendored/ethereumjs-util.cjs.txt','vendored/ethereumjs-abi.cjs.txt','vendored/eth-eip712-util.cjs.txt'];
+  const files=m.sources.map(s=>s.file);
+  if(files.length!==requiredSources.length||new Set(files).size!==files.length||requiredSources.some(file=>!files.includes(file))) throw Error('Vendored source inventory incomplete');
+  for(const o of m.observations) if(!o.markers?.length||!o.evidence||!o.scope||!Array.isArray(o.candidateVersions)) throw Error('Incomplete observed code evidence: '+o.name);
   for (const c of m.candidates) for (const n of c.notices) {
     if (sha256(readFileSync(join(noticeDir,n.file)))!==n.sha256) throw Error('Nested reference license changed: '+c.target);
   }
