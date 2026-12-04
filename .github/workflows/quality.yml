@@ -20,7 +20,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
         with:
-          node-version: '24.15.0'
+          node-version-file: '.nvmrc'
           package-manager-cache: false
       - run: node scripts/quality-reference.mjs
   runtime:
@@ -36,17 +36,35 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
         with:
-          node-version: '24.15.0'
+          node-version-file: '.nvmrc'
           package-manager-cache: false
       - run: node --version && npm --version
       - run: npm ci --no-audit
-      - run: node node_modules/@angular/cli/bin/ng.js build --configuration production
+      - run: npm run build -- --configuration production
       - run: npm test
       - run: npm audit --audit-level=high
+  e2e:
+    name: isolated-browser-e2e
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CI: 'true'
+      NG_CLI_ANALYTICS: 'false'
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+        with:
+          node-version-file: '.nvmrc'
+          package-manager-cache: false
+      - run: npm ci --no-audit
+      - run: npx --no-install playwright install --with-deps chromium
+      - run: npm run test:e2e
   release:
     name: release-readiness
     if: github.event_name == 'pull_request' && github.base_ref == 'main'
-    needs: [reference, runtime]
+    needs: [reference, runtime, e2e]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -55,6 +73,6 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
         with:
-          node-version: '24.15.0'
+          node-version-file: '.nvmrc'
           package-manager-cache: false
       - run: node scripts/quality-release-gate.mjs

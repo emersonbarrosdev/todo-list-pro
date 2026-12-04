@@ -1,9 +1,25 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('TODO PRO End-to-End Application Flow', () => {
-  test.beforeEach(async ({ page }) => {
-    await page.goto('/auth');
-    await page.evaluate(() => localStorage.clear());
+  test.beforeEach(async ({ context }) => {
+    // Test-only browser context: explicit mock auth and no external HTTP/API traffic.
+    await context.addInitScript(() => {
+      (window as Window & { __TODO_PRO_ENV__?: Record<string, string> }).__TODO_PRO_ENV__ = {
+        CLERK_PUBLISHABLE_KEY: 'placeholder-e2e-only',
+        API_URL: '/api',
+        PRODUCTION: 'false',
+      };
+    });
+    await context.route('**/*', async route => {
+      const url = new URL(route.request().url());
+      if (url.origin !== 'http://localhost:4288' || /^\/api(?:\/|$)/.test(url.pathname)) {
+        await route.abort('blockedbyclient');
+        return;
+      }
+      await route.continue();
+    });
+    // The legacy app does not require WebSockets; block all, including HMR.
+    await context.routeWebSocket('**/*', ws => ws.close());
   });
 
   test('should complete end-to-end user workflow: login, project, create, edit, priority, complete, filter, remove', async ({ page }) => {
@@ -13,7 +29,7 @@ test.describe('TODO PRO End-to-End Application Flow', () => {
 
     // 2. Submit test email
     const emailInput = page.locator('#email-input');
-    await emailInput.fill('developer@todopro.com');
+    await emailInput.fill('developer@example.invalid');
     await page.locator('#btn-continue').click();
 
     // 3. Enter 6-digit OTP
@@ -38,16 +54,17 @@ test.describe('TODO PRO End-to-End Application Flow', () => {
 
     // 5. Open New Task modal via header
     await page.locator('#btn-header-new-task').click();
+    const creationModal = page.locator('.creation-modal');
     const detailsSheet = page.locator('.details-sheet');
-    await expect(detailsSheet).toBeVisible();
+    await expect(creationModal).toBeVisible();
 
     // Fill title
-    const titleInput = page.locator('#task-detail-title');
+    const titleInput = page.locator('#new-task-title');
     await titleInput.fill('Implementar suíte E2E automatizada');
 
     // Click explicit Criar tarefa button
-    await page.locator('#btn-save-task').click();
-    await expect(detailsSheet).toBeHidden({ timeout: 5000 });
+    await page.locator('#btn-create-task-submit').click();
+    await expect(creationModal).toBeHidden({ timeout: 5000 });
 
     // Verify task row appears in list
     const taskRow = page.locator('.task-row').first();
@@ -70,11 +87,7 @@ test.describe('TODO PRO End-to-End Application Flow', () => {
     await expect(saveBtn).toHaveClass(/dirty/);
     await saveBtn.click();
 
-    // Verify saved state
-    await expect(saveBtn).toContainText('Salvo');
-
-    // Close details panel
-    await page.locator('.btn-close').click();
+    // Successful parent save closes the panel; reopen to verify persisted mock data.
     await expect(detailsSheet).toBeHidden();
 
     // Verify priority tag on task row
@@ -83,17 +96,23 @@ test.describe('TODO PRO End-to-End Application Flow', () => {
     // 9. Change status to Done
     await taskRow.click();
     await expect(detailsSheet).toBeVisible();
-    await page.locator('.pill-btn', { hasText: 'Concluído' }).click();
-    await saveBtn.click();
-    await expect(saveBtn).toContainText('Salvo');
-    await page.locator('.btn-close').click();
+    await expect(descTextarea).toHaveValue('Esta é uma **descrição importante** da tarefa simplificada.');
+    await page.locator('#btn-workflow-start').click();
+    await expect(detailsSheet).toBeHidden();
+    await page.locator('.filter-pill', { hasText: 'Todas' }).click();
+    await taskRow.click();
+    await page.locator('#btn-workflow-finish').click();
+    await expect(detailsSheet).toBeHidden();
+    await taskRow.click();
+    await page.locator('.btn-qa-approve').click();
+    await expect(detailsSheet).toBeHidden();
 
     // 10. Test filters (pure client-side)
     // Filter "Backlog" should hide the completed task
     await page.locator('.filter-pill', { hasText: 'Backlog' }).click();
     await expect(page.locator('.task-row')).toHaveCount(0);
 
-    // Filter "Concluídas" should show the completed task
+    // Filter "Done" should show the completed task
     await page.locator('.filter-pill', { hasText: 'Concluídas' }).click();
     await expect(page.locator('.task-row')).toHaveCount(1);
 
@@ -113,21 +132,21 @@ test.describe('TODO PRO End-to-End Application Flow', () => {
   test('should support keyboard shortcuts N, Ctrl+K, and Esc', async ({ page }) => {
     await page.goto('/auth');
     await page.evaluate(() => {
-      const mockUser = { id: 'mock-user-shortcuts', email: 'shortcuts@todopro.com' };
+      const mockUser = { id: 'mock-user-shortcuts', email: 'shortcuts@example.invalid' };
       localStorage.setItem('todo_pro_clerk_mock_user', JSON.stringify(mockUser));
     });
 
     await page.goto('/');
-    await page.waitForLoadState('networkidle');
+    
     await expect(page.locator('.workspace-header')).toBeVisible({ timeout: 15000 });
 
     // Press 'N' to open new task sheet
     await page.keyboard.press('n');
-    await expect(page.locator('.details-sheet')).toBeVisible();
+    await expect(page.locator('.creation-modal')).toBeVisible();
 
     // Press 'Esc' to close sheet
     await page.keyboard.press('Escape');
-    await expect(page.locator('.details-sheet')).toBeHidden();
+    await expect(page.locator('.creation-modal')).toBeHidden();
 
     // Press 'Control+K' to focus search input
     await page.keyboard.press('Control+k');
