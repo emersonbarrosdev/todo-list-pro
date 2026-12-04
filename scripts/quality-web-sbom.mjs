@@ -1,0 +1,22 @@
+// Keep lock inventory separate from an explicitly scoped embedded component supplement.
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { loadReviewedSdk, sha256 } from './prepare-web-notices.mjs';
+
+const root='dist/todo-list';
+const stats=JSON.parse(readFileSync(join(root,'stats.json'),'utf8'));
+const m=loadReviewedSdk();
+const input=Object.keys(stats.inputs||{}).find(p=>p.replaceAll('\\','/').endsWith('@clerk/clerk-js/dist/clerk.mjs'));
+if (!input) throw Error('Expected reviewed SDK not found in Angular build stats');
+const files=readdirSync(join(root,'browser')).filter(n=>n.endsWith('.js'));
+const outputs=files.map(name=>({name,bytes:readFileSync(join(root,'browser',name))}));
+const markers=['browser-tabs-lock-key','viem@2.38.6','ox@0.1.1'];
+for (const marker of markers) if(!outputs.some(f=>f.bytes.includes(marker))) throw Error('Reviewed embedded marker missing: '+marker);
+const lock=JSON.parse(readFileSync(process.argv[2],'utf8'));
+if(lock.bomFormat!=='CycloneDX'||!lock.components?.length)throw Error('Invalid lock SBOM');
+const purl=c=>'pkg:npm/'+c.name.replace(/^@/,'%40')+'@'+c.version;
+const sdkRef='embedded-sdk:'+m.sdk.name+'@'+m.sdk.version;
+const components=m.components.map(c=>({type:'library','bom-ref':'embedded:'+c.target,name:c.name,version:c.version,purl:purl(c),licenses:[{license:{id:c.license}}],externalReferences:[{type:'distribution',url:c.tarball}],properties:[{name:'nottiva:scope',value:c.scope},{name:'nottiva:integrity',value:c.integrity},{name:'nottiva:evidence',value:c.evidence}]}));
+const bom={bomFormat:'CycloneDX',specVersion:'1.5',version:1,metadata:{component:{type:'library','bom-ref':sdkRef,name:m.sdk.name,version:m.sdk.version,hashes:[{alg:'SHA-256',content:m.sdk.sha256}]},properties:[{name:'nottiva:inventory-scope',value:m.scope},{name:'nottiva:lock-sbom-components',value:String(lock.components.length)}]},components,dependencies:[{ref:sdkRef,dependsOn:components.map(c=>c['bom-ref'])}]};
+writeFileSync(process.argv[3],JSON.stringify(bom,null,2)+'\n');
+console.log('WEB_EMBEDDED_SBOM '+JSON.stringify({components:components.map(c=>c.name+'@'+c.version),lockComponents:lock.components.length,buildInputs:input,assets:outputs.map(f=>({name:f.name,sha256:sha256(f.bytes)}))}));

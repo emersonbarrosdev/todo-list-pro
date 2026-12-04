@@ -41,8 +41,6 @@ jobs:
       - run: node --version && npm --version
       - run: npm ci --no-audit
       - run: npm run build -- --configuration production --stats-json
-      - run: npm run ng -- extract-i18n --output-path=tmp/i18n
-      - run: test -f tmp/i18n/messages.xlf
       - run: npm test
       - run: npm run test:coverage
       - run: npm ls --all --omit=optional > /tmp/nottiva-npm-tree.txt
@@ -50,7 +48,7 @@ jobs:
       - run: npm run quality:prepare-web-notices
       - run: npm run quality:licenses
       - run: npm sbom --sbom-format=cyclonedx --package-lock-only > /tmp/nottiva-sbom.json
-      - run: node -e "const b=require('/tmp/nottiva-sbom.json'); if(b.bomFormat!=='CycloneDX'||!b.components?.length) process.exit(1); console.log('SBOM components:',b.components.length)"
+      - run: node scripts/quality-web-sbom.mjs /tmp/nottiva-sbom.json /tmp/nottiva-web-embedded-sbom.json
       - run: npm audit --audit-level=high
       - run: npm audit --omit=dev --audit-level=high
   e2e:

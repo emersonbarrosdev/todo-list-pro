@@ -2,6 +2,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
+import { buildNotice, loadReviewedSdk } from './prepare-web-notices.mjs';
 
 const lock = JSON.parse(readFileSync('package-lock.json', 'utf8'));
 const counts = {};
@@ -42,13 +43,12 @@ function notices(dir) {
 const emitted = notices('dist');
 const publicNotice = emitted.find(e => e.path === join('dist', 'todo-list', 'browser', '3rdpartylicenses.txt'));
 const originalNotice = emitted.find(e => e.path === join('dist', 'todo-list', '3rdpartylicenses.txt'));
-if (!publicNotice || !originalNotice || publicNotice.sha256 !== originalNotice.sha256 || !publicNotice.bytes) {
-  throw new Error('Public Web license notice missing or differs from original');
+const sdk = loadReviewedSdk();
+const expected = buildNotice(sdk);
+if (!publicNotice || !originalNotice || !readFileSync(publicNotice.path).equals(expected)) {
+  throw new Error('Public notice missing or incomplete: preserve Angular notices and every original reviewed SDK attribution');
 }
-const noticeText = readFileSync(publicNotice.path, 'utf8');
-for (const name of ['glob-to-regexp', 'standardwebhooks']) {
-  console.log('LICENSE_NOTICE_LOOKUP ' + JSON.stringify({ name, nameMentioned: noticeText.includes(name) }));
-}
+for (const component of sdk.components) console.log('EMBEDDED_NOTICE_VERIFIED '+component.name+'@'+component.version);
 for (const entry of review) console.log('LICENSE_REVIEW ' + JSON.stringify(entry));
 console.log('LICENSE_INVENTORY ' + JSON.stringify({ locked: Object.keys(lock.packages).length - 1, installed, missingMetadata, missingTexts, runtimeMissingTexts, counts, emitted }));
 if (missingMetadata) throw new Error('Lockfile contains unknown license metadata');
