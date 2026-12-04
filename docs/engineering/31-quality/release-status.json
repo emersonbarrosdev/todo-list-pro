@@ -1,0 +1,116 @@
+{
+  "baseline": "e5ad5dff54dbcf40929cde0e1222762c7c7c4e23",
+  "releaseReady": false,
+  "gates": [
+    {
+      "id": "P0-A01-schema",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "P0-A02-migration",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "P0-A03-save-ack",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "P0-A04-trash",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "P0-A05-api-errors",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "P0-A06-validation",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "P0-A07-jwt",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "P0-A08-mock-auth",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "P0-A11-sync",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "commercial-integration",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "coverage-80",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "runtime-unit-components",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "e2e-web-isolated",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "d1-concurrency-restore",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "android-real",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "billing-sandbox",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "accessibility-manual",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "performance-device",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "sca-licenses",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "legal-store",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "support-admin",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "owner-approval",
+      "status": "pending",
+      "evidence": null
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+name: Nottiva quality
+on:
+  push:
+    branches: [feat/product-evolution-v2]
+  pull_request:
+    branches: [main, feat/product-evolution-v2]
+permissions:
+  contents: read
+concurrency:
+  group: quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  reference:
+    name: reference-models
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+        with:
+          node-version: '24.15.0'
+          package-manager-cache: false
+      - run: node scripts/quality-reference.mjs
+  runtime:
+    name: runtime-build-unit-audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CI: 'true'
+      NG_CLI_ANALYTICS: 'false'
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+        with:
+          node-version: '24.15.0'
+          package-manager-cache: false
+      - run: node --version && npm --version
+      - run: npm ci --no-audit
+      - run: node node_modules/@angular/cli/bin/ng.js build --configuration production
+      - run: npm test
+      - run: npm audit --audit-level=high
+  release:
+    name: release-readiness
+    if: github.event_name == 'pull_request' && github.base_ref == 'main'
+    needs: [reference, runtime]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+        with:
+          node-version: '24.15.0'
+          package-manager-cache: false
+      - run: node scripts/quality-release-gate.mjs
