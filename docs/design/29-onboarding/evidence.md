@@ -47,3 +47,4 @@
 - PASS annual net
 - PASS invalid discount
 Fixtures simulated verified/durable receipts, no real auth/storage/transactions/import byte checks/analytics/billing. Prototype PT-BR no browser test, no signup, no real support ticket. Research public listings not actual app onboarding, no metrics/conversion proof. New pricing/Free Essencial/paid-only not approved; original T27 unchanged. Notti name candidate and limits proposed. CNPJ/fiscal/legal review needed; no company registration/store/payment. No src, SDK, service, deploy or merge.
+Readback: 46 checks repeated against GitHub blobs successfully. Corrected annual Stripe net textual placeholder to 8529 cents, verified by pricing().
