@@ -1,10 +1,15 @@
 // Keep lock inventory separate from an explicitly scoped embedded component supplement.
-import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, existsSync, renameSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadReviewedSdk, sha256 } from './prepare-web-notices.mjs';
 
 const root='dist/todo-list';
-const stats=JSON.parse(readFileSync(join(root,'stats.json'),'utf8'));
+const statsCandidates=[join(root,'stats.json'),join(root,'browser','stats.json')].filter(existsSync);
+if(statsCandidates.length!==1)throw Error('Expected exactly one Angular stats.json; found '+JSON.stringify(statsCandidates)+'; output: '+JSON.stringify(readdirSync(root)));
+const statsPath=statsCandidates[0];
+const stats=JSON.parse(readFileSync(statsPath,'utf8'));
+// Keep build internals outside the public assets directory, alongside the evidence.
+renameSync(statsPath,join('tmp','quality','angular-stats.json'));
 const m=loadReviewedSdk();
 const input=Object.keys(stats.inputs||{}).find(p=>p.replaceAll('\\','/').endsWith('@clerk/clerk-js/dist/clerk.mjs'));
 if (!input) throw Error('Expected reviewed SDK not found in Angular build stats');

@@ -58,7 +58,6 @@ jobs:
           if-no-files-found: error
           path: |
             tmp/quality/*.json
-            dist/todo-list/stats.json
             dist/todo-list/browser/3rdpartylicenses.txt
       - run: npm audit --audit-level=high
       - run: npm audit --omit=dev --audit-level=high
