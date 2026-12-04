@@ -7,6 +7,10 @@ export function runChecks(){
  check(l+" parity",Object.keys(c).sort().join(",")===keys&&Object.values(c).every(x=>typeof x==="string"?x.trim():Array.isArray(x)&&x.length));
  check(l+" one H1",(h.match(/<h1>/g)||[]).length===1);check(l+" lang",h.includes('lang="'+l+'"'));
  check(l+" noindex",h.includes('content="noindex,nofollow"'));check(l+" meta",h.includes("<title>"+esc(c.title))&&h.includes(esc(c.description)));
+ const annual=h.split('<article class="panel pro">')[1]?.split("</article>")[0]??"";
+ check(l+" monthly equivalent highlighted",annual.includes('class="price annual-equivalent"')&&annual.indexOf('class="annual-equivalent"')===-1&&annual.indexOf('class="price annual-equivalent"')<annual.indexOf('class="annual-total"'));
+ check(l+" full annual charge",annual.includes('class="annual-total"')&&annual.includes(esc(c.annualBilled.replace("{total}",l==="en"?"BRL\u00a089.90":l==="es"?"89,90\u00a0BRL":"R$\u00a089,90"))));
+ check(l+" exact savings",annual.includes(l==="en"?"49.7%":"49,7%")&&!annual.includes("{savings}")&&!annual.includes("{comparison}"));
  check(l+" four lanes",c.states.length===4&&c.seed.length===4);check(l+" FAQ",c.faqs.length===8&&(h.match(/<details>/g)||[]).length===8);
  check(l+" no remote scripts",!/<script[^>]+src="https?:/i.test(h));check(l+" no checkout",!h.includes("checkout.stripe")&&!h.includes("play.google.com"));
  check(l+" language links",Object.values(files).every(f=>h.includes('href="'+f+'"')));

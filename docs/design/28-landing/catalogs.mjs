@@ -85,8 +85,8 @@ export const catalogs={
     "year": "ano",
     "monthly": "Mensal",
     "annual": "Anual",
-    "equiv": "Equivalente a R$ 7,49/mês. Cobrança anual integral de R$ 89,90.",
-    "saving": "Economia aproximada de 50% (R$ 88,90) frente a 12 mensalidades.",
+    "equiv": "equivalente mensal",
+    "saving": "Economize {percent}% ({savings}) em comparação com 12 mensalidades ({comparison}).",
     "freeFeatures": [
       "25 tarefas ativas",
       "3 notas ativas",
@@ -160,7 +160,8 @@ export const catalogs={
     ],
     "final": "Transforme uma ideia em sua próxima tarefa.",
     "signup": "Cadastro e compra indisponíveis neste protótipo. Explore a demonstração.",
-    "footer": "Privacidade, termos e suporte serão publicados após revisão e confirmação dos canais oficiais."
+    "footer": "Privacidade, termos e suporte serão publicados após revisão e confirmação dos canais oficiais.",
+    "annualBilled": "{total} cobrados integralmente por ano, com renovação anual."
   },
   "en": {
     "title": "Nottiva — Organize tasks, ideas and notes",
@@ -248,8 +249,8 @@ export const catalogs={
     "year": "year",
     "monthly": "Monthly",
     "annual": "Annual",
-    "equiv": "Equivalent to BRL 7.49/month. BRL 89.90 billed annually.",
-    "saving": "Save about 50% (BRL 88.90) versus 12 monthly payments.",
+    "equiv": "monthly equivalent",
+    "saving": "Save {percent}% ({savings}) compared with 12 monthly payments ({comparison}).",
     "freeFeatures": [
       "25 active tasks",
       "3 active notes",
@@ -323,7 +324,8 @@ export const catalogs={
     ],
     "final": "Turn an idea into your next task.",
     "signup": "Signup and purchases are unavailable in this prototype. Explore the demo.",
-    "footer": "Privacy, terms and support will be published after review and confirmation of official channels."
+    "footer": "Privacy, terms and support will be published after review and confirmation of official channels.",
+    "annualBilled": "{total} billed in full annually, with annual renewal."
   },
   "es": {
     "title": "Nottiva — Organiza tareas, ideas y notas",
@@ -411,8 +413,8 @@ export const catalogs={
     "year": "año",
     "monthly": "Mensual",
     "annual": "Anual",
-    "equiv": "Equivale a BRL 7,49/mes. Cobro anual de BRL 89,90.",
-    "saving": "Ahorra aproximadamente un 50 % (BRL 88,90) frente a 12 mensualidades.",
+    "equiv": "equivalente mensual",
+    "saving": "Ahorra un {percent}% ({savings}) frente a 12 mensualidades ({comparison}).",
     "freeFeatures": [
       "25 tareas activas",
       "3 notas activas",
@@ -486,6 +488,7 @@ export const catalogs={
     ],
     "final": "Convierte una idea en tu próxima tarea.",
     "signup": "Registro y compras no disponibles en este prototipo. Explora la demostración.",
-    "footer": "Privacidad, condiciones y soporte se publicarán tras revisar y confirmar los canales oficiales."
+    "footer": "Privacidad, condiciones y soporte se publicarán tras revisar y confirmar los canales oficiales.",
+    "annualBilled": "{total} cobrados íntegramente al año, con renovación anual."
   }
 };

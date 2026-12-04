@@ -66,3 +66,6 @@ Primeira tentativa interrompida por TextEncoder indisponível após as regras; r
 
 ## Revisão T30 (04/12/2026)
 62 verificações JS repetidas com preços e catálogos revisados. HTML regenerado nos três idiomas. Verificação visual/runtime continua pendente; manter histórico acima como T28, não resultado comercial vigente.
+
+## T32
+CI T31 run 47367168538 diagnosticou texto inglês 'planned and sync' versus 'planned export and sync'. Causa: verificação isolada anterior removia globalmente a palavra export, inclusive de strings. T32 usa remoção apenas de declaração de módulo ao início de linha, regenera HTML completo preservando texto e aplica hierarquia Web aprovada. 71 regras isoladas passaram, 3 páginas geradas; validação ESM/HTML na CI ainda necessária. Sem deploy ou checkout.
