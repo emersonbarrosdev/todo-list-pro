@@ -1,0 +1,66 @@
+# Evidências T17
+62 verificações executadas e aprovadas no runtime JavaScript isolado, mesmas funções/fixtures serializadas em task-policy.mjs/checks.mjs. Reproduzir: node docs/design/17-task-management/checks.mjs. Não execução via Node local, Angular, navegador, SQL/D1, Android ou persistência.
+- PASS title only creates
+- PASS defaults
+- PASS context status
+- PASS blank title
+- PASS title boundary
+- PASS description boundary
+- PASS UTF8 byte accounting
+- PASS NUL rejected
+- PASS valid priority
+- PASS valid project
+- PASS foreign project
+- PASS archived project
+- PASS date leap
+- PASS invalid dates
+- PASS new images rejected
+- PASS foreign owner injection rejected
+- PASS server fields rejected
+- PASS tags valid
+- PASS foreign tag rejected
+- PASS duplicate tags rejected
+- PASS tag count boundary
+- PASS checklist accepted
+- PASS duplicate checklist
+- PASS nested checklist rejected
+- PASS checklist text required
+- PASS checklist boundary
+- PASS patch preserves legacy oversize and images
+- PASS changed oversize rejected
+- PASS state delegated T16
+- PASS stale patch
+- PASS cross owner patch
+- PASS tag duplicate normalized
+- PASS tag color allowlist
+- PASS free tag quota
+- PASS pro tag quota
+- PASS owner and active scope
+- PASS case accent title search
+- PASS metadata search
+- PASS no body scan
+- PASS AND between groups
+- PASS OR within tags
+- PASS no project
+- PASS due today and next7
+- PASS done not overdue
+- PASS no due
+- PASS blocked filter
+- PASS unknown filter rejected
+- PASS invalid enums rejected
+- PASS deduplicate filter ids
+- PASS free saved filter denied
+- PASS foreign entitlement denied
+- PASS PRO saved filter
+- PASS saved filter quota
+- PASS saved filter invalid fields
+- PASS quota growth blocked
+- PASS downgrade reduction accepted
+- PASS local failure preserves draft
+- PASS local commit pending
+- PASS network failure pending
+- PASS remote ack only synced
+- PASS conflict retained
+- PASS quota rejection retained
+Limitações: modelo puro não valida assinatura autêntica, atomicidade ou API; tag quota usa plano fornecido por adapter confiável a implementar; patch valida campos modificados e preserva legado intocado, não permite redução parcial de campo ainda excedente — implementar política de redução progressiva; validação de dueAt/timezone, QA e status create done integrada T16/T22 pendente. Presets create somente no modelo, edição/remoção, ordenação, referências órfãs, recuperação após downgrade e quota bytes reais pendentes. Busca fixture não mede desempenho, não consulta notas/projetos globais nem D1, não valida paginação. Protótipo HTML não executado em navegador, usa dados em memória, sem recuperação real, drag, tags CRUD, estados T16, i18n ou backend, inclui filtro salvo simulado. 
+Gates: validação runtime cliente/servidor Unicode e bytes, schema integral/migração, quota por conta e concorrência último slot, patch atômico checklist/tags/events/ack, BOLA, idempotência, offline/outbox/draft e rollback, estados/impedimentos T16, presets PRO e downgrade, filtro OR/AND e datas no fuso, pesquisa local/remota incompleta, acentos, fixtures 2000 tarefas/1000 notas e limites D1, debounce/abort, 320/390/768/1440, zoom/teclado/TalkBack, cinco temas e três idiomas, sem perder anexos antigos; sem deploy.
