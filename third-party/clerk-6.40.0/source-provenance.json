@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "scope": "Conservative upstream source attributions and CCA provenance; not proof of complete license coverage",
+  "sourceAttributions": [
+    {
+      "id": "coinbase-root-mit",
+      "repo": "coinbase/coinbase-wallet-sdk",
+      "ref": "19cf710adf79793a9e33a3456a01d8ffddde6b60",
+      "path": "LICENSE",
+      "scope": "repository-root-supplement-not-package-license",
+      "license": "MIT",
+      "file": "upstream-notices/coinbase-root-mit.txt",
+      "sourceGitBlobSha": "255d297cfcbdfd4c10a4c096f7bf2baa2ee6e4b9",
+      "sourceUrl": "https://github.com/coinbase/coinbase-wallet-sdk/blob/19cf710adf79793a9e33a3456a01d8ffddde6b60/LICENSE"
+    },
+    {
+      "id": "base-root-mit",
+      "repo": "base/account-sdk",
+      "ref": "9c780f11064e828622c4b8d52b5091012609aa52",
+      "path": "LICENSE",
+      "scope": "repository-root-supplement-not-package-license",
+      "license": "MIT",
+      "file": "upstream-notices/coinbase-root-mit.txt",
+      "sourceGitBlobSha": "255d297cfcbdfd4c10a4c096f7bf2baa2ee6e4b9",
+      "sourceUrl": "https://github.com/base/account-sdk/blob/9c780f11064e828622c4b8d52b5091012609aa52/LICENSE"
+    },
+    {
+      "id": "web-vitals-source-copyright",
+      "repo": "GoogleChrome/web-vitals",
+      "ref": "39f178242afbb96dca3d48b216d60e7cd4cfa633",
+      "path": "src/onLCP.ts",
+      "scope": "copyright-header-reference-version-not-confirmed",
+      "license": "Apache-2.0",
+      "file": "upstream-notices/web-vitals-onLCP-header.txt",
+      "sourceGitBlobSha": "551d8d5f9e0fbbb9a7b9dbf5e5b12317e90337f6",
+      "sourceUrl": "https://github.com/GoogleChrome/web-vitals/blob/39f178242afbb96dca3d48b216d60e7cd4cfa633/src/onLCP.ts"
+    }
+  ],
+  "cca": {
+    "repo": "base/account-sdk",
+    "ref": "9c780f11064e828622c4b8d52b5091012609aa52",
+    "path": "packages/account-sdk/src/vendor-js/CCA/ca.js",
+    "gitBlobSha": "c1d0b10bf814231cd4226d0408e48c254af52dad",
+    "generatedPath": "packages/account-sdk/src/core/telemetry/telemetry-content.ts",
+    "generatedGitBlobSha": "e4b9620655c1a853f5fca34d8e197c8577a298ca",
+    "modules": [
+      {
+        "id": 792,
+        "component": "charenc"
+      },
+      {
+        "id": 562,
+        "component": "crypt"
+      },
+      {
+        "id": 335,
+        "component": "is-buffer"
+      },
+      {
+        "id": 762,
+        "component": "md5"
+      },
+      {
+        "id": 2,
+        "component": "perfume.js / web-vitals (related code)"
+      },
+      {
+        "id": 426,
+        "component": "react"
+      },
+      {
+        "id": 784,
+        "component": "react wrapper"
+      },
+      {
+        "id": 353,
+        "component": "ua-parser-js"
+      }
+    ],
+    "verification": "pending CI"
+  }
+}
