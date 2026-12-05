@@ -29,3 +29,16 @@ for(const x of p.sourceAttributions){
  const bytes=readFileSync('third-party/clerk-6.40.0/'+x.file);
  console.log('SOURCE_ATTRIBUTION '+JSON.stringify({id:x.id,file:x.file,sha256:hash(bytes),blob:blob(bytes)}));
 }
+
+import ts from 'typescript';
+function extract(text,name){
+ const ast=ts.createSourceFile(name,text,ts.ScriptTarget.Latest,true, name.endsWith('.ts')?ts.ScriptKind.TS:ts.ScriptKind.JS);
+ const hits=[];
+ function visit(n){
+  if((ts.isStringLiteral(n)||ts.isNoSubstitutionTemplateLiteral(n))&&n.text.includes('incrementUjNavigation')&&n.text.includes('stringToBytes(unescape(encodeURIComponent'))hits.push(n.text);
+  ts.forEachChild(n,visit);
+ }
+ visit(ast);
+ return hits.map(v=>({length:v.length,bytes:Buffer.byteLength(v),sha256:hash(v),equalRaw:v===raw,commonPrefix:(()=>{let i=0;while(i<raw.length&&i<v.length&&raw[i]===v[i])i++;return i})(),moduleMatches:matches.map((m,i)=>{const end=matches[i+1]?.index??raw.length;const part=raw.slice(m.index,end);return {id:Number(m[1]),fullMatch:v.includes(part)}})}));
+}
+console.log('CCA_DECODED '+JSON.stringify({generated:extract(generated,'telemetry.ts'),sdk:extract(sdk,'clerk.mjs'),main:extract(main,mainName)}));
