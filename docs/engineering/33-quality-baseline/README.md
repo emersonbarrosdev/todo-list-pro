@@ -45,3 +45,7 @@ Antes de retomar, confirmado HEAD 024bb9e e CI 47450483517 verde, seis commits d
 
 ### Resultado verificado do complemento
 CI 47455179666, SHA 494596ec9f05109282afb84b8f488b0f56986c28: todos jobs aplicáveis aprovados (release-readiness ignorado pela base evolução); 68/68 unit, 3/3 E2E, 11/11 negativos, cobertura 100% no domínio de referência, build 1,89 MB/585,13 kB, npm audit completo e omit=dev 0. CCA_VERIFIED confirmou 83300 bytes e SHA da origem no SDK e main. Aviso público 153418 bytes SHA-256 4b27d628e402b5f19579f9d0565c6032f2fd197745ce2a8c18c947c41a86889a. OSV 78 referências, 4 candidatas e 0 exatas com correspondência; não afirmar ausência de vulnerabilidades em todas versões desconhecidas. Artefato 15904660884 (144311 bytes, retenção 7 dias). https://github.com/emersonbarrosdev/todo-list-pro/actions/runs/47455179666 . M00 segue não homologado: revisão independente, confirmação upstream das atribuições e versões não determinadas, aplicabilidade dos quatro candidatos, e obrigações MPL. A decisão de não trocar Clerk ou instalar dependências adicionais preserva arquitetura/escopo; nenhuma contratação, merge, deploy ou M01.
+
+
+## T33.7 — triagem complementar
+Auditoria pelo ChatGPT autorizada em substituição ao Codex. Ver [review-round-4.md](review-round-4.md) para comparações upstream, matriz de advisories e coleta estática adicional no passo SBOM. Sem alteração de runtime/lock, release, merge ou deploy. CI e conclusão de aplicabilidade ainda pendentes; não iniciar T34.

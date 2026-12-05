@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { loadReviewedSdk, loadNestedInventory, loadSourceProvenance, sha256, noticeDir } from './prepare-web-notices.mjs';
 
 import { verifyCcaArtifacts } from './quality-cca-provenance.mjs';
+import { writeEmbeddedTriage } from './quality-embedded-triage.mjs';
 
 const root='dist/todo-list';
 const statsCandidates=[join(root,'browser-stats.json'),join(root,'stats.json'),join(root,'browser','stats.json')].filter(existsSync);
@@ -23,6 +24,7 @@ const nested=loadNestedInventory();
 const provenance=loadSourceProvenance();
 const cca=verifyCcaArtifacts();
 console.log('CCA_VERIFIED '+JSON.stringify(cca));
+writeEmbeddedTriage(stats,join(root,'browser'),join('tmp','quality','clerk-embedded-triage.json'));
 for(const o of nested.observations) if(!outputs.some(f=>o.markers.every(marker=>f.bytes.includes(marker)))) throw Error('Observed code markers missing: '+o.name);
 const upstream=JSON.parse(readFileSync(join(noticeDir,'upstream-candidates.json'),'utf8'));
 const lock=JSON.parse(readFileSync(process.argv[2],'utf8'));
