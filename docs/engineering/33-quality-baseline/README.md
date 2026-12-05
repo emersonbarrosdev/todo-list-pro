@@ -49,3 +49,6 @@ CI 47455179666, SHA 494596ec9f05109282afb84b8f488b0f56986c28: todos jobs aplicá
 
 ## T33.7 — triagem complementar
 Auditoria pelo ChatGPT autorizada em substituição ao Codex. Ver [review-round-4.md](review-round-4.md) para comparações upstream, matriz de advisories e coleta estática adicional no passo SBOM. Sem alteração de runtime/lock, release, merge ou deploy. CI e conclusão de aplicabilidade ainda pendentes; não iniciar T34.
+
+### Resultado T33.7
+CI 47458567835 no 501ce1c: 68/68 unit, 3/3 E2E, 11/11 negativos de aviso, 6/6 asserções de triagem, audit npm ambos 0. Sete JS locais, SDK e dois CCA decodificados analisados; sem inputs diretos dos quatro candidatos, sem marcadores específicos de rotinas afetadas, .omit genérico apenas. Hashes main/notice/CCA preservados. Ver review-round-4.md e embedded-triage-evidence.json para evidência permanente e decisão de risco residual. Nenhum VEX not_affected, aprovação de release, merge/deploy, contratação ou T34.
