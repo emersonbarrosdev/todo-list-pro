@@ -1,7 +1,9 @@
 // Keep lock inventory separate from an explicitly scoped embedded component supplement.
 import { readFileSync, writeFileSync, readdirSync, existsSync, renameSync } from 'node:fs';
 import { join } from 'node:path';
-import { loadReviewedSdk, loadNestedInventory, sha256, noticeDir } from './prepare-web-notices.mjs';
+import { loadReviewedSdk, loadNestedInventory, loadSourceProvenance, sha256, noticeDir } from './prepare-web-notices.mjs';
+
+import { verifyCcaArtifacts } from './quality-cca-provenance.mjs';
 
 const root='dist/todo-list';
 const statsCandidates=[join(root,'browser-stats.json'),join(root,'stats.json'),join(root,'browser','stats.json')].filter(existsSync);
@@ -18,6 +20,9 @@ const outputs=files.map(name=>({name,bytes:readFileSync(join(root,'browser',name
 const markers=['browser-tabs-lock-key','viem@2.38.6','ox@0.1.1'];
 for (const marker of markers) if(!outputs.some(f=>f.bytes.includes(marker))) throw Error('Reviewed embedded marker missing: '+marker);
 const nested=loadNestedInventory();
+const provenance=loadSourceProvenance();
+const cca=verifyCcaArtifacts();
+console.log('CCA_VERIFIED '+JSON.stringify(cca));
 for(const o of nested.observations) if(!outputs.some(f=>o.markers.every(marker=>f.bytes.includes(marker)))) throw Error('Observed code markers missing: '+o.name);
 const upstream=JSON.parse(readFileSync(join(noticeDir,'upstream-candidates.json'),'utf8'));
 const lock=JSON.parse(readFileSync(process.argv[2],'utf8'));
@@ -32,4 +37,5 @@ writeFileSync(process.argv[3],JSON.stringify(bom,null,2)+'\n');
 // Candidate closure is separate from the verified embedded BOM to prevent false runtime claims.
 writeFileSync(join('tmp','quality','clerk-upstream-candidates.json'),JSON.stringify(upstream,null,2)+'\n');
 writeFileSync(join('tmp','quality','clerk-nested-inventory.json'),JSON.stringify(nested,null,2)+'\n');
+writeFileSync(join('tmp','quality','clerk-source-provenance.json'),JSON.stringify({...provenance,currentBuild:cca},null,2)+'\n');
 console.log('WEB_EMBEDDED_SBOM '+JSON.stringify({components:components.map(c=>c.name+'@'+c.version),observations:observed.map(c=>c.name),lockComponents:lock.components.length,buildInputs:input,assets:outputs.map(f=>({name:f.name,sha256:sha256(f.bytes)}))}));

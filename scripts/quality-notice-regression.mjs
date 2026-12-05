@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
-import { buildNotice, loadReviewedSdk, loadNestedInventory, noticeDir, publicPath, sourceDir } from './prepare-web-notices.mjs';
+import { buildNotice, loadReviewedSdk, loadNestedInventory, loadSourceProvenance, noticeDir, publicPath, sourceDir } from './prepare-web-notices.mjs';
+
+import { verifyCca } from './quality-cca-provenance.mjs';
 
 const inventoryPath=join(noticeDir,'inventory.json');
 const manifest=loadReviewedSdk();
@@ -41,4 +43,10 @@ mutate(join(noticeDir,'nested-inventory.json'),b=>{
 mutate(join(noticeDir,'nested-inventory.json'),b=>{
   const m=JSON.parse(b);m.sources=m.sources.filter(s=>!s.file.endsWith('eth-eip712-util.LICENSE.txt'));return JSON.stringify(m);
 },()=>assert.throws(()=>loadNestedInventory(),/Vendored source inventory incomplete/));
-console.log('NOTICE_NEGATIVE_TESTS 8 passed (public truncation, source truncation, missing component, SDK drift, missing nested observation, changed MPL source, missing reference, missing vendored attribution)');
+const provenance=loadSourceProvenance();
+mutate(join(noticeDir,'source-provenance.json'),b=>{
+  const m=JSON.parse(b);m.sourceAttributions=m.sourceAttributions.slice(1);return JSON.stringify(m);
+},()=>assert.throws(()=>loadSourceProvenance(),/Source attribution inventory incomplete/));
+mutate(join(noticeDir,provenance.sourceAttributions[0].file),b=>b.subarray(0,b.length-10),()=>assert.throws(()=>loadSourceProvenance(),/Source attribution changed/));
+assert.throws(()=>verifyCca('const unrelated = "incrementUjNavigation stringToBytes(unescape(encodeURIComponent";','mutant.js',provenance),/Decoded CCA script changed or missing/);
+console.log('NOTICE_NEGATIVE_TESTS 11 passed (8 prior checks, missing source attribution, changed source attribution, false CCA marker match)');

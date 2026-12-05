@@ -57,6 +57,18 @@ export function sourceFiles(m=loadNestedInventory()) {
   };
 }
 
+export function loadSourceProvenance() {
+  const p = JSON.parse(readFileSync(join(noticeDir,'source-provenance.json'),'utf8'));
+  const required=['coinbase-root-mit','base-root-mit','web-vitals-source-copyright'];
+  if (p.sourceAttributions.length!==required.length || required.some(id=>!p.sourceAttributions.some(s=>s.id===id))) throw Error('Source attribution inventory incomplete');
+  if(p.cca.ref!=='9c780f11064e828622c4b8d52b5091012609aa52'||p.cca.evidence.rawBytes!==83300||p.cca.evidence.rawSha256!=='373bcdaea9398c1f586404f0a39045e09a11949d361ec9c58a46ca5e010f75a4') throw Error('CCA provenance changed; review required');
+  for(const s of p.sourceAttributions) {
+    const bytes=readFileSync(join(noticeDir,s.file));
+    if(sha256(bytes)!==s.sha256) throw Error('Source attribution changed: '+s.id);
+  }
+  return p;
+}
+
 export function buildNotice(m = loadReviewedSdk()) {
   const original = readFileSync(originalPath);
   if (!original.length) throw new Error('Empty Angular third-party notice');
@@ -99,12 +111,20 @@ export function buildNotice(m = loadReviewedSdk()) {
   }
   const vendored = nested.sources.filter(s=>s.file.endsWith('LICENSE.txt')).map(s=>
     '\n\n'+s.scope+' — '+s.sourceUrl+' ('+s.license+')\n'+readFileSync(join(noticeDir,s.file),'utf8')).join('');
+  const sourceProvenance=loadSourceProvenance();
+  const sourceGroups=new Map();
+  for(const s of sourceProvenance.sourceAttributions){
+    const group=sourceGroups.get(s.sha256)||{text:readFileSync(join(noticeDir,s.file),'utf8'),refs:[]};
+    group.refs.push(s.scope+' — '+s.sourceUrl+' ('+s.license+')');
+    sourceGroups.set(s.sha256,group);
+  }
+  const sourceNotices=[...sourceGroups.values()].map(g=>'\n\n'+g.refs.join('\n')+'\n'+g.text).join('');
   const observations = nested.observations.map(o=>o.name+' ('+o.license+') — '+o.scope+' — candidate versions: '+(o.candidateVersions.join(', ')||'unknown')+' — '+o.evidence).join('\n');
   const conservative = [...groups.values()].map(g=>'\n\n'+g.packages.join('\n')+'\n'+g.text).join('');
   return Buffer.concat([original,Buffer.from('\n\n=== Reviewed embedded SDK notices and supplemental attributions ===\n'+sections.join('')+
     '\n\n=== Conservative source-lock and nested reference notices (not all confirmed distributed) ===\n'+conservative+
     '\n\n=== Observed nested and vendored code (version uncertainty retained) ===\n'+observations+
-    '\n\n=== Vendored source attributions ===\n'+vendored+
+    '\n\n=== Vendored source attributions ===\n'+vendored+sourceNotices+
     '\n\nMPL-2.0 covered vendored source is available with this distribution at ./third-party-source/ethereumjs-util.cjs.txt (unmodified copy of the Coinbase vendored source), and its original immutable URL is listed above and in ./third-party-source/README.txt. This does not relicense Nottiva.\n')]);
 
 }

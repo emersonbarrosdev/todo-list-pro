@@ -80,7 +80,7 @@
         "component": "ua-parser-js"
       }
     ],
-    "verification": "All eight module prefixes (up to 250 characters) match SDK and emitted JS; entire raw file or JSON-escaped variant not found. Exact whole-script identity not established by prefix test.",
+    "verification": "Exact 83300-byte equality of upstream raw ca.js, decoded generated source, SDK string and Angular output string, using TypeScript AST without code execution. This proves identity of the nested script at the cited source revision, not exact versions of each original npm package or complete upstream authorship.",
     "evidence": {
       "run": 47454794021,
       "job": 145465425756,
@@ -204,6 +204,139 @@
           "mainRaw": true,
           "sdkEscaped": false,
           "mainEscaped": false
+        }
+      ]
+    },
+    "decodedEvidence": {
+      "run": 47454945161,
+      "job": 145465904630,
+      "generated": [
+        {
+          "length": 83300,
+          "bytes": 83300,
+          "sha256": "373bcdaea9398c1f586404f0a39045e09a11949d361ec9c58a46ca5e010f75a4",
+          "equalRaw": true,
+          "commonPrefix": 83300,
+          "moduleMatches": [
+            {
+              "id": 792,
+              "fullMatch": true
+            },
+            {
+              "id": 562,
+              "fullMatch": true
+            },
+            {
+              "id": 335,
+              "fullMatch": true
+            },
+            {
+              "id": 762,
+              "fullMatch": true
+            },
+            {
+              "id": 2,
+              "fullMatch": true
+            },
+            {
+              "id": 426,
+              "fullMatch": true
+            },
+            {
+              "id": 784,
+              "fullMatch": true
+            },
+            {
+              "id": 353,
+              "fullMatch": true
+            }
+          ]
+        }
+      ],
+      "sdk": [
+        {
+          "length": 83300,
+          "bytes": 83300,
+          "sha256": "373bcdaea9398c1f586404f0a39045e09a11949d361ec9c58a46ca5e010f75a4",
+          "equalRaw": true,
+          "commonPrefix": 83300,
+          "moduleMatches": [
+            {
+              "id": 792,
+              "fullMatch": true
+            },
+            {
+              "id": 562,
+              "fullMatch": true
+            },
+            {
+              "id": 335,
+              "fullMatch": true
+            },
+            {
+              "id": 762,
+              "fullMatch": true
+            },
+            {
+              "id": 2,
+              "fullMatch": true
+            },
+            {
+              "id": 426,
+              "fullMatch": true
+            },
+            {
+              "id": 784,
+              "fullMatch": true
+            },
+            {
+              "id": 353,
+              "fullMatch": true
+            }
+          ]
+        }
+      ],
+      "main": [
+        {
+          "length": 83300,
+          "bytes": 83300,
+          "sha256": "373bcdaea9398c1f586404f0a39045e09a11949d361ec9c58a46ca5e010f75a4",
+          "equalRaw": true,
+          "commonPrefix": 83300,
+          "moduleMatches": [
+            {
+              "id": 792,
+              "fullMatch": true
+            },
+            {
+              "id": 562,
+              "fullMatch": true
+            },
+            {
+              "id": 335,
+              "fullMatch": true
+            },
+            {
+              "id": 762,
+              "fullMatch": true
+            },
+            {
+              "id": 2,
+              "fullMatch": true
+            },
+            {
+              "id": 426,
+              "fullMatch": true
+            },
+            {
+              "id": 784,
+              "fullMatch": true
+            },
+            {
+              "id": 353,
+              "fullMatch": true
+            }
+          ]
         }
       ]
     }
