@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 1,
+  "scope": "Conservative upstream source attributions and CCA provenance; not proof of complete license coverage",
+  "sourceAttributions": [
+    {
+      "id": "coinbase-root-mit",
+      "repo": "coinbase/coinbase-wallet-sdk",
+      "ref": "19cf710adf79793a9e33a3456a01d8ffddde6b60",
+      "path": "LICENSE",
+      "scope": "repository-root-supplement-not-package-license",
+      "license": "MIT",
+      "file": "upstream-notices/coinbase-root-mit.txt",
+      "sourceGitBlobSha": "255d297cfcbdfd4c10a4c096f7bf2baa2ee6e4b9",
+      "sourceUrl": "https://github.com/coinbase/coinbase-wallet-sdk/blob/19cf710adf79793a9e33a3456a01d8ffddde6b60/LICENSE",
+      "sha256": "d9cecb315584e443726d8e2c93a0f12a3fd5a79db16e0e55996f312c3f9f13a5"
+    },
+    {
+      "id": "base-root-mit",
+      "repo": "base/account-sdk",
+      "ref": "9c780f11064e828622c4b8d52b5091012609aa52",
+      "path": "LICENSE",
+      "scope": "repository-root-supplement-not-package-license",
+      "license": "MIT",
+      "file": "upstream-notices/coinbase-root-mit.txt",
+      "sourceGitBlobSha": "255d297cfcbdfd4c10a4c096f7bf2baa2ee6e4b9",
+      "sourceUrl": "https://github.com/base/account-sdk/blob/9c780f11064e828622c4b8d52b5091012609aa52/LICENSE",
+      "sha256": "d9cecb315584e443726d8e2c93a0f12a3fd5a79db16e0e55996f312c3f9f13a5"
+    },
+    {
+      "id": "web-vitals-source-copyright",
+      "repo": "GoogleChrome/web-vitals",
+      "ref": "39f178242afbb96dca3d48b216d60e7cd4cfa633",
+      "path": "src/onLCP.ts",
+      "scope": "copyright-header-reference-version-not-confirmed",
+      "license": "Apache-2.0",
+      "file": "upstream-notices/web-vitals-onLCP-header.txt",
+      "sourceGitBlobSha": "551d8d5f9e0fbbb9a7b9dbf5e5b12317e90337f6",
+      "sourceUrl": "https://github.com/GoogleChrome/web-vitals/blob/39f178242afbb96dca3d48b216d60e7cd4cfa633/src/onLCP.ts",
+      "sha256": "251db76df181f8015a4f2d83ddd174545824e4af0c8c814f133300661b90e55b"
+    }
+  ],
+  "cca": {
+    "repo": "base/account-sdk",
+    "ref": "9c780f11064e828622c4b8d52b5091012609aa52",
+    "path": "packages/account-sdk/src/vendor-js/CCA/ca.js",
+    "gitBlobSha": "c1d0b10bf814231cd4226d0408e48c254af52dad",
+    "generatedPath": "packages/account-sdk/src/core/telemetry/telemetry-content.ts",
+    "generatedGitBlobSha": "e4b9620655c1a853f5fca34d8e197c8577a298ca",
+    "modules": [
+      {
+        "id": 792,
+        "component": "charenc"
+      },
+      {
+        "id": 562,
+        "component": "crypt"
+      },
+      {
+        "id": 335,
+        "component": "is-buffer"
+      },
+      {
+        "id": 762,
+        "component": "md5"
+      },
+      {
+        "id": 2,
+        "component": "perfume.js / web-vitals (related code)"
+      },
+      {
+        "id": 426,
+        "component": "react"
+      },
+      {
+        "id": 784,
+        "component": "react wrapper"
+      },
+      {
+        "id": 353,
+        "component": "ua-parser-js"
+      }
+    ],
+    "verification": "Exact 83300-byte equality of upstream raw ca.js, decoded generated source, SDK string and Angular output string, using TypeScript AST without code execution. This proves identity of the nested script at the cited source revision, not exact versions of each original npm package or complete upstream authorship.",
+    "evidence": {
+      "run": 47454794021,
+      "job": 145465425756,
+      "rawBytes": 83300,
+      "rawSha256": "373bcdaea9398c1f586404f0a39045e09a11949d361ec9c58a46ca5e010f75a4",
+      "generatedSha256": "b4c638887b5c85a0972974fc87bc73f768cd2b70417edac038814248382c3349",
+      "sdkSha256": "747efce79b3d6e9bab7657d2f90baf0bfd2878db86631e374d373ce523aaabc6",
+      "mainName": "main-SOEKDYLR.js",
+      "mainSha256": "8ea1bd8c9ac6c265cc43f319e6a1c396c89d101847b4ec282b346c0c33940354",
+      "variants": [
+        {
+          "kind": "raw",
+          "bytes": 83300,
+          "sha256": "373bcdaea9398c1f586404f0a39045e09a11949d361ec9c58a46ca5e010f75a4",
+          "generatedIndex": -1,
+          "sdkIndex": -1,
+          "mainIndex": -1
+        },
+        {
+          "kind": "raw-trim",
+          "bytes": 83300,
+          "sha256": "373bcdaea9398c1f586404f0a39045e09a11949d361ec9c58a46ca5e010f75a4",
+          "generatedIndex": -1,
+          "sdkIndex": -1,
+          "mainIndex": -1
+        },
+        {
+          "kind": "JSON-escaped",
+          "bytes": 85328,
+          "sha256": "7099ed9d79ae32c9d4d0519c68d2623b47de83f0eb40fa8d90a2312ff692b1d6",
+          "generatedIndex": -1,
+          "sdkIndex": -1,
+          "mainIndex": -1
+        },
+        {
+          "kind": "JSON-escaped-trim",
+          "bytes": 85328,
+          "sha256": "7099ed9d79ae32c9d4d0519c68d2623b47de83f0eb40fa8d90a2312ff692b1d6",
+          "generatedIndex": -1,
+          "sdkIndex": -1,
+          "mainIndex": -1
+        }
+      ],
+      "modules": [
+        {
+          "id": 792,
+          "start": 246,
+          "length": 421,
+          "sha256": "37be08f721f94e6f3a41f3772f2c72a98db9615ed98fd61524061bfc3f3e3535",
+          "sdkRaw": true,
+          "mainRaw": true,
+          "sdkEscaped": true,
+          "mainEscaped": true
+        },
+        {
+          "id": 562,
+          "start": 667,
+          "length": 1268,
+          "sha256": "cf82f7926846dfc22e772d87a9d1769620d12fb7e06335eb41dd9416a4010c0b",
+          "sdkRaw": true,
+          "mainRaw": true,
+          "sdkEscaped": false,
+          "mainEscaped": false
+        },
+        {
+          "id": 335,
+          "start": 1935,
+          "length": 277,
+          "sha256": "55b932f9666a25b1727fd9b3a772861e0f5d082fab5feccbbba2d14cd9184a96",
+          "sdkRaw": true,
+          "mainRaw": true,
+          "sdkEscaped": false,
+          "mainEscaped": false
+        },
+        {
+          "id": 762,
+          "start": 2212,
+          "length": 3355,
+          "sha256": "e1e5925a194360a617ed20f52667b86593634551a3ef282b8f634f4aa53e607a",
+          "sdkRaw": true,
+          "mainRaw": true,
+          "sdkEscaped": false,
+          "mainEscaped": false
+        },
+        {
+          "id": 2,
+          "start": 5567,
+          "length": 20363,
+          "sha256": "eb7e217aa746841f410e10ab9b82f0e9453f7a357c4af7829ed46daea9fb354c",
+          "sdkRaw": true,
+          "mainRaw": true,
+          "sdkEscaped": false,
+          "mainEscaped": false
+        },
+        {
+          "id": 426,
+          "start": 25930,
+          "length": 1415,
+          "sha256": "274890f30393b9f08bc4196531749e26eea2561b7201b237576cb8558093b24f",
+          "sdkRaw": true,
+          "mainRaw": true,
+          "sdkEscaped": false,
+          "mainEscaped": false
+        },
+        {
+          "id": 784,
+          "start": 27345,
+          "length": 45,
+          "sha256": "644182e6d39c3b307c6fd2fae61069f3975d0c57970d29a1696775b7725d326e",
+          "sdkRaw": true,
+          "mainRaw": true,
+          "sdkEscaped": false,
+          "mainEscaped": false
+        },
+        {
+          "id": 353,
+          "start": 27390,
+          "length": 55910,
+          "sha256": "2d3b95c705af137daf64909495fa18932480e4a65544f061397d59852d525d53",
+          "sdkRaw": true,
+          "mainRaw": true,
+          "sdkEscaped": false,
+          "mainEscaped": false
+        }
+      ]
+    },
+    "decodedEvidence": {
+      "run": 47454945161,
+      "job": 145465904630,
+      "generated": [
+        {
+          "length": 83300,
+          "bytes": 83300,
+          "sha256": "373bcdaea9398c1f586404f0a39045e09a11949d361ec9c58a46ca5e010f75a4",
+          "equalRaw": true,
+          "commonPrefix": 83300,
+          "moduleMatches": [
+            {
+              "id": 792,
+              "fullMatch": true
+            },
+            {
+              "id": 562,
+              "fullMatch": true
+            },
+            {
+              "id": 335,
+              "fullMatch": true
+            },
+            {
+              "id": 762,
+              "fullMatch": true
+            },
+            {
+              "id": 2,
+              "fullMatch": true
+            },
+            {
+              "id": 426,
+              "fullMatch": true
+            },
+            {
+              "id": 784,
+              "fullMatch": true
+            },
+            {
+              "id": 353,
+              "fullMatch": true
+            }
+          ]
+        }
+      ],
+      "sdk": [
+        {
+          "length": 83300,
+          "bytes": 83300,
+          "sha256": "373bcdaea9398c1f586404f0a39045e09a11949d361ec9c58a46ca5e010f75a4",
+          "equalRaw": true,
+          "commonPrefix": 83300,
+          "moduleMatches": [
+            {
+              "id": 792,
+              "fullMatch": true
+            },
+            {
+              "id": 562,
+              "fullMatch": true
+            },
+            {
+              "id": 335,
+              "fullMatch": true
+            },
+            {
+              "id": 762,
+              "fullMatch": true
+            },
+            {
+              "id": 2,
+              "fullMatch": true
+            },
+            {
+              "id": 426,
+              "fullMatch": true
+            },
+            {
+              "id": 784,
+              "fullMatch": true
+            },
+            {
+              "id": 353,
+              "fullMatch": true
+            }
+          ]
+        }
+      ],
+      "main": [
+        {
+          "length": 83300,
+          "bytes": 83300,
+          "sha256": "373bcdaea9398c1f586404f0a39045e09a11949d361ec9c58a46ca5e010f75a4",
+          "equalRaw": true,
+          "commonPrefix": 83300,
+          "moduleMatches": [
+            {
+              "id": 792,
+              "fullMatch": true
+            },
+            {
+              "id": 562,
+              "fullMatch": true
+            },
+            {
+              "id": 335,
+              "fullMatch": true
+            },
+            {
+              "id": 762,
+              "fullMatch": true
+            },
+            {
+              "id": 2,
+              "fullMatch": true
+            },
+            {
+              "id": 426,
+              "fullMatch": true
+            },
+            {
+              "id": 784,
+              "fullMatch": true
+            },
+            {
+              "id": 353,
+              "fullMatch": true
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

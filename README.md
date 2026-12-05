@@ -53,9 +53,9 @@
 
 ## 🛠️ Requisitos de Ambiente
 
-- **Node.js:** Versão 22.x ou 24.x (recomendado via `.nvmrc`)
+- **Node.js:** 24.15.0 real (use `nvm install` e `nvm use` conforme `.nvmrc`; sem shim de versão)
 - **NPM:** 10.x ou superior
-- **Wrangler:** Cloudflare CLI integrado no projeto via `npx wrangler`
+- **Wrangler:** CLI local fixado em 4.171.0 no lockfile; `npm run preview` / `npm run deploy` (deploy apenas com autorização).
 
 ---
 
@@ -66,7 +66,10 @@
 git clone https://github.com/emersonbarrosdev/todo-list-pro.git
 cd todo-list-pro
 
-# 2. Instalar dependências
+# 2. Selecionar Node real e instalar dependências
+nvm install
+nvm use
+node --version
 npm ci
 
 # 3. Executar o servidor de desenvolvimento Angular
@@ -82,6 +85,13 @@ A aplicação abrirá em `http://localhost:4200/`.
 ```bash
 # Executar a suite de testes unitários com Vitest
 npm test
+
+# Medir cobertura V8 das regras de domínio compartilhadas (mínimo 80% por arquivo)
+npm run test:coverage
+
+# Preparar aviso Web e inventariar licenças após build de produção
+npm run quality:prepare-web-notices
+npm run quality:licenses
 
 # Executar testes em modo watch
 npm run test:watch
@@ -139,3 +149,6 @@ npm run deploy
 ```
 
 Consulte [FREE_TIER.md](file:///c:/Users/emers/PROJETOS/APLICA%C3%87%C3%95ES/todo-list-pro/FREE_TIER.md) para detalhes de cotas gratuitas e boas práticas.
+
+### Toolchain de testes e extração (M00)
+O comando oficial de testes deste repositório é `npm test` (Vitest direto, incluindo Worker e domínio), não `ng test`. O target Karma legado foi removido para não indicar suporte a um runner ausente. Use `npm run test:watch` para modo contínuo. `ng extract-i18n` também não é suportado: a aplicação ainda não utiliza `@angular/localize` nem marcadores Angular i18n. O target legado foi removido; o catálogo e a ferramenta de extração serão definidos no módulo de internacionalização M04. A tentativa com o builder moderno confirmou a ausência de `@angular/localize` (CI 47442847529). Nenhuma atualização de stack ou dependência adicional para Karma.

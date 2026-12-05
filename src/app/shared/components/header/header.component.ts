@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, signal, inject, computed, HostListener } from '@angular/core';
+import { Component, EventEmitter, Input, Output, signal, inject, computed, HostListener, ViewChild, ElementRef, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
@@ -537,6 +537,8 @@ import { Project } from '../../../core/models/project.model';
 export class HeaderComponent {
   private auth = inject(AuthService);
   private router = inject(Router);
+  private changeDetector = inject(ChangeDetectorRef);
+  @ViewChild('searchInput') private searchInput?: ElementRef<HTMLInputElement>;
 
   @Input() projects: Project[] = [];
   @Input() selectedProjectId: string = 'all';
@@ -606,6 +608,23 @@ export class HeaderComponent {
     const match = this.projects.find((p) => p.id === this.selectedProjectId);
     return match ? match.name : 'Selecionar projeto';
   });
+
+  @HostListener('document:keydown', ['$event'])
+  onSearchShortcut(event: KeyboardEvent): void {
+    if (event.defaultPrevented || (!event.ctrlKey && !event.metaKey) ||
+        event.altKey || event.shiftKey || event.key.toLowerCase() !== 'k') return;
+
+    const input = this.searchInput?.nativeElement;
+    // Do not steal focus from a modal dialog.
+    if (!input || input.disabled || input.ownerDocument.querySelector('[role="dialog"]')) return;
+
+    event.preventDefault();
+    if (input.getClientRects().length === 0) {
+      this.showMobileSearch.set(true);
+      this.changeDetector.detectChanges();
+    }
+    input.focus();
+  }
 
   @HostListener('document:click')
   onDocumentClick(): void {

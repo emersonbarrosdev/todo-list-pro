@@ -1,0 +1,1355 @@
+{
+  "schemaVersion": 1,
+  "scope": "Conservative dependency closure from upstream lock and workspace, not proof of code included in published SDK. Includes optional, type-only, native and tooling-like dependencies. Nested prebundles may differ.",
+  "source": {
+    "repository": "https://github.com/clerk/javascript",
+    "commit": "ec91b9b1826328a327154d0f56ea928f57c277a7",
+    "tag": "@clerk/clerk-js@6.40.0",
+    "lockGitBlobSha": "032116ad7a8c5df2a1df69fcc739b3dd03f9b84c",
+    "importers": [
+      "packages/clerk-js",
+      "packages/shared"
+    ],
+    "buildConfig": "https://github.com/clerk/javascript/blob/ec91b9b1826328a327154d0f56ea928f57c277a7/packages/clerk-js/rspack.config.mjs"
+  },
+  "candidates": [
+    {
+      "name": "@adraffy/ens-normalize",
+      "version": "1.11.1",
+      "target": "@adraffy/ens-normalize@1.11.1",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-nhCBV3quEgesuf7c7KYfperqSS14T8bYuvJ8PcLJp6znkZpFc0AuW4qBtr8eKVyPPe/8RSr7sglCWPU5eaxwKQ==",
+      "tarball": "https://registry.npmjs.org/@adraffy/ens-normalize/-/ens-normalize-1.11.1.tgz",
+      "gitHead": "19daa8507f95d9432fcf1e59c9ac76131630c6da",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/adraffy/ens-normalize.js.git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "3b458813ab3316b16bf004c4201d4a0583cf615514422dabf4d7c025988d613d",
+          "file": "upstream-notices/3b458813ab3316b16bf004c4201d4a0583cf615514422dabf4d7c025988d613d.txt"
+        }
+      ]
+    },
+    {
+      "name": "@base-org/account",
+      "version": "2.0.1",
+      "target": "@base-org/account@2.0.1",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "Apache-2.0",
+      "integrity": "sha512-tySVNx+vd6XEynZL0uvB10uKiwnAfThr8AbKTwILVG86mPbLAhEOInQIk+uDnvpTvfdUhC1Bi5T/46JvFoLZQQ==",
+      "tarball": "https://registry.npmjs.org/@base-org/account/-/account-2.0.1.tgz",
+      "gitHead": "9c780f11064e828622c4b8d52b5091012609aa52",
+      "repository": {
+        "url": "git+https://github.com/base/account-sdk.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "55205fa31c71667e5b6ef99b0420baa6ddcaf7792e9aefa07713582d817fc261",
+          "file": "upstream-notices/55205fa31c71667e5b6ef99b0420baa6ddcaf7792e9aefa07713582d817fc261.txt"
+        }
+      ]
+    },
+    {
+      "name": "@clerk/shared",
+      "version": "4.41.0",
+      "target": "@clerk/shared@4.41.0",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-zLdeVxfPBOwmiDqHh3Z2y3ub/4u84zOSlEUKPDpFAibMdW1OyboPw+DIU/seH9UXDpCQCNHl6lfKUE9LLIBvfw==",
+      "tarball": "https://registry.npmjs.org/@clerk/shared/-/shared-4.41.0.tgz",
+      "gitHead": null,
+      "repository": {
+        "url": "git+https://github.com/clerk/javascript.git",
+        "type": "git",
+        "directory": "packages/shared"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "b36183cf0be2cbda03d80db9b96e5aacd2879462b15fc8e4f4e179a7c91f1ca7",
+          "file": "upstream-notices/b36183cf0be2cbda03d80db9b96e5aacd2879462b15fc8e4f4e179a7c91f1ca7.txt"
+        }
+      ]
+    },
+    {
+      "name": "@coinbase/wallet-sdk",
+      "version": "4.3.7",
+      "target": "@coinbase/wallet-sdk@4.3.7",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "Apache-2.0",
+      "integrity": "sha512-z6e5XDw6EF06RqkeyEa+qD0dZ2ZbLci99vx3zwDY//XO8X7166tqKJrR2XlQnzVmtcUuJtCd5fCvr9Cu6zzX7w==",
+      "tarball": "https://registry.npmjs.org/@coinbase/wallet-sdk/-/wallet-sdk-4.3.7.tgz",
+      "gitHead": "19cf710adf79793a9e33a3456a01d8ffddde6b60",
+      "repository": {
+        "url": "git+https://github.com/coinbase/coinbase-wallet-sdk.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "52c9940fbc5cb33de73787e6d3e5cf6697d8e3aabab22fb85c609a574fcacaf1",
+          "file": "upstream-notices/52c9940fbc5cb33de73787e6d3e5cf6697d8e3aabab22fb85c609a574fcacaf1.txt"
+        }
+      ]
+    },
+    {
+      "name": "@noble/ciphers",
+      "version": "1.3.0",
+      "target": "@noble/ciphers@1.3.0",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-2I0gnIVPtfnMw9ee9h1dJG7tp81+8Ob3OJb3Mv37rx5L40/b0i7djjCVvGOVqc9AEIQyvyu1i6ypKdFw8R8gQw==",
+      "tarball": "https://registry.npmjs.org/@noble/ciphers/-/ciphers-1.3.0.tgz",
+      "gitHead": "953f9aabb4dd91f02bb64a8df424dd1912ddd62a",
+      "repository": {
+        "url": "git+https://github.com/paulmillr/noble-ciphers.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "f36671a5487c9c5050efacb58011c37c24c55a889803cb036cf9d9a6347c1e2d",
+          "file": "upstream-notices/f36671a5487c9c5050efacb58011c37c24c55a889803cb036cf9d9a6347c1e2d.txt"
+        }
+      ]
+    },
+    {
+      "name": "@noble/curves",
+      "version": "1.9.1",
+      "target": "@noble/curves@1.9.1",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-k11yZxZg+t+gWvBbIswW0yoJlu8cHOC7dhunwOzoWH/mXGBiYyR4YY6hAEK/3EUs4UpB8la1RfdRpeGsFHkWsA==",
+      "tarball": "https://registry.npmjs.org/@noble/curves/-/curves-1.9.1.tgz",
+      "gitHead": "ede19f4a6bbdd8d4df7933695fb5bed6e24a4930",
+      "repository": {
+        "url": "git+https://github.com/paulmillr/noble-curves.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "4f221aee6e072336700c408c68ab3b96a3fc09f6aebe6f48f1bd99e5ef13faec",
+          "file": "upstream-notices/4f221aee6e072336700c408c68ab3b96a3fc09f6aebe6f48f1bd99e5ef13faec.txt"
+        }
+      ]
+    },
+    {
+      "name": "@noble/curves",
+      "version": "1.9.7",
+      "target": "@noble/curves@1.9.7",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-gbKGcRUYIjA3/zCCNaWDciTMFI0dCkvou3TL8Zmy5Nc7sJ47a0jtOeZoTaMxkuqRo9cRhjOdZJXegxYE5FN/xw==",
+      "tarball": "https://registry.npmjs.org/@noble/curves/-/curves-1.9.7.tgz",
+      "gitHead": "a0ac59846ee76c52f7c18886f4963e1211345d48",
+      "repository": {
+        "url": "git+https://github.com/paulmillr/noble-curves.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "4f221aee6e072336700c408c68ab3b96a3fc09f6aebe6f48f1bd99e5ef13faec",
+          "file": "upstream-notices/4f221aee6e072336700c408c68ab3b96a3fc09f6aebe6f48f1bd99e5ef13faec.txt"
+        }
+      ]
+    },
+    {
+      "name": "@noble/hashes",
+      "version": "1.4.0",
+      "target": "@noble/hashes@1.4.0",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-V1JJ1WTRUqHHrOSh597hURcMqVKVGL/ea3kv0gSnEdsEZ0/+VyPghM1lMNGc00z7CIQorSvbKpuJkxvuHbvdbg==",
+      "tarball": "https://registry.npmjs.org/@noble/hashes/-/hashes-1.4.0.tgz",
+      "gitHead": "531daab72e8cef0dbaf2db134260c758a89a39ed",
+      "repository": {
+        "url": "git+https://github.com/paulmillr/noble-hashes.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "4f221aee6e072336700c408c68ab3b96a3fc09f6aebe6f48f1bd99e5ef13faec",
+          "file": "upstream-notices/4f221aee6e072336700c408c68ab3b96a3fc09f6aebe6f48f1bd99e5ef13faec.txt"
+        }
+      ]
+    },
+    {
+      "name": "@noble/hashes",
+      "version": "1.8.0",
+      "target": "@noble/hashes@1.8.0",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-jCs9ldd7NwzpgXDIf6P3+NrHh9/sD6CQdxHyjQI+h/6rDNo88ypBxxz45UDuZHz9r3tNz7N/VInSVoVdtXEI4A==",
+      "tarball": "https://registry.npmjs.org/@noble/hashes/-/hashes-1.8.0.tgz",
+      "gitHead": "32f700f38ec49d7e6b2ab687904d6b2d7d60d80a",
+      "repository": {
+        "url": "git+https://github.com/paulmillr/noble-hashes.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "4f221aee6e072336700c408c68ab3b96a3fc09f6aebe6f48f1bd99e5ef13faec",
+          "file": "upstream-notices/4f221aee6e072336700c408c68ab3b96a3fc09f6aebe6f48f1bd99e5ef13faec.txt"
+        }
+      ]
+    },
+    {
+      "name": "@scure/base",
+      "version": "1.2.6",
+      "target": "@scure/base@1.2.6",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-g/nm5FgUa//MCj1gV09zTJTaM6KBAHqLN907YVQqf7zC49+DcO4B1so4ZX07Ef10Twr6nuqYEH9GEggFXA4Fmg==",
+      "tarball": "https://registry.npmjs.org/@scure/base/-/base-1.2.6.tgz",
+      "gitHead": "ffaad85318b400399965e8d73e1f936d78989308",
+      "repository": {
+        "url": "git+https://github.com/paulmillr/scure-base.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "3239e134eb6e6d64538ca76498c7fcb08a395249dd9d4af9927bf6d0169ee429",
+          "file": "upstream-notices/3239e134eb6e6d64538ca76498c7fcb08a395249dd9d4af9927bf6d0169ee429.txt"
+        }
+      ]
+    },
+    {
+      "name": "@scure/bip32",
+      "version": "1.7.0",
+      "target": "@scure/bip32@1.7.0",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-E4FFX/N3f4B80AKWp5dP6ow+flD1LQZo/w8UnLGYZO674jS6YnYeepycOOksv+vLPSpgN35wgKgy+ybfTb2SMw==",
+      "tarball": "https://registry.npmjs.org/@scure/bip32/-/bip32-1.7.0.tgz",
+      "gitHead": "12b521c72ccf7e700902590d462941de4fa4da53",
+      "repository": {
+        "url": "git+https://github.com/paulmillr/scure-bip32.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "1565efd0ec4580bfaa96c7eeaaa9af3791baa1cc562c3bde62d0a055910b9ec7",
+          "file": "upstream-notices/1565efd0ec4580bfaa96c7eeaaa9af3791baa1cc562c3bde62d0a055910b9ec7.txt"
+        }
+      ]
+    },
+    {
+      "name": "@scure/bip39",
+      "version": "1.6.0",
+      "target": "@scure/bip39@1.6.0",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-+lF0BbLiJNwVlev4eKelw1WWLaiKXw7sSl8T6FvBlWkdX+94aGJ4o8XjUdlyhTCjd8c+B3KT3JfS8P0bLRNU6A==",
+      "tarball": "https://registry.npmjs.org/@scure/bip39/-/bip39-1.6.0.tgz",
+      "gitHead": "35e05022ef1d3784514dd6af862278a60dd12032",
+      "repository": {
+        "url": "git+https://github.com/paulmillr/scure-bip39.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "1565efd0ec4580bfaa96c7eeaaa9af3791baa1cc562c3bde62d0a055910b9ec7",
+          "file": "upstream-notices/1565efd0ec4580bfaa96c7eeaaa9af3791baa1cc562c3bde62d0a055910b9ec7.txt"
+        }
+      ]
+    },
+    {
+      "name": "@stripe/stripe-js",
+      "version": "5.6.0",
+      "target": "@stripe/stripe-js@5.6.0",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-w8CEY73X/7tw2KKlL3iOk679V9bWseE4GzNz3zlaYxcTjmcmWOathRb0emgo/QQ3eoNzmq68+2Y2gxluAv3xGw==",
+      "tarball": "https://registry.npmjs.org/@stripe/stripe-js/-/stripe-js-5.6.0.tgz",
+      "gitHead": null,
+      "repository": {
+        "url": "https://github.com/stripe/stripe-js.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "f5ecc63f26b1bf790f68fd8e4a84376385b19b9246100dc93a5b6ba9bf17f964",
+          "file": "upstream-notices/f5ecc63f26b1bf790f68fd8e4a84376385b19b9246100dc93a5b6ba9bf17f964.txt"
+        }
+      ]
+    },
+    {
+      "name": "@swc/helpers",
+      "version": "0.5.21",
+      "target": "@swc/helpers@0.5.21",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "Apache-2.0",
+      "integrity": "sha512-jI/VAmtdjB/RnI8GTnokyX7Ug8c+g+ffD6QRLa6XQewtnGyukKkKSk3wLTM3b5cjt1jNh9x0jfVlagdN2gDKQg==",
+      "tarball": "https://registry.npmjs.org/@swc/helpers/-/helpers-0.5.21.tgz",
+      "gitHead": "52303ecaacdec85cac9b3200e1ab1dd3863d3f5c",
+      "repository": {
+        "url": "git+https://github.com/swc-project/swc.git",
+        "type": "git",
+        "directory": "packages/helpers"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "d96eba1f1881334d50ffc144276dfa98e147a415e7c591ecdfcb81680361dc91",
+          "file": "upstream-notices/d96eba1f1881334d50ffc144276dfa98e147a415e7c591ecdfcb81680361dc91.txt"
+        }
+      ]
+    },
+    {
+      "name": "@tanstack/query-core",
+      "version": "5.102.8",
+      "target": "@tanstack/query-core@5.102.8",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-ZNjkJ33CqvPNec/6lZBnHqLc3EVGPZ9ySLhYahU9TcuRFdmwXewuj0c4hwSWcGHqEUwcSrKeZ+oGcvPBqXcQcg==",
+      "tarball": "https://registry.npmjs.org/@tanstack/query-core/-/query-core-5.102.8.tgz",
+      "gitHead": null,
+      "repository": {
+        "url": "git+https://github.com/TanStack/query.git",
+        "type": "git",
+        "directory": "packages/query-core"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "a405ee70c632bb938acb7ac5f210e814409b3760ea9d2329d8ed8ffcfd11a0e7",
+          "file": "upstream-notices/a405ee70c632bb938acb7ac5f210e814409b3760ea9d2329d8ed8ffcfd11a0e7.txt"
+        }
+      ]
+    },
+    {
+      "name": "@types/prop-types",
+      "version": "15.7.15",
+      "target": "@types/prop-types@15.7.15",
+      "scope": "upstream-type-declaration-not-confirmed-emitted",
+      "license": "MIT",
+      "integrity": "sha512-F6bEyamV9jKGAFBEmlQnesRPGOQqS2+Uwi0Em15xenOxHaf2hv6L8YCVn3rPdPJOiJfPiCnLIRyvwVaqMY3MIw==",
+      "tarball": "https://registry.npmjs.org/@types/prop-types/-/prop-types-15.7.15.tgz",
+      "gitHead": null,
+      "repository": {
+        "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+        "type": "git",
+        "directory": "types/prop-types"
+      },
+      "notices": [
+        {
+          "file": "nested-notices/c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383.txt",
+          "sourcePath": "prop-types/LICENSE",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+        }
+      ]
+    },
+    {
+      "name": "@types/react",
+      "version": "18.3.28",
+      "target": "@types/react@18.3.28",
+      "scope": "upstream-type-declaration-not-confirmed-emitted",
+      "license": "MIT",
+      "integrity": "sha512-z9VXpC7MWrhfWipitjNdgCauoMLRdIILQsAEV+ZesIzBq/oUlxk0m3ApZuMFCXdnS4U7KrI+l3WRUEGQ8K1QKw==",
+      "tarball": "https://registry.npmjs.org/@types/react/-/react-18.3.28.tgz",
+      "gitHead": null,
+      "repository": {
+        "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+        "type": "git",
+        "directory": "types/react"
+      },
+      "notices": [
+        {
+          "file": "nested-notices/c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383.txt",
+          "sourcePath": "react v18.3/LICENSE",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+        }
+      ]
+    },
+    {
+      "name": "@wallet-standard/app",
+      "version": "1.1.0",
+      "target": "@wallet-standard/app@1.1.0",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "Apache-2.0",
+      "integrity": "sha512-3CijvrO9utx598kjr45hTbbeeykQrQfKmSnxeWOgU25TOEpvcipD/bYDQWIqUv1Oc6KK4YStokSMu/FBNecGUQ==",
+      "tarball": "https://registry.npmjs.org/@wallet-standard/app/-/app-1.1.0.tgz",
+      "gitHead": null,
+      "repository": {
+        "url": "git+https://github.com/wallet-standard/wallet-standard.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "file": "upstream-notices/cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt"
+        }
+      ]
+    },
+    {
+      "name": "@wallet-standard/base",
+      "version": "1.1.0",
+      "target": "@wallet-standard/base@1.1.0",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "Apache-2.0",
+      "integrity": "sha512-DJDQhjKmSNVLKWItoKThJS+CsJQjR9AOBOirBVT1F9YpRyC9oYHE+ZnSf8y8bxUphtKqdQMPVQ2mHohYdRvDVQ==",
+      "tarball": "https://registry.npmjs.org/@wallet-standard/base/-/base-1.1.0.tgz",
+      "gitHead": null,
+      "repository": {
+        "url": "git+https://github.com/wallet-standard/wallet-standard.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "file": "upstream-notices/cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt"
+        }
+      ]
+    },
+    {
+      "name": "@wallet-standard/core",
+      "version": "1.1.1",
+      "target": "@wallet-standard/core@1.1.1",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "Apache-2.0",
+      "integrity": "sha512-5Xmjc6+Oe0hcPfVc5n8F77NVLwx1JVAoCVgQpLyv/43/bhtIif+Gx3WUrDlaSDoM8i2kA2xd6YoFbHCxs+e0zA==",
+      "tarball": "https://registry.npmjs.org/@wallet-standard/core/-/core-1.1.1.tgz",
+      "gitHead": null,
+      "repository": {
+        "url": "git+https://github.com/wallet-standard/wallet-standard.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "file": "upstream-notices/cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt"
+        }
+      ]
+    },
+    {
+      "name": "@wallet-standard/errors",
+      "version": "0.1.1",
+      "target": "@wallet-standard/errors@0.1.1",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "Apache-2.0",
+      "integrity": "sha512-V8Ju1Wvol8i/VDyQOHhjhxmMVwmKiwyxUZBnHhtiPZJTWY0U/Shb2iEWyGngYEbAkp2sGTmEeNX1tVyGR7PqNw==",
+      "tarball": "https://registry.npmjs.org/@wallet-standard/errors/-/errors-0.1.1.tgz",
+      "gitHead": null,
+      "repository": {
+        "url": "git+https://github.com/wallet-standard/wallet-standard.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "file": "upstream-notices/cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt"
+        }
+      ]
+    },
+    {
+      "name": "@wallet-standard/features",
+      "version": "1.1.0",
+      "target": "@wallet-standard/features@1.1.0",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "Apache-2.0",
+      "integrity": "sha512-hiEivWNztx73s+7iLxsuD1sOJ28xtRix58W7Xnz4XzzA/pF0+aicnWgjOdA10doVDEDZdUuZCIIqG96SFNlDUg==",
+      "tarball": "https://registry.npmjs.org/@wallet-standard/features/-/features-1.1.0.tgz",
+      "gitHead": null,
+      "repository": {
+        "url": "git+https://github.com/wallet-standard/wallet-standard.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "file": "upstream-notices/cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt"
+        }
+      ]
+    },
+    {
+      "name": "@wallet-standard/wallet",
+      "version": "1.1.0",
+      "target": "@wallet-standard/wallet@1.1.0",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "Apache-2.0",
+      "integrity": "sha512-Gt8TnSlDZpAl+RWOOAB/kuvC7RpcdWAlFbHNoi4gsXsfaWa1QCT6LBcfIYTPdOZC9OVZUDwqGuGAcqZejDmHjg==",
+      "tarball": "https://registry.npmjs.org/@wallet-standard/wallet/-/wallet-1.1.0.tgz",
+      "gitHead": null,
+      "repository": {
+        "url": "git+https://github.com/wallet-standard/wallet-standard.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "file": "upstream-notices/cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt"
+        }
+      ]
+    },
+    {
+      "name": "@zxcvbn-ts/core",
+      "version": "3.0.4",
+      "target": "@zxcvbn-ts/core@3.0.4",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-aQeiT0F09FuJaAqNrxynlAwZ2mW/1MdXakKWNmGM1Qp/VaY6CnB/GfnMS2T8gB2231Esp1/maCWd8vTG4OuShw==",
+      "tarball": "https://registry.npmjs.org/@zxcvbn-ts/core/-/core-3.0.4.tgz",
+      "gitHead": "ecb44e737022ff694a063d3e5e5caec94cc2d4fa",
+      "repository": {
+        "url": "git+https://github.com/zxcvbn-ts/zxcvbn.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE.txt",
+          "sha256": "8fd6c9ffe44291acd207a4d3cf7d6db5ac05f585ee1cf45db9fc6b153b08990f",
+          "file": "upstream-notices/8fd6c9ffe44291acd207a4d3cf7d6db5ac05f585ee1cf45db9fc6b153b08990f.txt"
+        }
+      ]
+    },
+    {
+      "name": "@zxcvbn-ts/language-common",
+      "version": "3.0.4",
+      "target": "@zxcvbn-ts/language-common@3.0.4",
+      "scope": "confirmed-embedded-covered-by-reviewed-inventory",
+      "license": "MIT",
+      "integrity": "sha512-viSNNnRYtc7ULXzxrQIVUNwHAPSXRtoIwy/Tq4XQQdIknBzw4vz36lQLF6mvhMlTIlpjoN/Z1GFu/fwiAlUSsw==",
+      "tarball": "https://registry.npmjs.org/@zxcvbn-ts/language-common/-/language-common-3.0.4.tgz",
+      "gitHead": "ecb44e737022ff694a063d3e5e5caec94cc2d4fa",
+      "repository": {
+        "url": "git+https://github.com/zxcvbn-ts/zxcvbn.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE.txt",
+          "sha256": "8fd6c9ffe44291acd207a4d3cf7d6db5ac05f585ee1cf45db9fc6b153b08990f",
+          "file": "_zxcvbn-ts_language-common_3.0.4.txt"
+        }
+      ]
+    },
+    {
+      "name": "abitype",
+      "version": "1.1.0",
+      "target": "abitype@1.1.0",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-6Vh4HcRxNMLA0puzPjM5GBgT4aAcFGKZzSgAXvuZ27shJP6NEpielTuqbBmZILR5/xd0PizkBGy5hReKz9jl5A==",
+      "tarball": "https://registry.npmjs.org/abitype/-/abitype-1.1.0.tgz",
+      "gitHead": null,
+      "repository": {
+        "url": "git+https://github.com/wevm/abitype.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "e7f5360a60628940fee8653802d7221d2b9575e26268be2a3a2fdbc04aa84321",
+          "file": "upstream-notices/e7f5360a60628940fee8653802d7221d2b9575e26268be2a3a2fdbc04aa84321.txt"
+        }
+      ]
+    },
+    {
+      "name": "abitype",
+      "version": "1.1.1",
+      "target": "abitype@1.1.1",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-Loe5/6tAgsBukY95eGaPSDmQHIjRZYQq8PB1MpsNccDIK8WiV+Uw6WzaIXipvaxTEL2yEB0OpEaQv3gs8pkS9Q==",
+      "tarball": "https://registry.npmjs.org/abitype/-/abitype-1.1.1.tgz",
+      "gitHead": null,
+      "repository": {
+        "url": "git+https://github.com/wevm/abitype.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "e7f5360a60628940fee8653802d7221d2b9575e26268be2a3a2fdbc04aa84321",
+          "file": "upstream-notices/e7f5360a60628940fee8653802d7221d2b9575e26268be2a3a2fdbc04aa84321.txt"
+        }
+      ]
+    },
+    {
+      "name": "alien-signals",
+      "version": "2.0.6",
+      "target": "alien-signals@2.0.6",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-P3TxJSe31bUHBiblg59oU1PpaWPtmxF9GhJ/cB7OkgJ0qN/ifFSKUI25/v8ZhsT+lIG6ac8DpTOplXxORX6F3Q==",
+      "tarball": "https://registry.npmjs.org/alien-signals/-/alien-signals-2.0.6.tgz",
+      "gitHead": "14252346c09ee7f3eee9fd969762ddb553878007",
+      "repository": {
+        "url": "git+https://github.com/johnsoncodehk/signals.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "75863f712f8f0603b0dba33edf4b725bab80fc858a51756e5905a3c4c8087169",
+          "file": "upstream-notices/75863f712f8f0603b0dba33edf4b725bab80fc858a51756e5905a3c4c8087169.txt"
+        }
+      ]
+    },
+    {
+      "name": "browser-tabs-lock",
+      "version": "1.3.0",
+      "target": "browser-tabs-lock@1.3.0",
+      "scope": "confirmed-embedded-covered-by-reviewed-inventory",
+      "license": "MIT",
+      "integrity": "sha512-g6nHaobTiT0eMZ7jh16YpD2kcjAp+PInbiVq3M1x6KKaEIVhT4v9oURNIpZLOZ3LQbQ3XYfNhMAb/9hzNLIWrw==",
+      "tarball": "https://registry.npmjs.org/browser-tabs-lock/-/browser-tabs-lock-1.3.0.tgz",
+      "gitHead": "ce35f6cf6f07478b1fa6eb86d50d0f1ea70f1e1a",
+      "repository": {
+        "url": "git+https://github.com/supertokens/browser-tabs-lock.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "d9f86d92023122397b859a28e4d10b626395c1431c00e1d6734d9cd814766004",
+          "file": "browser-tabs-lock_1.3.0.txt"
+        }
+      ]
+    },
+    {
+      "name": "bufferutil",
+      "version": "4.1.0",
+      "target": "bufferutil@4.1.0",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-ZMANVnAixE6AWWnPzlW2KpUrxhm9woycYvPOo67jWHyFowASTEd9s+QN1EIMsSDtwhIxN4sWE1jotpuDUIgyIw==",
+      "tarball": "https://registry.npmjs.org/bufferutil/-/bufferutil-4.1.0.tgz",
+      "gitHead": "580a8a92c91d1b3dea6d4b0d54f89daf42da5e48",
+      "repository": {
+        "url": "git+https://github.com/websockets/bufferutil.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "2b29dcfe0d6471f7e8c92c5fb38c9f93edee10330937055440192f1832b1ecef",
+          "file": "upstream-notices/2b29dcfe0d6471f7e8c92c5fb38c9f93edee10330937055440192f1832b1ecef.txt"
+        }
+      ]
+    },
+    {
+      "name": "chalk",
+      "version": "5.6.2",
+      "target": "chalk@5.6.2",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-7NzBL0rN6fMUW+f7A6Io4h40qQlG+xGmtMxfbnH/K7TAtt8JQWVQK+6g0UXKMeVJoyV5EkkNsErQ8pVD3bLHbA==",
+      "tarball": "https://registry.npmjs.org/chalk/-/chalk-5.6.2.tgz",
+      "gitHead": "51557784b829c87ff8d138206598764f2eb957b1",
+      "repository": {
+        "url": "git+https://github.com/chalk/chalk.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "license",
+          "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+          "file": "upstream-notices/5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3.txt"
+        }
+      ]
+    },
+    {
+      "name": "clsx",
+      "version": "1.2.1",
+      "target": "clsx@1.2.1",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-EcR6r5a8bj6pu3ycsa/E/cKVGuTgZJZdsyUYHOksG/UHIiKfjxzRxYJpyVBwYaQeOvghal9fcc4PidlgzugAQg==",
+      "tarball": "https://registry.npmjs.org/clsx/-/clsx-1.2.1.tgz",
+      "gitHead": "6da37d67472ea9eb177a4ea9a9fa2f3f4a3c445e",
+      "repository": {
+        "url": "git+https://github.com/lukeed/clsx.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "license",
+          "sha256": "9a9edad7baae52622bddf3c15b2ef8a33d2c89f2d25408ad13e8a7481c6b0c97",
+          "file": "upstream-notices/9a9edad7baae52622bddf3c15b2ef8a33d2c89f2d25408ad13e8a7481c6b0c97.txt"
+        }
+      ]
+    },
+    {
+      "name": "commander",
+      "version": "13.1.0",
+      "target": "commander@13.1.0",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-/rFeCpNJQbhSZjGVwO9RFV3xPqbnERS8MmIQzCtD/zl6gpJuV/bMLuN92oG3F7d8oDEHHRrujSXNUr8fpjntKw==",
+      "tarball": "https://registry.npmjs.org/commander/-/commander-13.1.0.tgz",
+      "gitHead": "e6f56c888c96d1339c2b974fee7e6ba4f2e3d218",
+      "repository": {
+        "url": "git+https://github.com/tj/commander.js.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "04512a63dce4d2d506ad612dc0bd7681ccf6e3655f7b6eaef7dfac8323d1ec0b",
+          "file": "upstream-notices/04512a63dce4d2d506ad612dc0bd7681ccf6e3655f7b6eaef7dfac8323d1ec0b.txt"
+        }
+      ]
+    },
+    {
+      "name": "core-js",
+      "version": "3.47.0",
+      "target": "core-js@3.47.0",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-c3Q2VVkGAUyupsjRnaNX6u8Dq2vAdzm9iuPj5FW0fRxzlxgq9Q39MDq10IvmQSpLgHQNyQzQmOo6bgGHmH3NNg==",
+      "tarball": "https://registry.npmjs.org/core-js/-/core-js-3.47.0.tgz",
+      "gitHead": "c1d2c7e625091c16af14e4b9db10929998f7a61c",
+      "repository": {
+        "url": "git+https://github.com/zloirock/core-js.git",
+        "type": "git",
+        "directory": "packages/core-js"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "1f9573d2dd24dbeed40bd90f76e08f7b2ce178259d33c3636d20d71f03eea067",
+          "file": "upstream-notices/1f9573d2dd24dbeed40bd90f76e08f7b2ce178259d33c3636d20d71f03eea067.txt"
+        }
+      ]
+    },
+    {
+      "name": "crypto-js",
+      "version": "4.2.0",
+      "target": "crypto-js@4.2.0",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-KALDyEYgpY+Rlob/iriUtjV6d5Eq+Y191A5g4UqLAi8CyGP9N1+FdVbkc1SxKc2r4YAYqG8JzO2KGL+AizD70Q==",
+      "tarball": "https://registry.npmjs.org/crypto-js/-/crypto-js-4.2.0.tgz",
+      "gitHead": "ac34a5a584337b33a2e567f50d96819a96ac44bf",
+      "repository": {
+        "url": "git+ssh://git@github.com/brix/crypto-js.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "f729d14b7e1bf8adca0dcc38b93b929d14d53fcd5db56c3d1c9b2daa7aa69396",
+          "file": "upstream-notices/f729d14b7e1bf8adca0dcc38b93b929d14d53fcd5db56c3d1c9b2daa7aa69396.txt"
+        }
+      ]
+    },
+    {
+      "name": "csstype",
+      "version": "3.2.3",
+      "target": "csstype@3.2.3",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ==",
+      "tarball": "https://registry.npmjs.org/csstype/-/csstype-3.2.3.tgz",
+      "gitHead": "f2162b534ea539bb32cb26365aa2511ac391762d",
+      "repository": {
+        "url": "git+https://github.com/frenic/csstype.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "11d55bd4541c75ee7879547ac49089c489163dae49551389713c3d026cab383e",
+          "file": "upstream-notices/11d55bd4541c75ee7879547ac49089c489163dae49551389713c3d026cab383e.txt"
+        }
+      ]
+    },
+    {
+      "name": "dequal",
+      "version": "2.0.3",
+      "target": "dequal@2.0.3",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-0je+qPKHEMohvfRTCEo3CrPG6cAzAYgmzKyxRiYSSDkS6eGJdyVJm7WaYA5ECaAD9wLB2T4EEeymA5aFVcYXCA==",
+      "tarball": "https://registry.npmjs.org/dequal/-/dequal-2.0.3.tgz",
+      "gitHead": "37d4f27de03fa6264e406cd03288cec8255fca4c",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/lukeed/dequal.git"
+      },
+      "notices": [
+        {
+          "sourcePath": "license",
+          "sha256": "306fa513e39b23a6e8747520de761809d206b99800ef41907b530226574c59ae",
+          "file": "upstream-notices/306fa513e39b23a6e8747520de761809d206b99800ef41907b530226574c59ae.txt"
+        }
+      ]
+    },
+    {
+      "name": "eventemitter3",
+      "version": "5.0.1",
+      "target": "eventemitter3@5.0.1",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-GWkBvjiSZK87ELrYOSESUYeVIc9mvLLf/nXalMOS5dYrgZq9o5OVkbZAVM06CVxYsCwH9BDZFPlQTlPA1j4ahA==",
+      "tarball": "https://registry.npmjs.org/eventemitter3/-/eventemitter3-5.0.1.tgz",
+      "gitHead": "a650549176ded0d0dcc52e27b03ae5669d7dcd7c",
+      "repository": {
+        "url": "git://github.com/primus/eventemitter3.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "3aecc12b1cb28832b5f65ab64291de96568c3f236a74d646281b4491f7bcadbf",
+          "file": "upstream-notices/3aecc12b1cb28832b5f65ab64291de96568c3f236a74d646281b4491f7bcadbf.txt"
+        }
+      ]
+    },
+    {
+      "name": "eventemitter3",
+      "version": "5.0.4",
+      "target": "eventemitter3@5.0.4",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-mlsTRyGaPBjPedk6Bvw+aqbsXDtoAyAzm5MO7JgU+yVRyMQ5O8bD4Kcci7BS85f93veegeCPkL8R4GLClnjLFw==",
+      "tarball": "https://registry.npmjs.org/eventemitter3/-/eventemitter3-5.0.4.tgz",
+      "gitHead": "b0144e940ace8add8f335a8adfbed9284eb419f3",
+      "repository": {
+        "type": "git",
+        "url": "git://github.com/primus/eventemitter3.git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "3aecc12b1cb28832b5f65ab64291de96568c3f236a74d646281b4491f7bcadbf",
+          "file": "upstream-notices/3aecc12b1cb28832b5f65ab64291de96568c3f236a74d646281b4491f7bcadbf.txt"
+        }
+      ]
+    },
+    {
+      "name": "fastest-levenshtein",
+      "version": "1.0.16",
+      "target": "fastest-levenshtein@1.0.16",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-eRnCtTTtGZFpQCwhJiUOuxPQWRXVKYDn0b2PeHfXL6/Zi53SLAzAHfVhVWK2AryC/WH05kGfxhFIPvTF0SXQzg==",
+      "tarball": "https://registry.npmjs.org/fastest-levenshtein/-/fastest-levenshtein-1.0.16.tgz",
+      "gitHead": "03d621ba324d0f665b3b7f557429ca622560d9a3",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/ka-weihe/fastest-levenshtein.git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE.md",
+          "sha256": "b8baf91be313643f3e87a01da77704b68e12795184a62e51e537a5a43c2932f3",
+          "file": "upstream-notices/b8baf91be313643f3e87a01da77704b68e12795184a62e51e537a5a43c2932f3.txt"
+        }
+      ]
+    },
+    {
+      "name": "glob-to-regexp",
+      "version": "0.4.1",
+      "target": "glob-to-regexp@0.4.1",
+      "scope": "confirmed-embedded-covered-by-reviewed-inventory",
+      "license": "BSD-2-Clause",
+      "integrity": "sha512-lkX1HJXwyMcprw/5YUZc2s7DrpAiHB21/V+E1rHUrVNokkvB6bqMzT0VfV6/86ZNabt1k14YOIaT7nDvOX3Iiw==",
+      "tarball": "https://registry.npmjs.org/glob-to-regexp/-/glob-to-regexp-0.4.1.tgz",
+      "gitHead": "2abf65a834259c6504ed3b80e85f893f8cd99127",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/fitzgen/glob-to-regexp.git"
+      },
+      "notices": [
+        {
+          "sourcePath": "README.md#license",
+          "sha256": "74dee53cf021bc8e06a2d1b90cb1a06c6e9a0d1b147ded5d146fa99e159242c8",
+          "file": "glob-to-regexp_0.4.1.txt"
+        }
+      ]
+    },
+    {
+      "name": "idb-keyval",
+      "version": "6.2.1",
+      "target": "idb-keyval@6.2.1",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "Apache-2.0",
+      "integrity": "sha512-8Sb3veuYCyrZL+VBt9LJfZjLUPWVvqn8tG28VqYNFCo43KHcKuq+b4EiXGeuaLAQWL2YmyDgMp2aSpH9JHsEQg==",
+      "tarball": "https://registry.npmjs.org/idb-keyval/-/idb-keyval-6.2.1.tgz",
+      "gitHead": "6695b178d3e1a6a6252d6d72bf8b1830253aadc1",
+      "repository": {
+        "url": "git+https://github.com/jakearchibald/idb-keyval.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENCE",
+          "sha256": "20c27d6339619eeb3113cb865d4e98a3f559e52964fc75caea9cb5fa72674565",
+          "file": "upstream-notices/20c27d6339619eeb3113cb865d4e98a3f559e52964fc75caea9cb5fa72674565.txt"
+        }
+      ]
+    },
+    {
+      "name": "isows",
+      "version": "1.0.7",
+      "target": "isows@1.0.7",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-I1fSfDCZL5P0v33sVqeTDSpcstAg/N+wF5HS033mogOVIp4B+oHC7oOCsA3axAbBSGTJ8QubbNmnIRN/h8U7hg==",
+      "tarball": "https://registry.npmjs.org/isows/-/isows-1.0.7.tgz",
+      "gitHead": "52896e5aec1e0ac89966eb849fbe8e13a2ab75d9",
+      "repository": {
+        "url": "git+https://github.com/wevm/isows.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "091d17ae5f625ffeb381e7109daaf6c492dd32502d612d8ecd24e2ddf6d16b74",
+          "file": "upstream-notices/091d17ae5f625ffeb381e7109daaf6c492dd32502d612d8ecd24e2ddf6d16b74.txt"
+        }
+      ]
+    },
+    {
+      "name": "js-cookie",
+      "version": "3.0.8",
+      "target": "js-cookie@3.0.8",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-yeJd4aNAdYZQjaon2bpD/Gb0B/omw7HQOsynXXcOiWVCacbBcPlgn8S/d1X6blFSaHao7ozqtW7NZW19xpCtIw==",
+      "tarball": "https://registry.npmjs.org/js-cookie/-/js-cookie-3.0.8.tgz",
+      "gitHead": "248e685e20c7aa9553453f0084f14a62173462d2",
+      "repository": {
+        "type": "git",
+        "url": "git://github.com/js-cookie/js-cookie.git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "eff040f4184445a6d1f7f76d918101d631402436ff12256b924fb68e4df28a94",
+          "file": "upstream-notices/eff040f4184445a6d1f7f76d918101d631402436ff12256b924fb68e4df28a94.txt"
+        }
+      ]
+    },
+    {
+      "name": "js-tokens",
+      "version": "4.0.0",
+      "target": "js-tokens@4.0.0",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==",
+      "tarball": "https://registry.npmjs.org/js-tokens/-/js-tokens-4.0.0.tgz",
+      "gitHead": "0eb6e9daee32160ab0fca979b6dc91a1991b720c",
+      "repository": {
+        "url": "git+https://github.com/lydell/js-tokens.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "2213d91c606205c71eb051a199478cdc2adde945893404d7f1421436dd6d5cc1",
+          "file": "upstream-notices/2213d91c606205c71eb051a199478cdc2adde945893404d7f1421436dd6d5cc1.txt"
+        }
+      ]
+    },
+    {
+      "name": "lodash",
+      "version": "4.17.21",
+      "target": "lodash@4.17.21",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-v2kDEe57lecTulaDIuNTPy3Ry4gLGJ6Z1O3vE1krgXZNrsQ+LFTGHVxVjcXPs17LhbZVGedAJv8XZ1tvj5FvSg==",
+      "tarball": "https://registry.npmjs.org/lodash/-/lodash-4.17.21.tgz",
+      "gitHead": "c6e281b878b315c7a10d90f9c2af4cdb112d9625",
+      "repository": {
+        "url": "git+https://github.com/lodash/lodash.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "f71e8ed126b46346494aad5486874cd8f0aafe95092ed67d2e3cb6110f939abc",
+          "file": "upstream-notices/f71e8ed126b46346494aad5486874cd8f0aafe95092ed67d2e3cb6110f939abc.txt"
+        }
+      ]
+    },
+    {
+      "name": "loose-envify",
+      "version": "1.4.0",
+      "target": "loose-envify@1.4.0",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-lyuxPGr/Wfhrlem2CL/UcnUc1zcqKAImBDzukY7Y5F/yQiNdko6+fRLevlw1HgMySw7f611UIY408EtxRSoK3Q==",
+      "tarball": "https://registry.npmjs.org/loose-envify/-/loose-envify-1.4.0.tgz",
+      "gitHead": "a8fdd02e3a435195f526053882d64537d627b3e6",
+      "repository": {
+        "type": "git",
+        "url": "git://github.com/zertosh/loose-envify.git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "4eb7543b08d955a6d23fcc224601d43ff566e775be918805e26210d7f6eb4893",
+          "file": "upstream-notices/4eb7543b08d955a6d23fcc224601d43ff566e775be918805e26210d7f6eb4893.txt"
+        }
+      ]
+    },
+    {
+      "name": "node-gyp-build",
+      "version": "4.8.4",
+      "target": "node-gyp-build@4.8.4",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-LA4ZjwlnUblHVgq0oBF3Jl/6h/Nvs5fzBLwdEF4nuxnFdsfajde4WfxtJr3CaiH+F6ewcIB/q4jQ4UzPyid+CQ==",
+      "tarball": "https://registry.npmjs.org/node-gyp-build/-/node-gyp-build-4.8.4.tgz",
+      "gitHead": "6822ec52423a2b3ed48ef8960a9fe05902e9e1a3",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/prebuild/node-gyp-build.git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "7b3638496004b2daed183a91c4ba45d3ef6331db6c9d0eb1dd882a505630c172",
+          "file": "upstream-notices/7b3638496004b2daed183a91c4ba45d3ef6331db6c9d0eb1dd882a505630c172.txt"
+        }
+      ]
+    },
+    {
+      "name": "ox",
+      "version": "0.6.9",
+      "target": "ox@0.6.9",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-wi5ShvzE4eOcTwQVsIPdFr+8ycyX+5le/96iAJutaZAvCes1J0+RvpEPg5QDPDiaR0XQQAvZVl7AwqQcINuUug==",
+      "tarball": "https://registry.npmjs.org/ox/-/ox-0.6.9.tgz",
+      "gitHead": null,
+      "repository": {
+        "url": "git+https://github.com/wevm/ox.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "84ecb61c470de66e88a79c7d0ee8ce068e743693a4c249017545b4c8d4f9984d",
+          "file": "upstream-notices/84ecb61c470de66e88a79c7d0ee8ce068e743693a4c249017545b4c8d4f9984d.txt"
+        }
+      ]
+    },
+    {
+      "name": "ox",
+      "version": "0.9.6",
+      "target": "ox@0.9.6",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-8SuCbHPvv2eZLYXrNmC0EC12rdzXQLdhnOMlHDW2wiCPLxBrOOJwX5L5E61by+UjTPOryqQiRSnjIKCI+GykKg==",
+      "tarball": "https://registry.npmjs.org/ox/-/ox-0.9.6.tgz",
+      "gitHead": null,
+      "repository": {
+        "url": "git+https://github.com/wevm/ox.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "84ecb61c470de66e88a79c7d0ee8ce068e743693a4c249017545b4c8d4f9984d",
+          "file": "upstream-notices/84ecb61c470de66e88a79c7d0ee8ce068e743693a4c249017545b4c8d4f9984d.txt"
+        }
+      ]
+    },
+    {
+      "name": "preact",
+      "version": "10.24.2",
+      "target": "preact@10.24.2",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-1cSoF0aCC8uaARATfrlz4VCBqE8LwZwRfLgkxJOQwAlQt6ayTmi0D9OF7nXid1POI5SZidFuG9CnlXbDfLqY/Q==",
+      "tarball": "https://registry.npmjs.org/preact/-/preact-10.24.2.tgz",
+      "gitHead": null,
+      "repository": {
+        "url": "git+https://github.com/preactjs/preact.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "1fe6958409c8c257a70c587a18b6f7f412b179b456630790d30b2ec9a8e4b7d4",
+          "file": "upstream-notices/1fe6958409c8c257a70c587a18b6f7f412b179b456630790d30b2ec9a8e4b7d4.txt"
+        }
+      ]
+    },
+    {
+      "name": "preact",
+      "version": "10.27.3",
+      "target": "preact@10.27.3",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-ZieIP3zQHiQsNF3BA+SNVS8dcuRIg/nsxlkFbCMBLS2L1Ww4Bkxd9n6Md2A1crfTZsEbQPADV0neYmh/EElgeQ==",
+      "tarball": "https://registry.npmjs.org/preact/-/preact-10.27.3.tgz",
+      "gitHead": null,
+      "repository": {
+        "url": "git+https://github.com/preactjs/preact.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "1fe6958409c8c257a70c587a18b6f7f412b179b456630790d30b2ec9a8e4b7d4",
+          "file": "upstream-notices/1fe6958409c8c257a70c587a18b6f7f412b179b456630790d30b2ec9a8e4b7d4.txt"
+        }
+      ]
+    },
+    {
+      "name": "react-dom",
+      "version": "18.3.1",
+      "target": "react-dom@18.3.1",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-5m4nQKp+rZRb09LNH59GM4BxTh9251/ylbKIbpe7TpGxfJ+9kv6BLkLBXIjjspbgbnIBNqlI23tRnTWT0snUIw==",
+      "tarball": "https://registry.npmjs.org/react-dom/-/react-dom-18.3.1.tgz",
+      "gitHead": "a87edf62d7d69705ddbcec9a24f0780b3db7535f",
+      "repository": {
+        "url": "git+https://github.com/facebook/react.git",
+        "type": "git",
+        "directory": "packages/react-dom"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+          "file": "upstream-notices/52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85.txt"
+        }
+      ]
+    },
+    {
+      "name": "react",
+      "version": "18.3.1",
+      "target": "react@18.3.1",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-wS+hAgJShR0KhEvPJArfuPVN1+Hz1t0Y6n5jLrGQbkb4urgPE/0Rve+1kMB1v/oWgHgm4WIcV+i7F2pTVj+2iQ==",
+      "tarball": "https://registry.npmjs.org/react/-/react-18.3.1.tgz",
+      "gitHead": "a87edf62d7d69705ddbcec9a24f0780b3db7535f",
+      "repository": {
+        "url": "git+https://github.com/facebook/react.git",
+        "type": "git",
+        "directory": "packages/react"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+          "file": "upstream-notices/52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85.txt"
+        }
+      ]
+    },
+    {
+      "name": "scheduler",
+      "version": "0.23.2",
+      "target": "scheduler@0.23.2",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-UOShsPwz7NrMUqhR6t0hWjFduvOzbtv7toDH1/hIrfRNIDBnnBWd0CwJTGvTpngVlmwGCdP9/Zl/tVrDqcuYzQ==",
+      "tarball": "https://registry.npmjs.org/scheduler/-/scheduler-0.23.2.tgz",
+      "gitHead": "a87edf62d7d69705ddbcec9a24f0780b3db7535f",
+      "repository": {
+        "url": "git+https://github.com/facebook/react.git",
+        "type": "git",
+        "directory": "packages/scheduler"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+          "file": "upstream-notices/52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85.txt"
+        }
+      ]
+    },
+    {
+      "name": "tslib",
+      "version": "2.8.1",
+      "target": "tslib@2.8.1",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "0BSD",
+      "integrity": "sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w==",
+      "tarball": "https://registry.npmjs.org/tslib/-/tslib-2.8.1.tgz",
+      "gitHead": "d72d6f70b36286bc3f94a3dda1e64dcb568b1370",
+      "repository": {
+        "url": "git+https://github.com/Microsoft/tslib.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE.txt",
+          "sha256": "210b19e543130388c68654b7497e967119ce17145f66ab7d85688fbd70f08751",
+          "file": "upstream-notices/210b19e543130388c68654b7497e967119ce17145f66ab7d85688fbd70f08751.txt"
+        }
+      ]
+    },
+    {
+      "name": "typescript",
+      "version": "6.0.3",
+      "target": "typescript@6.0.3",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "Apache-2.0",
+      "integrity": "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==",
+      "tarball": "https://registry.npmjs.org/typescript/-/typescript-6.0.3.tgz",
+      "gitHead": "050880ce59e30b356b686bd3144efe24f875ebc8",
+      "repository": {
+        "url": "git+https://github.com/microsoft/TypeScript.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE.txt",
+          "sha256": "a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47",
+          "file": "upstream-notices/a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47.txt"
+        }
+      ]
+    },
+    {
+      "name": "use-sync-external-store",
+      "version": "1.6.0",
+      "target": "use-sync-external-store@1.6.0",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-Pp6GSwGP/NrPIrxVFAIkOQeyw8lFenOHijQWkUTrDvrF4ALqylP2C/KCkeS9dpUM3KvYRQhna5vt7IL95+ZQ9w==",
+      "tarball": "https://registry.npmjs.org/use-sync-external-store/-/use-sync-external-store-1.6.0.tgz",
+      "gitHead": "861811347b8fa936b4a114fc022db9b8253b3d86",
+      "repository": {
+        "url": "git+https://github.com/facebook/react.git",
+        "type": "git",
+        "directory": "packages/use-sync-external-store"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+          "file": "upstream-notices/da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93.txt"
+        }
+      ]
+    },
+    {
+      "name": "utf-8-validate",
+      "version": "5.0.10",
+      "target": "utf-8-validate@5.0.10",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-Z6czzLq4u8fPOyx7TU6X3dvUZVvoJmxSQ+IcrlmagKhilxlhZgxPK6C5Jqbkw1IDUmFTM+cz9QDnnLTwDz/2gQ==",
+      "tarball": "https://registry.npmjs.org/utf-8-validate/-/utf-8-validate-5.0.10.tgz",
+      "gitHead": "f7d38c38022545b1bd12b7b24839927124cde76d",
+      "repository": {
+        "url": "git+https://github.com/websockets/utf-8-validate.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "ebf774f60dd27325cfd62c233917dfcc8551f808f69ca8656be7d1eaf13c44f2",
+          "file": "upstream-notices/ebf774f60dd27325cfd62c233917dfcc8551f808f69ca8656be7d1eaf13c44f2.txt"
+        }
+      ]
+    },
+    {
+      "name": "viem",
+      "version": "2.38.6",
+      "target": "viem@2.38.6",
+      "scope": "confirmed-embedded-covered-by-reviewed-inventory",
+      "license": "MIT",
+      "integrity": "sha512-aqO6P52LPXRjdnP6rl5Buab65sYa4cZ6Cpn+k4OLOzVJhGIK8onTVoKMFMT04YjDfyDICa/DZyV9HmvLDgcjkw==",
+      "tarball": "https://registry.npmjs.org/viem/-/viem-2.38.6.tgz",
+      "gitHead": null,
+      "repository": {
+        "url": "git+https://github.com/wevm/viem.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "091d17ae5f625ffeb381e7109daaf6c492dd32502d612d8ecd24e2ddf6d16b74",
+          "file": "viem_2.38.6.txt"
+        }
+      ]
+    },
+    {
+      "name": "ws",
+      "version": "8.18.3",
+      "target": "ws@8.18.3",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-PEIGCY5tSlUt50cqyMXfCzX+oOPqN0vuGqWzbcJ2xvnkzkq46oOpz7dQaTDBdfICb4N14+GARUDw2XV2N4tvzg==",
+      "tarball": "https://registry.npmjs.org/ws/-/ws-8.18.3.tgz",
+      "gitHead": "dabbdec92f4c1f1777689733d477344e3c6c2e67",
+      "repository": {
+        "url": "git+https://github.com/websockets/ws.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "2b29dcfe0d6471f7e8c92c5fb38c9f93edee10330937055440192f1832b1ecef",
+          "file": "upstream-notices/2b29dcfe0d6471f7e8c92c5fb38c9f93edee10330937055440192f1832b1ecef.txt"
+        }
+      ]
+    },
+    {
+      "name": "zod",
+      "version": "4.6.5",
+      "target": "zod@4.6.5",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-v5l/aFXZQeai4awLbOpSoHecE9UiMrnfx75tEXLjNonXVARxQ5mOeipTjROUchszUNCqnE+hqAMujRsRHsut2Q==",
+      "tarball": "https://registry.npmjs.org/zod/-/zod-4.6.5.tgz",
+      "gitHead": null,
+      "repository": {
+        "url": "git+https://github.com/colinhacks/zod.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8",
+          "file": "upstream-notices/3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8.txt"
+        }
+      ]
+    },
+    {
+      "name": "zustand",
+      "version": "5.0.3",
+      "target": "zustand@5.0.3",
+      "scope": "upstream-lock-candidate-not-confirmed-embedded",
+      "license": "MIT",
+      "integrity": "sha512-14fwWQtU3pH4dE0dOpdMiWjddcH+QzKIgk1cl8epwSE7yag43k/AD/m4L6+K7DytAOr9gGBe3/EXj9g7cdostg==",
+      "tarball": "https://registry.npmjs.org/zustand/-/zustand-5.0.3.tgz",
+      "gitHead": "3f9127f4ebc9c846ac6ace3f502af199280ae884",
+      "repository": {
+        "url": "git+https://github.com/pmndrs/zustand.git",
+        "type": "git"
+      },
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "sha256": "c1e6e266563517467b1bf874817d23e426f3149252bd7d42758cd697514b8417",
+          "file": "upstream-notices/c1e6e266563517467b1bf874817d23e426f3149252bd7d42758cd697514b8417.txt"
+        }
+      ]
+    }
+  ],
+  "evidence": {
+    "run": 47443895642,
+    "job": 145428315491,
+    "method": "npm view + npm pack --ignore-scripts, tarball integrity matched registry; text hashes SHA-256"
+  }
+}
