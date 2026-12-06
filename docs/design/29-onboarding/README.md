@@ -7,3 +7,6 @@ Separar approved de candidate: T27 R$9,90/74,90 e Free/PRO originais continuam a
 Reproduzir node docs/design/29-onboarding/checks.mjs. Protótipo HTML PT-BR em memória via servidor HTTP na raiz. Sem autenticação real, dados pessoais, rede, billing, SDK, alteração src/deploy/merge. Catálogos EN/ES e testes runtime pendentes.
 ## Zero Cost First — 06/12/2026
 Notti público/gratuito determinístico, suporte humano, sem LLM ou novos anexos; beta 10–20 e validação de valor/preço sem cobrança. Ver [decisões](../../product/30-growth/zero-cost-first.md).
+
+## Mercado — revisão posterior aprovada 06/12/2026
+Demo estática local sintética sem cadastro/cartão/Clerk/D1, sem Free permanente/PRO/trial cloud; mensal599x3/998, Notti determinístico gratuito, beta15–20, entrevistas e retenção. Ver ../../product/30-growth/market-positioning.md.

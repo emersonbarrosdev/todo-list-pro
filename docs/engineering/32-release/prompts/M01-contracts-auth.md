@@ -29,3 +29,6 @@ Não criar conta real, senha própria, JWT improvisado, bypass de auth ou log de
 
 ## Zero Cost First — 06/12/2026 (prevalece sobre escopo anterior)
 Ler docs/product/30-growth/zero-cost-first.md e zero-cost-policy.json. Contratos de quota/capacidade e admissão fail closed; planejar atualização coordenada da política compartilhada preservando baseline T30. Não iniciar módulo sem autorização.
+
+## Revisão de mercado aprovada — 06/12/2026 11h44 BRT (prevalece sobre escopo comercial anterior)
+Leia docs/product/30-growth/market-positioning.md, market-policy.json e infrastructure-comparison.md. Definir versionamento e entitlement servidor para demo local, beta, assinatura ativa/cancelada até fim pago, expirada leitura/exportação, desconhecida fail closed para crescimento; preservar identidade Clerk. Nenhuma implementação agora.

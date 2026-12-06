@@ -9,3 +9,6 @@ CI 47370138182: reference-models aprovado (incluindo 32 checks backlog e 74 land
 
 ## Zero Cost First — 06/12/2026
 [Decisões de planejamento](../../product/30-growth/zero-cost-first.md) e [contrato](../../product/30-growth/zero-cost-policy.json) prevalecem no escopo futuro. M10 local apenas, sem IA/tradução remota, novos anexos ou KV/R2. PRO texto 10MiB candidato, preços mantidos. Beta controlado; sem progressão ou alteração dos gates. T30/shared domain congelados como evidência até atualização autorizada.
+
+## Mercado — revisão aprovada 06/12/2026 11h44 BRT
+[Decisões](../../product/30-growth/market-positioning.md) e [contrato](../../product/30-growth/market-policy.json) prevalecem para escopo futuro; preservam histórico T30/T31/T32. Assinatura mensal única 599x3/998, demo local sem cadastro, sem Free/PRO/anual, quota candidata2MiB, beta15–20 e até50 clientes condicionados. [Infra](../../product/30-growth/infrastructure-comparison.md) recomendação Cloudflare/D1/Clerk, Supabase não autorizado. Não iniciar módulos.

@@ -3,3 +3,6 @@
 Protótipo estático sintético e testes JS isolados. node docs/product/30-growth/checks.mjs; servir raiz HTTP e abrir prototype.html. T31 segurança/performance e integração real pendentes. Histórico T01–29 preservado com avisos de precedência; T28 landing demonstrativa atualizada separadamente. Não substituir evidência antiga por resultado não executado.
 ## Zero Cost First — 06/12/2026
 [Revisão de planejamento](zero-cost-first.md) e [contrato](zero-cost-policy.json): preços mantidos, alternativa não aprovada; PRO texto 10MiB candidato, integração futura coordenada. T30/shared domain originais preservados.
+
+## Revisão de mercado aprovada — 06/12/2026 11h44 BRT
+[Decisões](market-positioning.md), [contrato](market-policy.json) e [comparativo infra](infrastructure-comparison.md). Substitui comercial/beta de T30/Zero Cost First no planejamento futuro: assinatura mensal única R$5,99x3/R$9,98, sem anual, demo local, 2MiB candidato, beta 15–20 e até 50 clientes condicionados. Baselines e runtime intactos.

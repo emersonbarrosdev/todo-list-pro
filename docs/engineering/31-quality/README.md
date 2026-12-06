@@ -5,3 +5,6 @@ CI candidata versionada com reference runner + build/unit/audit e release manife
 Reproduzir node scripts/quality-reference.mjs; node scripts/quality-release-gate.mjs DEVE falhar enquanto pendências. T31 não declara produto pronto.
 ## Zero Cost First — 06/12/2026
 Critérios adicionais nos gates existentes: capacidade/concorrência/saturação, ausência de IA/tradução remota e novos anexos, Notti local e catálogo aprovado. Manifesto inalterado. Ver [decisões](../../product/30-growth/zero-cost-first.md).
+
+## Mercado — revisão aprovada 06/12/2026
+Testar modelo mensal único, oferta 599x3/998, no duplicate, sem anual/Free permanente, demo local zero Clerk/D1, quota2MiB candidata/reserva, expiração preserva leitura/export e rascunhos, beta15–20, teto50 sujeito a capacidade, métricas UX/carga. Ver [decisões](../../product/30-growth/market-positioning.md). 22 gates intactos.

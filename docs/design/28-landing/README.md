@@ -7,3 +7,6 @@ Protótipo estático index.html/en.html/es.html, sem registro/checkout/analytics
 Complementos candidatos: headline, rotas /en/ /es/, pré-renderização pública, budgets/métricas. Sem src/DNS/deploy/main. Domínio e registro de marca pendentes, copy e oferta sujeitos à revisão e capacidade. Protótipo não é lançamento.
 ## T32 — preço anual Web
 Equivalente mensal em destaque aprovado; total R$89,90 cobrado integralmente por ano imediatamente abaixo, economia49,7% e R$88,90 comparados a 12 mensalidades. Checkout e Android: total cobrado principal. HTML continua protótipo noindex, sem checkout.
+
+## Revisão de mercado aprovada — 06/12/2026
+Planejamento futuro [market-positioning](../../product/30-growth/market-positioning.md): workspace DEV/QA/TI, demo local sem cadastro/cartão, R$5,99 por mês nas três primeiras mensalidades e depois R$9,98/mês, renovação/cancelamento claros, sem anual/Free/PRO. Catálogo e HTML históricos preservados até implementação autorizada.

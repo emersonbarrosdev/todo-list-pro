@@ -29,3 +29,6 @@ Não usar last-write-wins, resetar store em migração, limpar fila no logout se
 
 ## Zero Cost First — 06/12/2026 (prevalece sobre escopo anterior)
 Ler docs/product/30-growth/zero-cost-first.md e zero-cost-policy.json. Controlar picos, retries e quota global; sem polling, preservar outbox, rascunhos e recuperação. Não iniciar módulo sem autorização.
+
+## Revisão de mercado aprovada — 06/12/2026 11h44 BRT (prevalece sobre escopo comercial anterior)
+Leia docs/product/30-growth/market-positioning.md, market-policy.json e infrastructure-comparison.md. Contexto conectado, rascunhos recuperáveis, status de confirmação real, outbox preservado após expiração, sem polling. Medir carga e concorrência.

@@ -29,3 +29,6 @@ Não aplicar migrations em produção, não DROP fonte, não ativar R2 nem expur
 
 ## Zero Cost First — 06/12/2026 (prevalece sobre escopo anterior)
 Ler docs/product/30-growth/zero-cost-first.md e zero-cost-policy.json. Medir bytes físicos e lógicos, legado, índices, lixeira, recibos, reservas concorrentes e grandfathering; teto textual PRO 10MiB sujeito à capacidade; sem novos binários. Não iniciar módulo sem autorização.
+
+## Revisão de mercado aprovada — 06/12/2026 11h44 BRT (prevalece sobre escopo comercial anterior)
+Leia docs/product/30-growth/market-positioning.md, market-policy.json e infrastructure-comparison.md. Quota textual candidata 2MiB/assinante, reserva global antes de venda, legado preservado, nenhuma exclusão automática; D1 atual, port de persistência estreita para futura migração autorizada.

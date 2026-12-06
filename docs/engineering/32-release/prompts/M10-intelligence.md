@@ -28,3 +28,6 @@ Não enviar conteúdo real para Gemini Free ou provedor incompatível, embedding
 
 ## Zero Cost First — 06/12/2026 (prevalece sobre escopo anterior)
 Ler docs/product/30-growth/zero-cost-first.md e zero-cost-policy.json. IA generativa remota integralmente adiada; não implementar provider, reservas remotas, LLM/RAG, fallback ou API. Somente tradução local compatível, regras e templates PRO, draft explícito; sem rede para inferência. Não iniciar módulo sem autorização.
+
+## Revisão de mercado aprovada — 06/12/2026 11h44 BRT (prevalece sobre escopo comercial anterior)
+Leia docs/product/30-growth/market-positioning.md, market-policy.json e infrastructure-comparison.md. Regras locais e tradução local homologada, disponíveis ao assinante, sem tier PRO nem IA/tradução remota; preservar conteúdo e custos.

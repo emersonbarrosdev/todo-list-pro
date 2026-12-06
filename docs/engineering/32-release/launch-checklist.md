@@ -18,3 +18,6 @@ Fontes Google: https://support.google.com/googleplay/android-developer/answer/14
 
 ## Complemento obrigatório de planejamento Google Play (05/12/2026)
 Consulte [dossiê Google Play](google-play-readiness.md); conferir todos os entregáveis na homologação, sem marcar gates automaticamente.
+
+## Mercado — critérios propostos após aprovação 06/12/2026
+Ver ../../product/30-growth/market-positioning.md. Comprovar demo local sem Clerk/D1, preço599x3/998 e ausência de anual/Free/PRO, recuperação e exportação pós-expiração, política de retenção aprovada, quota2MiB e reserva, beta15–20 e até50 clientes condicionados, entrevistas e capacidade. Nenhum gate liberado.

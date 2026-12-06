@@ -27,3 +27,6 @@ Estados aceitos: planned, in_progress, review, integrated, integrated_with_reser
 
 ## Zero Cost First — escopo futuro
 [Decisões](../../product/30-growth/zero-cost-first.md). M01 capacidade/auth; M02 contabilidade e reserva; M03 sync econômico; M05 templates; M06 legado sem novos anexos; M08 tradução local; M09 checkout condicionado à capacidade; M10 produtividade determinística e tradução local; M11 Notti e painel; M12 validar custo/Google Play. M01–M12 planned, 22 gates pending. Sem novo módulo ou implementação remota.
+
+## Mercado — revisão aprovada 06/12/2026 11h44 BRT
+[Escopo](../../product/30-growth/market-positioning.md). M01 entitlement; M02 quota2MiB e reserva; M03 sync durável; M04 captura; M05/M06 contexto DEV/QA e busca/templates; M09 mensal599x3/998 sem anual/Free/PRO; M10 regras locais; M11 demo local/Notti/beta15–20; M12 validar usabilidade, preço, capacidade (até50 condicionados), recuperação e Play. Sem mudança DAG/estado/gates.

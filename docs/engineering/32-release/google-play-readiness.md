@@ -38,3 +38,6 @@ M08: android-real, accessibility-manual, performance-device, sca-licenses. M09: 
 
 ## Zero Cost First — escopo de lançamento
 Sem IA generativa remota, fallback de tradução remota ou novos anexos de usuários. Não anunciar esses recursos na ficha. Declarar dados reais inclusive legado e SDKs conforme implementação; preservar ícone/splash/capturas reais promocionais. Preços vigentes mantidos; hipóteses comerciais não aprovadas. Ver [revisão](../../product/30-growth/zero-cost-first.md).
+
+## Mercado — revisão aprovada 06/12/2026
+Planejamento futuro: mensal único 599x3/998, promoção introdutória elegível e preço regular claros, sem anual ou plano Free/PRO; beta15–20 e requisitos Play efetivos, conta única, restore/cancelamento/exportação; sem ativar cobrança. Leia ../../product/30-growth/market-positioning.md.

@@ -78,3 +78,6 @@ Viável estudar beta controlado em Free sem mensalidade de infraestrutura, não 
 
 ## Revisão Zero Cost First — 06/12/2026
 [Decisões vigentes de planejamento](30-growth/zero-cost-first.md): sem inferência/tradução remota, KV/R2/novos anexos; quota textual PRO candidata 10MiB, beta 10–20, margens 60/80/90%. Hipóteses anteriores preservadas como evidência histórica.
+
+## Mercado — revisão posterior aprovada 06/12/2026
+Substitui hipóteses Free/PRO: mensal único 599x3/998, 2MiB candidato por assinante, beta15–20 e até50 clientes condicionados. Ver [mercado](30-growth/market-positioning.md) e [infraestrutura](30-growth/infrastructure-comparison.md). Recomendação Cloudflare/D1/Clerk; Supabase alternativa não autorizada. Sem recursos externos novos.

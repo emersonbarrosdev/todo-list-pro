@@ -29,3 +29,6 @@ Não inventar reviews, criar perfil ou enviar campanhas, bloquear suporte Free o
 
 ## Zero Cost First — 06/12/2026 (prevalece sobre escopo anterior)
 Ler docs/product/30-growth/zero-cost-first.md e zero-cost-policy.json. Notti FAQ determinístico gratuito, ticket texto mínimo, painel privado de capacidade; catálogo sem promessas de IA remota/anexos, beta controlado. Não iniciar módulo sem autorização.
+
+## Revisão de mercado aprovada — 06/12/2026 11h44 BRT (prevalece sobre escopo comercial anterior)
+Leia docs/product/30-growth/market-positioning.md, market-policy.json e infrastructure-comparison.md. Workspace pessoal tecnologia BR; demo estática sintética sem conta/Clerk/D1/cartão/checkout; mensal599x3/998 transparente, sem anual/Free/PRO. Notti gratuito determinístico, entrevistas, beta15–20, usabilidade, retenção/preço, painel capacidade. Sem anúncios pagos.

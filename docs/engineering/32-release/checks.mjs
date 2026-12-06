@@ -18,3 +18,16 @@ check("planned quotas and prices",z.commercial.freeTextBytes===1048576&&z.commer
 check("capacity thresholds",JSON.stringify(z.capacity.thresholds)==="[60,80,90]"&&z.capacity.admissionRequiresMeasuredCapacity&&z.capacity.unknownCapacityBlocksGrowth);
 check("controlled beta and no deployment authority",z.beta.min===10&&z.beta.max===20&&!z.beta.publicRegistration&&!z.beta.paidSalesBeforeHomologation&&!z.release.implementationAuthorized&&!z.release.deployAuthorized);
 console.log("ZERO_COST_PLANNING_REFERENCE verified");
+
+// The earlier Zero Cost policy is frozen historical evidence; this market revision supersedes its commercial/beta scope.
+const market=JSON.parse(readFileSync(new URL("../../product/30-growth/market-policy.json",import.meta.url),"utf8"));
+const c=market.commercial, f=market.features;
+check("market revision reference",b.marketRevision.version===market.version&&[b.marketRevision.reference,b.marketRevision.contract,b.marketRevision.infrastructure].every(p=>existsSync(fileURLToPath(new URL(p,import.meta.url)))));
+check("one monthly subscription",c.plan==="single_monthly"&&c.currency==="BRL"&&c.introCents===599&&c.introPaidMonths===3&&c.regularCents===998&&!c.annualEnabled&&c.annualReviewAfterMonths===12&&!c.permanentFree&&!c.proTier&&!c.trialCloud&&!c.salesEnabled);
+check("local demo no account or backend",c.demo.local&&c.demo.synthetic&&!c.demo.registration&&!c.demo.card&&!c.demo.clerk&&!c.demo.d1);
+check("capacity and legacy rights",c.textQuotaCandidateBytes===2097152&&c.quotaSubjectToHomologation&&c.legacyPreserved&&c.expiredReadExport&&c.retentionPolicy==="pending_owner_definition_no_auto_delete");
+check("beta and bounded sales",market.beta.min===15&&market.beta.max===20&&market.beta.initialPaidCeiling===50&&market.beta.capacityRequired);
+check("zero cost and disabled features",market.infra.recurringBRL===0&&!market.infra.dualWrite&&!market.infra.providerActivation&&!market.infra.automaticUpgrade&&!f.remoteGenerativeAI&&!f.remoteTranslation&&!f.newImageAttachments&&f.legacyImageReadExport);
+check("commercial validation required",["interviews","beta","usability","retention","price","capacity"].every(k=>market.validation[k]===true));
+check("no authority to implement or deploy",!market.release.implementationAuthorized&&!market.release.deployAuthorized&&!market.release.ready&&market.release.pendingGates===22);
+console.log("MARKET_PLANNING_REFERENCE verified ("+checks.length+" total checks)");

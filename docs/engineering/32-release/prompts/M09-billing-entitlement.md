@@ -33,3 +33,6 @@ Consulte [dossiê Google Play](../google-play-readiness.md); validar produto, ba
 
 ## Zero Cost First — 06/12/2026 (prevalece sobre escopo anterior)
 Ler docs/product/30-growth/zero-cost-first.md e zero-cost-policy.json. Reservar capacidade antes de vender; preços 1490/8990 vigentes, hipóteses menores não aprovadas; sem cobrança real. Não iniciar módulo sem autorização.
+
+## Revisão de mercado aprovada — 06/12/2026 11h44 BRT (prevalece sobre escopo comercial anterior)
+Leia docs/product/30-growth/market-positioning.md, market-policy.json e infrastructure-comparison.md. Assinatura mensal única BRL599 x3 mensalidades elegíveis, depois998; sem anual/Free/PRO/trial cloud; validar preço posterior, recorrência, promoção única, cancelamento, reembolso, restore, direitos de exportação, impedir duplicidade e reservar capacidade antes de vender. Até50 clientes após homologação. Retenção pendente, sem descarte. Sandbox/RTDN/custo antes de venda. Não ativar pagamentos.

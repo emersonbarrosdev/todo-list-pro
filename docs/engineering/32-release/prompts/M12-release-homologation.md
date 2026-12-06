@@ -32,3 +32,6 @@ Consulte [dossiê Google Play](../google-play-readiness.md); entregar ficha comp
 
 ## Zero Cost First — 06/12/2026 (prevalece sobre escopo anterior)
 Ler docs/product/30-growth/zero-cost-first.md e zero-cost-policy.json. Comprovar custo/capacidade, stress/quotas, ausência de integração IA/tradução remota e novos anexos, catálogo, privacidade e Google Play; todos os gates obrigatórios. Não iniciar módulo sem autorização.
+
+## Revisão de mercado aprovada — 06/12/2026 11h44 BRT (prevalece sobre escopo comercial anterior)
+Leia docs/product/30-growth/market-positioning.md, market-policy.json e infrastructure-comparison.md. Validar oferta, entitlement e acesso pós-expiração, capacidade/carga, UX, preço, 15–20 beta, até50 pagantes condicionados, políticas Play, zero custos recorrentes não autorizados. Manter 22 gates e aprovação independente. Nenhuma publicação.

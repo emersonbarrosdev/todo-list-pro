@@ -28,3 +28,6 @@ Não executar código da nota, carregar imagem externa automaticamente, apagar l
 
 ## Zero Cost First — 06/12/2026
 Ler docs/product/30-growth/zero-cost-first.md. Manter bloqueio de novos anexos, preservar legacy raw/export e preview seguro; sem KV/R2 ou PoC de imagens.
+
+## Revisão de mercado aprovada — 06/12/2026 11h44 BRT (prevalece sobre escopo comercial anterior)
+Leia docs/product/30-growth/market-positioning.md, market-policy.json e infrastructure-comparison.md. Vínculos de notas/snippets/referências, busca e exportação; sem novos anexos, preservar legado e direitos após expiração, quota candidata 2MiB agregada.

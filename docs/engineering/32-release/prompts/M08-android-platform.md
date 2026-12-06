@@ -32,3 +32,6 @@ Consulte [dossiê Google Play](../google-play-readiness.md); gerar ícones adapt
 
 ## Zero Cost First — 06/12/2026 (prevalece sobre escopo anterior)
 Ler docs/product/30-growth/zero-cost-first.md e zero-cost-policy.json. ML Kit somente local homologado, offline e store assets; sem upload novo de imagens; preservar screenshots promocionais. Não iniciar módulo sem autorização.
+
+## Revisão de mercado aprovada — 06/12/2026 11h44 BRT (prevalece sobre escopo comercial anterior)
+Leia docs/product/30-growth/market-positioning.md, market-policy.json e infrastructure-comparison.md. Continuidade Web/Android com uma conta e entitlement, recuperação offline; assets Google Play preservados; beta 15–20; tradução local quando homologada.

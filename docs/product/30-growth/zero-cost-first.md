@@ -20,3 +20,5 @@ Testar R$9,90/59,90 (equivalente R$4,99/mês), alternativa R$9,90/74,90 (R$6,24)
 
 ## T32 — rastreabilidade
 M01 contratos/auth/capacidade; M02 contabilidade e reserva; M03 sync econômico; M05 templates; M06 bloqueio de anexos e legado; M08 Android, tradução local, assets Play; M09 reserva e checkout condicionado; M10 regras e tradução local; M11 Notti e painel privado; M12 homologar custo, privacidade e loja. T31 22 gates permanecem pendentes, adicionar critérios aos existentes, não liberar nenhum. Sem execução T34/M01, merge, deploy ou integração externa.
+## Revisão posterior aprovada — 06/12/2026 11h44 BRT
+As decisões comerciais e de beta acima são históricas; para planejamento futuro prevalece [market-positioning](market-positioning.md) e [market-policy](market-policy.json), mantendo restrições Zero Cost First. Sem Free/PRO/anual, mensal599x3/998, 2MiB candidato, beta15–20/até50 condicionados. Nenhum serviço ou pagamento ativado.

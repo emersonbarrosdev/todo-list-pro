@@ -29,3 +29,6 @@ Não criar projeto Geral artificial, não restaurar transferências antigas, nã
 
 ## Zero Cost First — 06/12/2026 (prevalece sobre escopo anterior)
 Ler docs/product/30-growth/zero-cost-first.md e zero-cost-policy.json. Templates DEV/QA e regras locais explicáveis; evidência textual e links literais, sem anexos novos. Não iniciar módulo sem autorização.
+
+## Revisão de mercado aprovada — 06/12/2026 11h44 BRT (prevalece sobre escopo comercial anterior)
+Leia docs/product/30-growth/market-positioning.md, market-policy.json e infrastructure-comparison.md. P0 captura, contexto conectado, pesquisa, templates DEV/QA; P1 candidatos relatórios de bug/PR/daily/commit determinísticos. Validar valor e evitar duplicação. Nenhuma integração externa automática.
