@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {readFileSync,mkdtempSync,writeFileSync,rmSync} from 'node:fs';
+import {readFileSync,mkdtempSync,writeFileSync,rmSync,mkdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
@@ -36,6 +36,30 @@ test('real git index/worktree mismatch rejected in isolated repository',()=>{
   git(['init','-q']);writeFileSync(join(dir,'sample.txt'),'baseline\n');git(['add','sample.txt']);
   git(['diff','--exit-code','--quiet','--']);writeFileSync(join(dir,'sample.txt'),'changed\n');
   assert.throws(()=>git(['diff','--exit-code','--quiet','--']));git(['add','sample.txt']);git(['diff','--exit-code','--quiet','--']);
+ }finally{rmSync(dir,{recursive:true,force:true})}
+});
+// Actual CLI regressions, not only pure model tests. Isolate Git checkout/index in temporary directory.
+test('identity CLI distinguishes future runtime changes from frozen evidence',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'nottiva-identity-'));
+ const source=new URL('../',import.meta.url);
+ try{
+  const run=(args,options={})=>execFileSync('git',args,{cwd:dir,stdio:['ignore','pipe','pipe'],...options});
+  const names=execFileSync('git',['ls-files','-z'],{cwd:source}).toString('utf8').split('\0').filter(Boolean);
+  for(const name of names){const dest=join(dir,name);mkdirSync(join(dest,'..'),{recursive:true});writeFileSync(dest,execFileSync('git',['show',':'+name],{cwd:source,maxBuffer:32*1024*1024}));}
+  run(['init','-q']);run(['config','core.autocrlf','false']);run(['add','.']);run(['-c','user.name=Identity test','-c','user.email=identity@example.invalid','commit','-qm','fixture']);
+  const cli=freeze=>execFileSync(process.execPath,['scripts/quality-technical-identity.mjs',...(freeze?['--freeze-t33']:[])],{cwd:dir,stdio:['ignore','pipe','pipe']});
+  cli(false);
+  // Freeze is expected only on the identity PR. Future module runs need not pass old freeze.
+  const isT33=b.modules.slice(1).every(m=>m.status==='planned');
+  if(isT33)cli(true);
+  const path='worker/index.ts',original=readFileSync(join(dir,path));
+  writeFileSync(join(dir,path),Buffer.concat([original,Buffer.from('\n// future legitimate runtime edit\n')]));
+  assert.throws(()=>cli(false)); // unstaged edit
+  run(['add',path]);cli(false);
+  if(isT33)assert.throws(()=>cli(true),e=>String(e.stderr).includes('Protected blob changed'));
+  writeFileSync(join(dir,path),Buffer.concat([original,Buffer.from('\n// TODO PRO\n')]));run(['add',path]);
+  assert.throws(()=>cli(false),e=>String(e.stderr).includes('Unexpected legacy references'));
+  writeFileSync(join(dir,path),original);run(['add',path]);cli(false);
  }finally{rmSync(dir,{recursive:true,force:true})}
 });
 console.log('IDENTITY_REGRESSION '+JSON.stringify({passed:count,isolated:true}));

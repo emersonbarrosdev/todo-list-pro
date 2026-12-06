@@ -11,12 +11,25 @@ assert.ok(args.length===0||(args.length===1&&args[0]==='--freeze-t33'),'Unknown 
 const freeze=args.includes('--freeze-t33');
 // Reject unstaged tracked changes, including config used by the path resolver.
 git(['diff','--exit-code','--quiet','--']);
-const bytes=path=>git(['show',':'+path]);
-const read=path=>JSON.parse(bytes(path));
-const baseline=read('docs/engineering/33-technical-identity/baseline.json');
 const index=new Map(git(['ls-files','-s','-z']).toString('utf8').split('\0').filter(Boolean).map(line=>{
  const m=/^(\d+) ([0-9a-f]+) 0\t([\s\S]+)$/.exec(line);assert.ok(m,'Unexpected index entry');return [m[3],m[2]];
 }));
+// Read immutable indexed blob IDs once; exact bytes independent of checkout EOL.
+const ids=[...new Set(index.values())];
+const packed=execFileSync('git',['cat-file','--batch'],{input:ids.join('\n')+'\n',maxBuffer:128*1024*1024});
+const blobs=new Map();let offset=0;
+for(const id of ids){
+ const end=packed.indexOf(10,offset);assert.ok(end>=offset,'Missing Git blob header');
+ const fields=packed.subarray(offset,end).toString('ascii').split(' ');
+ assert.equal(fields[0],id);assert.equal(fields[1],'blob');
+ const size=Number(fields[2]);assert.ok(Number.isSafeInteger(size)&&size>=0);
+ const start=end+1;assert.equal(packed[start+size],10,'Invalid blob delimiter');
+ blobs.set(id,packed.subarray(start,start+size));offset=start+size+1;
+}
+assert.equal(offset,packed.length);
+const bytes=path=>{const b=blobs.get(index.get(path));assert.ok(b,'Missing tracked file '+path);return b};
+const read=path=>JSON.parse(bytes(path));
+const baseline=read('docs/engineering/33-technical-identity/baseline.json');
 const protectedBlobs=baseline.protectedBlobs.filter(x=>freeze||permanentBlob(x.path));
 for(const item of protectedBlobs)assert.equal(index.get(item.path),item.sha,'Protected blob changed: '+item.path);
 const restoredBlob=(path,from,to,expected,count)=>{

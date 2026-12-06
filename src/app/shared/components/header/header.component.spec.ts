@@ -41,6 +41,10 @@ describe('HeaderComponent', () => {
     expect(compiled.querySelector('a[href="/settings"]')).toBeNull();
   });
 
+  it('should use Nottiva initials when no user identity exists', () => {
+    expect(component.userInitials()).toBe('NT');
+  });
+
   it('should render user identity with avatar initials and short name', async () => {
     await authService.signIn('synthetic.user@example.invalid');
     await authService.verifyCode('123456');
