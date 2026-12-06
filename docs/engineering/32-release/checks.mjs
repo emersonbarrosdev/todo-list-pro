@@ -53,7 +53,32 @@ const validateBotan=(v)=>{const a=v.indicativeAllocation;return v.version==="1.0
 const expectedBotanPaths={policy:"../../standards/BOTAN_STUDIO_INFRASTRUCTURE_POLICY.md",reference:"../../standards/botan-infrastructure-reference.json",inventory:"../../standards/nottiva-infrastructure-inventory.md"};
 check("Botan policy references",Object.entries(expectedBotanPaths).every(([k,p])=>b.infrastructureRevision[k]===p&&existsSync(fileURLToPath(new URL(p,import.meta.url))))&&b.infrastructureRevision.version===botan.version&&b.infrastructureRevision.implementationAuthorized===false&&b.modules.every(m=>typeof m.infrastructurePolicy==="string"&&m.infrastructurePolicy.trim().length>0)&&z.sharedInfrastructure.policy==="docs/standards/BOTAN_STUDIO_INFRASTRUCTURE_POLICY.md"&&z.sharedInfrastructure.reference==="docs/standards/botan-infrastructure-reference.json"&&botan.source===z.sharedInfrastructure.policy&&botan.status==="approved_planning_only"&&z.sharedInfrastructure.workerRequestsDayScope==="account_shared"&&z.capacity.workerRequestsDay===botan.accountRequestsPerDay&&z.sharedInfrastructure.nottivaIndicativeRequestsDay===botan.indicativeAllocation.nottiva&&z.sharedInfrastructure.usageObserved===null);
 check("Botan shared account policy",validateBotan(botan));
-for(const p of ["../../../AGENTS.md","strategy-authority.md","../../product/30-growth/zero-cost-first.md","../../design/29-onboarding/architecture-review.md","../../engineering/09-data-architecture/README.md","roadmap-index.md","launch-checklist.md"]){check("Botan mandatory policy reference: "+p,readFileSync(new URL(p,import.meta.url),"utf8").includes("BOTAN_STUDIO_INFRASTRUCTURE_POLICY.md"));}
+for(const p of ["../../../AGENTS.md","strategy-authority.md","../../product/30-growth/zero-cost-first.md","../../design/29-onboarding/architecture-review.md","../../engineering/09-data-architecture/README.md","roadmap-index.md","launch-checklist.md","backlog.md","../../product/30-growth/infrastructure-comparison.md"]){check("Botan mandatory policy reference: "+p,readFileSync(new URL(p,import.meta.url),"utf8").includes("BOTAN_STUDIO_INFRASTRUCTURE_POLICY.md"));}
 const botanMutations=[v=>v.indicativeAllocation.nottiva=100000,v=>v.indicativeAllocation.reserve=0,v=>v.accountRequestsPerDay=200000,v=>v.providerGuaranteed=true,v=>v.hardBlockFromEstimate=true,v=>v.accountAndProductThresholds=[90],v=>v.existingAdmissionThresholds=[95],v=>v.usageObserved=0,v=>v.unknownCapacityBlocksGrowth=false,v=>v.includeOtherWorkers=false,v=>v.includeTestsBotsAutomation=false,v=>v.isolatedProducts=false,...["sharedCredentials","sharedUserData","paidActivation","automaticUpgrade","newAccountsToBypass","loadTestProduction","monitoringActivated","releaseReady","implementationAuthorized"].map(k=>v=>v[k]=true),v=>v.releaseGatesPending=21];
 for(const [i,mutate] of botanMutations.entries()){const v=structuredClone(botan);mutate(v);check("Botan negative "+i,!validateBotan(v));}
 console.log("BOTAN_INFRASTRUCTURE_REFERENCE "+botanMutations.length+" negative regressions passed");
+
+const activePaths=["../../../README.md","backlog.md","google-play-readiness.md","../../product/30-growth/zero-cost-first.md","../../product/30-growth/market-positioning.md","../../product/06-financial-feasibility-and-infrastructure.md","../../design/29-onboarding/README.md","../27-billing/README.md","../31-quality/README.md","README.md"];
+const activeDocs=Object.fromEntries(activePaths.map(p=>[p,readFileSync(new URL(p,import.meta.url),"utf8").replace(/\r\n/g,"\n")]));
+const validateActiveDocs=d=>{
+ const readme=d[activePaths[0]];
+ if(!readme.includes("git clone https://github.com/emersonbarrosdev/nottiva.git\ncd nottiva\n")||readme.includes("cd todo-list-pro")||/Recursos externos continuam .*todo-list-pro/.test(readme))throw Error("canonical setup");
+ for(const p of activePaths.slice(1)){
+  if(/599\s*x\s*3\s*\/\s*998/i.test(d[p]))throw Error("ambiguous price: "+p);
+ }
+ for(const p of ["backlog.md","google-play-readiness.md"])if(/assistente PRO|benefício PRO|se PRO disponível|Nottiva PRO assinatura/.test(d[p]))throw Error("obsolete offer: "+p);
+};
+validateActiveDocs(activeDocs);
+const docMutations=[
+ [activePaths[0],s=>s.replace("cd nottiva","cd todo-list-pro"),"canonical setup"],
+ [activePaths[0],s=>s+"\nRecursos externos continuam todo-list-pro","canonical setup"],
+ ["backlog.md",s=>s+"\nTradução e assistente PRO","obsolete offer: backlog.md"],
+ ["google-play-readiness.md",s=>s+"\n- [ ] Nottiva PRO assinatura","obsolete offer: google-play-readiness.md"],
+ ...activePaths.slice(3).map(p=>[p,s=>s+"\n599x3/998","ambiguous price: "+p])
+];
+for(const [p,mutate,expected] of docMutations){
+ const candidate={...activeDocs,[p]:mutate(activeDocs[p])};
+ let error;try{validateActiveDocs(candidate)}catch(e){error=e.message}
+ check("document negative: "+p,error===expected);
+}
+console.log("ACTIVE_DOCUMENT_NEGATIVE_REGRESSIONS "+docMutations.length+" passed");
