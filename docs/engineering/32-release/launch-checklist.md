@@ -15,3 +15,6 @@
 - [ ] 10–20 usuários validação T02 (2 rodadas), medir compreensão preço/tarefa+nota e retenção, sem loss; beta gradual, nenhum ad in-app, orgânico; capacidade e suporte em operação; no paid campaign antes 1000 real + demais gates + owner budget.
 - [ ] PR final main com evidence manifest T31 22 gates passed com revisão independente; autorização explícita do proprietário para merge e depois publicação/monetização; release notes, tag/commit/hash e rollback; staged release quando suportado, monitor crashes/ANR/feedback/refunds/capacity; pause/rollback se regressão.
 Fontes Google: https://support.google.com/googleplay/android-developer/answer/14151465?hl=pt-br ; https://support.google.com/googleplay/android-developer/answer/10787469 ; https://support.google.com/googleplay/android-developer/answer/13327111 ; https://support.google.com/googleplay/android-developer/answer/9214102 ; https://support.google.com/googleplay/android-developer/answer/9859152 . Data Safety depende de implementação real, não preencher por suposição. Não autoriza publicação.
+
+## Complemento obrigatório de planejamento Google Play (05/12/2026)
+Consulte [dossiê Google Play](google-play-readiness.md); conferir todos os entregáveis na homologação, sem marcar gates automaticamente.
