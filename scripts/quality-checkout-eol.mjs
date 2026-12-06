@@ -16,13 +16,19 @@ try {
   mkdirSync(checkout);
   const prefix = checkout.replaceAll('\\', '/') + '/';
   git(['-c', 'core.autocrlf=true', 'checkout-index', '--prefix=' + prefix, '--stdin', '-z'], { input: paths });
+  let originalCrlf = 0;
   for (const file of files) {
     const attrs = git(['check-attr', '-z', 'text', 'eol', '--', file]).toString('utf8').split('\0');
-    assert.deepEqual(attrs.slice(0, 6), [file, 'text', 'set', file, 'eol', 'lf']);
     const blob = git(['show', ':' + file]);
+    const hasCrlf = blob.includes(Buffer.from('\r\n'));
+    if (hasCrlf) originalCrlf++;
+    assert.deepEqual(attrs.slice(0, 6), hasCrlf
+      ? [file, 'text', 'unset', file, 'eol', 'unspecified']
+      : [file, 'text', 'set', file, 'eol', 'lf'], 'Attributes do not preserve original line endings: ' + file);
     assert.deepEqual(readFileSync(join(checkout, file)), blob, 'Checkout bytes changed: ' + file);
     assert.deepEqual(readFileSync(resolve(root, file)), blob, 'Working tree bytes changed: ' + file);
   }
+  git(['-c', 'core.autocrlf=true', 'diff', '--exit-code', '--', 'third-party/']);
   // A separate synthetic index proves autocrlf=true really converts unprotected text.
   const fixture = join(temp, 'control');
   mkdirSync(fixture);
@@ -33,7 +39,7 @@ try {
   mkdirSync(controlOut);
   git(['-c', 'core.autocrlf=true', 'checkout-index', '--prefix=' + controlOut.replaceAll('\\', '/') + '/', '--', 'control.txt'], { cwd: fixture });
   assert.equal(readFileSync(join(controlOut, 'control.txt'), 'utf8'), 'first\r\nsecond\r\n');
-  console.log('CHECKOUT_EOL_VERIFIED ' + JSON.stringify({ platform: process.platform, files: files.length, autocrlf: true, byteMismatches: 0, crlfControl: true }));
+  console.log('CHECKOUT_EOL_VERIFIED ' + JSON.stringify({ platform: process.platform, files: files.length, autocrlf: true, byteMismatches: 0, originalCrlf, cleanDiff: true, crlfControl: true }));
 } finally {
   rmSync(temp, { recursive: true, force: true, maxRetries: 3 });
 }

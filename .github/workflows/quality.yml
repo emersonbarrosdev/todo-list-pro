@@ -49,6 +49,7 @@ jobs:
       - run: npm run quality:prepare-web-notices
       - run: npm run quality:licenses
       - run: node scripts/quality-notice-regression.mjs
+      - run: git -c core.autocrlf=true diff --exit-code -- third-party/
       - run: mkdir -p tmp/quality
       - run: npm sbom --sbom-format=cyclonedx --package-lock-only > tmp/quality/nottiva-sbom.json
       - run: node scripts/quality-web-sbom.mjs tmp/quality/nottiva-sbom.json tmp/quality/nottiva-web-embedded-sbom.json
@@ -105,7 +106,7 @@ jobs:
       - run: npm run quality:prepare-web-notices
       - run: npm run quality:licenses
       - run: node scripts/quality-notice-regression.mjs
-      - run: git diff --exit-code -- third-party/
+      - run: git -c core.autocrlf=true diff --exit-code -- third-party/
   release:
     name: release-readiness
     if: github.event_name == 'pull_request' && github.base_ref == 'main'

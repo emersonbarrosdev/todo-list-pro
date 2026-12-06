@@ -27,3 +27,8 @@ Melhorias opcionais futuras: remover @clerk/backend se comprovadamente não util
 ## Validação
 
 CI do novo SHA precisa ser conferida. Nenhum resultado futuro presumido. Rollback por revert dos commits desta etapa; não há alterações em produto, dependências, D1 ou Clerk. Homologação com ressalvas depende de validação e decisão explícita do proprietário.
+
+
+## Ajuste após primeira CI real da T33.8
+
+CI 47591517177, código 01a1a54: Linux reference, runtime e E2E aprovados; Windows comprovou checkout dos 68 arquivos com autocrlf=true, zero divergências de bytes, controle CRLF, Python via py -3, quatro suítes Python, npm ci, build real, aviso público com o SHA original e 12/12 negativos. O último git diff falhou no Windows para dois blobs upstream originalmente CRLF (210b19e5... e a7d00bfd... em upstream-notices). A regra text eol=lf abrangente tentava normalizar esses dois originais na comparação/staging, embora o checkout e validadores de hash tivessem passado. Não alterar seus bytes ou recalcular referências: exceções específicas -text !eol preservam os originais, mantendo eol=lf para os demais. Verificador agora deriva a expectativa de atributos dos bytes do blob e exige diff limpo com autocrlf=true, antes e depois dos negativos em ambos sistemas. Controle local em Git sintético confirmou checkout LF/CRLF e diff limpo com as exceções; CI real do novo SHA obrigatória. Nenhuma alteração aos blobs de terceiros. Workers Builds externo voltou a falhar, sem alteração da configuração externa, conforme ressalva pré-existente.
