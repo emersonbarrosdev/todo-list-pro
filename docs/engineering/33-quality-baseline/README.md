@@ -1,4 +1,6 @@
-# Tarefa 33 / M00 — execução parcial
+# Tarefa 33 / M00 — homologada com ressalvas e integrada
+
+**Estado vigente:** M00 homologado pelo proprietário no SHA `68b8c98`, CI `47591760676`, e integrado exclusivamente na evolução via PR #1 (`b4ac2f1`). Ver [registro de homologação e integração](owner-approval.md). A CI pós-integração ainda requer conferência. Nenhum gate de publicação liberado e T34 não autorizada. O conteúdo abaixo é histórico.
 Data: 04/12/2026. Base da evolução 9c978280d8680730a3110d2e1d56aec521d7c024; main 2ccfd2e84a7ce0d7892a371fddce598ae001f5fd; sem PR aberto na consulta inicial. Branch feat/nottiva-m00-quality-baseline. Nenhum deploy, merge, alteração D1/Clerk ou gasto.
 ## Evidência inicial
 CI push 47370388501: reference-models sucesso; runtime npm ci, build Angular Node real e Vitest sucesso; npm audit high falha (exit 1), 7 high e 1 low; release-readiness não executado (push). https://github.com/emersonbarrosdev/todo-list-pro/actions/runs/47370388501 . Baseline anterior T32: 62 testes em 14 arquivos; bundle inicial 1,89 MB / 585,05 kB transferência estimada; não é CWV.

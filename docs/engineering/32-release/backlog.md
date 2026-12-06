@@ -1,5 +1,7 @@
 # Backlog mestre — ordem de execução
-13 módulos com dependências conservadoras. Status inicial planned, não tarefas já feitas. P0 primeiro; M04–M07 após integridade; Android e billing antes lançamento; M10/M11 podem ser desenvolvidos em ramos paralelos só após dependências e coordenação de contratos. M12 exige todos. Módulo não substitui tarefas originais nem estimativa de prazo. Não abrir 13 branches vazias; abrir uma quando pré-condições satisfeitas.
+13 módulos com dependências conservadoras. Status inicial planned, exceto atualizações explícitas de execução abaixo.
+
+**M00:** homologado tecnicamente com ressalvas e integrado à evolução pelo PR #1 (`b4ac2f1`); [registro](../33-quality-baseline/owner-approval.md). CI pós-integração a conferir. M01–M12 permanecem planejados, T34/M01 não autorizada. P0 primeiro; M04–M07 após integridade; Android e billing antes lançamento; M10/M11 podem ser desenvolvidos em ramos paralelos só após dependências e coordenação de contratos. M12 exige todos. Módulo não substitui tarefas originais nem estimativa de prazo. Não abrir 13 branches vazias; abrir uma quando pré-condições satisfeitas.
 | ID | Prioridade | Módulo | Depende | Prompt |
 |---|---|---|---|---|
 | M00 | P0 | Estabilizar toolchain e CI antes de mudar produto. | — | [Executar](prompts/M00-quality-baseline.md) |
