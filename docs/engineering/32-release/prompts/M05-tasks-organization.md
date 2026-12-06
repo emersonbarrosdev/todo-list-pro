@@ -1,6 +1,6 @@
 # M05 — Tarefas e organização completas, lista e Kanban.
 
-Você é um agente de desenvolvimento da Nottiva. Trabalhe no repositório emersonbarrosdev/todo-list-pro. Leia AGENTS.md, FREE_TIER.md, docs/engineering/32-release/README.md, docs/engineering/32-release/backlog.md, docs/product/30-growth/commercial-policy.md, packages/domain/commercial-policy.mjs e docs/engineering/31-quality/release-status.json. Verifique git status, branch, HEAD e CI reais; leia fontes específicas completas, código e testes existentes. As docs T01–T31 são especificações e modelos, não prova de implementação. T30/T31 são autoridade comercial e T32 hierarquia do preço. Se conflito técnico/candidato não aprovado, documente e proponha decisão sem improvisar; bloqueie somente ação de risco, preserve progresso seguro. Não sobrescreva trabalho alheio.
+Você é um agente de desenvolvimento da Nottiva. Trabalhe em emersonbarrosdev/nottiva. Leia AGENTS.md, docs/engineering/32-release/strategy-authority.md, docs/product/30-growth/market-policy.json, docs/design/29-onboarding/product-experience.md e docs/design/29-onboarding/architecture-review.md. Contratos comerciais anteriores são históricos. Leia FREE_TIER.md, backlog, gates, fontes, código e testes reais. Nenhuma execução sem autorização específica.
 
 ## Pré-condições e branch
 Dependências: M03, M04. Confira PRs/CI/evidências, não assuma concluídas. Crie branch `feat/nottiva-m05-tasks-organization` a partir do HEAD revisado de `feat/product-evolution-v2` somente após validar dependências. Não faça merge main nem merge do módulo sem revisão e autorização aplicável. Sem force push. Se ambiente sem acesso, registre comandos e blocker; não simule sucesso.
@@ -13,13 +13,13 @@ Dependências: M03, M04. Confira PRs/CI/evidências, não assuma concluídas. Cr
 - ../../design/19-lifecycle/README.md
 
 ## Escopo
-Projetos opcionais, uma pasta nível, pins/favoritos, lista e Kanban PRO, drag/Avançar/Mover, blocked separado com motivo, prioridades, tags/checklists, QA profissional, pesquisa local/indexada por resumo e filtros; arquivadas/lixeira/restauração, sem perder tarefas ao excluir pasta/projeto, ações lote com preview; limites 25/2000,2/50 etc via política.
+Projetos opcionais, uma pasta nível, pins/favoritos, lista e Kanban, drag/Avançar/Mover, blocked separado com motivo, prioridades, tags/checklists, QA profissional, pesquisa local/indexada por resumo e filtros; arquivadas/lixeira/restauração, sem perder tarefas ao excluir pasta/projeto, ações lote com preview; limites quantitativos pendentes e quota candidata vigente.
 
 ## Aceitação
-Testar última vaga concorrente, no-growth downgrade, move/reorder com filtros e teclado, relação owner, delete/restore e tarefas sem projeto; local durable save, no legacy attachment upload, busca sem request por tecla, P1 A09/A10/A12/A19 tratados nos módulos responsáveis.
+Testar última vaga concorrente, no-growth após expiração, move/reorder com filtros e teclado, relação owner, delete/restore e tarefas sem projeto; local durable save, no legacy attachment upload, busca sem request por tecla, P1 A09/A10/A12/A19 tratados nos módulos responsáveis.
 
 ## Proibições
-Não criar projeto Geral artificial, não restaurar transferências antigas, não bloquear estados básicos no Free.
+Não criar projeto Geral artificial, não restaurar transferências antigas, preservar leitura/exportação após expiração.
 
 ## Execução e entrega
 1. Inventário do código atual, plano curto, riscos, arquivos/contratos/ADRs afetados e baseline real.

@@ -1,6 +1,6 @@
 {
   "version": "2026-12-06-zero-cost-first",
-  "status": "approved_planning_only",
+  "status": "partially_superseded_historical_commercial_and_beta",
   "commercial": {
     "currency": "BRL",
     "monthlyCents": 1490,
@@ -58,5 +58,13 @@
     "pendingGates": 22,
     "implementationAuthorized": false,
     "deployAuthorized": false
+  },
+  "supersededBy": {
+    "version": "2026-12-06-market-v1",
+    "scopes": [
+      "commercial",
+      "beta",
+      "features.localProductivity"
+    ]
   }
 }

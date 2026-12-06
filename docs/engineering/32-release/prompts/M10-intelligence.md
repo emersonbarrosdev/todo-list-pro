@@ -1,6 +1,6 @@
-# M10 — Tradução e assistente PRO com privacidade e custo controlado.
+# M10 — Tradução local e produtividade determinística com privacidade e custo controlado.
 
-Você é um agente de desenvolvimento da Nottiva. Trabalhe no repositório emersonbarrosdev/todo-list-pro. Leia AGENTS.md, FREE_TIER.md, docs/engineering/32-release/README.md, docs/engineering/32-release/backlog.md, docs/product/30-growth/commercial-policy.md, packages/domain/commercial-policy.mjs e docs/engineering/31-quality/release-status.json. Verifique git status, branch, HEAD e CI reais; leia fontes específicas completas, código e testes existentes. As docs T01–T31 são especificações e modelos, não prova de implementação. T30/T31 são autoridade comercial e T32 hierarquia do preço. Se conflito técnico/candidato não aprovado, documente e proponha decisão sem improvisar; bloqueie somente ação de risco, preserve progresso seguro. Não sobrescreva trabalho alheio.
+Você é um agente de desenvolvimento da Nottiva. Trabalhe em emersonbarrosdev/nottiva. Leia AGENTS.md, docs/engineering/32-release/strategy-authority.md, docs/product/30-growth/market-policy.json, docs/design/29-onboarding/product-experience.md e docs/design/29-onboarding/architecture-review.md. Contratos comerciais anteriores são históricos. Leia FREE_TIER.md, backlog, gates, fontes, código e testes reais. Nenhuma execução sem autorização específica.
 
 ## Pré-condições e branch
 Dependências: M06, M08, M09. Confira PRs/CI/evidências, não assuma concluídas. Crie branch `feat/nottiva-m10-intelligence` a partir do HEAD revisado de `feat/product-evolution-v2` somente após validar dependências. Não faça merge main nem merge do módulo sem revisão e autorização aplicável. Sem force push. Se ambiente sem acesso, registre comandos e blocker; não simule sucesso.
@@ -12,7 +12,7 @@ Dependências: M06, M08, M09. Confira PRs/CI/evidências, não assuma concluída
 - ../../product/06-financial-feasibility-and-infrastructure.md
 
 ## Escopo
-Local ML Kit/Translator API capability detection, preview/selection and preserve code; deterministic local rules, SQL owner-scoped retrieval, structured suggestions no destructive tools; remote providers default off pending license/privacy/quota/cost homologation, atomic reservation, no paid fallback; apply draft explicit save.
+Local ML Kit/Translator API capability detection, preview/selection and preserve code; deterministic local rules, SQL owner-scoped retrieval, structured suggestions no destructive tools; no remote provider or inference integration; apply draft explicit save.
 
 ## Aceitação
 Test quality PT/EN/ES, unavailable/denied/offline, malformed/hostile input, prompt injection, cross-account, no external before confirmation, budget race and overspend prevented, preserve original. No public promises before gates.
@@ -27,10 +27,10 @@ Não enviar conteúdo real para Gemini Free ou provedor incompatível, embedding
 4. Revisão independente de diff, regressões, segurança/custo/a11y, teste crítico negativo e rollback. Atualizar README/ADRs/OpenAPI/evidências e status do gate só com prova real e review. Commits atômicos, branch + SHA + comandos + resultados + arquivos + bloqueadores + decisões. Propor PR para evolução, aguardar revisão explícita. Nenhum merge main, publicação, cobrança, serviço pago, segredo ou dado real.
 
 ## Zero Cost First — 06/12/2026 (prevalece sobre escopo anterior)
-Ler docs/product/30-growth/zero-cost-first.md e zero-cost-policy.json. IA generativa remota integralmente adiada; não implementar provider, reservas remotas, LLM/RAG, fallback ou API. Somente tradução local compatível, regras e templates PRO, draft explícito; sem rede para inferência. Não iniciar módulo sem autorização.
+Ler docs/product/30-growth/zero-cost-first.md e zero-cost-policy.json. IA generativa remota integralmente adiada; não implementar provider, reservas remotas, LLM/RAG, fallback ou API. Somente tradução local compatível, regras e templates locais, draft explícito; sem rede para inferência. Não iniciar módulo sem autorização.
 
 ## Revisão de mercado aprovada — 06/12/2026 11h44 BRT (prevalece sobre escopo comercial anterior)
-Leia docs/product/30-growth/market-positioning.md, market-policy.json e infrastructure-comparison.md. Regras locais e tradução local homologada, disponíveis ao assinante, sem tier PRO nem IA/tradução remota; preservar conteúdo e custos.
+Leia docs/product/30-growth/market-positioning.md, market-policy.json e infrastructure-comparison.md. Regras locais e tradução local homologada, disponíveis ao assinante, sem divisão de planos nem IA/tradução remota; preservar conteúdo e custos.
 
 ## Diretrizes permanentes de produto e experiência — 06/12/2026
 Leitura obrigatória: docs/design/29-onboarding/product-experience.md, experience-policy.json, architecture-review.md e agent-experience-guide.md. Notti e orientações determinísticas, ajuda no contexto, nenhum LLM remoto. Sem execução nesta revisão.

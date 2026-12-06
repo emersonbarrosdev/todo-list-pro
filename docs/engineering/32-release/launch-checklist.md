@@ -1,4 +1,6 @@
 # Checklist de lançamento (nenhum gate fechado automaticamente)
+
+> Planejamento vigente: consultar docs/engineering/32-release/strategy-authority.md. Especificações comerciais anteriores são históricas; não implementar divisão de planos ou preços antigos. Nenhuma autorização de publicação.
 ## G0 — Identidade e contas
 - [ ] Busca marca/parecer e domínio, handle, logo aprovado; contato público, conta Google 2FA; confirmar tipo Play/contabilidade/endereço público; taxa US$25 só owner.
 - [ ] Conta developer verificada, appId e version/signing protegidos; perfil pagamentos e merchant conforme regras, sem segredo em repo.
@@ -20,4 +22,4 @@ Fontes Google: https://support.google.com/googleplay/android-developer/answer/14
 Consulte [dossiê Google Play](google-play-readiness.md); conferir todos os entregáveis na homologação, sem marcar gates automaticamente.
 
 ## Mercado — critérios propostos após aprovação 06/12/2026
-Ver ../../product/30-growth/market-positioning.md. Comprovar demo local sem Clerk/D1, preço599x3/998 e ausência de anual/Free/PRO, recuperação e exportação pós-expiração, política de retenção aprovada, quota2MiB e reserva, beta15–20 e até50 clientes condicionados, entrevistas e capacidade. Nenhum gate liberado.
+Ver ../../product/30-growth/market-positioning.md. Comprovar demo local sem Clerk/D1, preçoR$ 5,99 nas três primeiras mensalidades, depois R$ 9,98 e ausência de anual/Free/PRO, recuperação e exportação pós-expiração, política de retenção aprovada, quota2MiB e reserva, beta15–20 e até50 clientes condicionados, entrevistas e capacidade. Nenhum gate liberado.

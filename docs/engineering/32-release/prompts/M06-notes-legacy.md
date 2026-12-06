@@ -1,6 +1,6 @@
 # M06 — Biblioteca, editor e vínculos independentes com legado preservado.
 
-Você é um agente de desenvolvimento da Nottiva. Trabalhe no repositório emersonbarrosdev/todo-list-pro. Leia AGENTS.md, FREE_TIER.md, docs/engineering/32-release/README.md, docs/engineering/32-release/backlog.md, docs/product/30-growth/commercial-policy.md, packages/domain/commercial-policy.mjs e docs/engineering/31-quality/release-status.json. Verifique git status, branch, HEAD e CI reais; leia fontes específicas completas, código e testes existentes. As docs T01–T31 são especificações e modelos, não prova de implementação. T30/T31 são autoridade comercial e T32 hierarquia do preço. Se conflito técnico/candidato não aprovado, documente e proponha decisão sem improvisar; bloqueie somente ação de risco, preserve progresso seguro. Não sobrescreva trabalho alheio.
+Você é um agente de desenvolvimento da Nottiva. Trabalhe em emersonbarrosdev/nottiva. Leia AGENTS.md, docs/engineering/32-release/strategy-authority.md, docs/product/30-growth/market-policy.json, docs/design/29-onboarding/product-experience.md e docs/design/29-onboarding/architecture-review.md. Contratos comerciais anteriores são históricos. Leia FREE_TIER.md, backlog, gates, fontes, código e testes reais. Nenhuma execução sem autorização específica.
 
 ## Pré-condições e branch
 Dependências: M03, M05. Confira PRs/CI/evidências, não assuma concluídas. Crie branch `feat/nottiva-m06-notes-legacy` a partir do HEAD revisado de `feat/product-evolution-v2` somente após validar dependências. Não faça merge main nem merge do módulo sem revisão e autorização aplicável. Sem force push. Se ambiente sem acesso, registre comandos e blocker; não simule sucesso.
@@ -12,10 +12,10 @@ Dependências: M03, M05. Confira PRs/CI/evidências, não assuma concluídas. Cr
 - ../09-data-architecture/README.md
 
 ## Escopo
-PoC CodeMirror6 e ProseMirror, validar licenças/compatibilidade; texto/código/rich codec seguro, linha/bytes UTF8, history PRO5/30d, export TXT/MD/JSON; COW por conta, cópia independente, nota exclusiva tarefa, detach preserva; editor lado a lado/abas/fullscreen Android; legado lazy raw export, nenhum upload/colagem/arraste binário, URLs como texto.
+PoC CodeMirror6 e ProseMirror, validar licenças/compatibilidade; texto/código/rich codec seguro, linha/bytes UTF8, histórico limitado conforme política a aprovar, export TXT/MD/JSON; COW por conta, cópia independente, nota exclusiva tarefa, detach preserva; editor lado a lado/abas/fullscreen Android; legado lazy raw export, nenhum upload/colagem/arraste binário, URLs como texto.
 
 ## Aceitação
-3 notas Free/1000 PRO incl instâncias, no truncamento, quota race, edição de cópia não propaga, exclusão/restore T19/T21, XSS e URLs não executadas, export roundtrip, rascunhos e histórico. P1 A09/A13 evidência; backup raw antes qualquer migração.
+limites de notas a homologar, incluindo instâncias, no truncamento, quota race, edição de cópia não propaga, exclusão/restore T19/T21, XSS e URLs não executadas, export roundtrip, rascunhos e histórico. P1 A09/A13 evidência; backup raw antes qualquer migração.
 
 ## Proibições
 Não executar código da nota, carregar imagem externa automaticamente, apagar legado ou sincronizar rascunhos.

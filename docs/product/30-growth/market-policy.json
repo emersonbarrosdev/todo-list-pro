@@ -3,7 +3,8 @@
   "status": "owner_approved_planning_only",
   "supersedesPlanning": [
     "2026-12-06-zero-cost-first:commercial",
-    "2026-12-06-zero-cost-first:beta"
+    "2026-12-06-zero-cost-first:beta",
+    "2026-12-06-zero-cost-first:features.localProductivity"
   ],
   "positioning": "personal_technology_workspace",
   "audience": [

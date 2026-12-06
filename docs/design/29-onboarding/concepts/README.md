@@ -1,2 +1,2 @@
-# Estudos Nottiva Originals
-Duas pranchas vetoriais autorais criadas nesta revisão (captura, conexão, conclusão), sem dependências, sem referência externa e sem alteração de marca v1. Papel em movimento (A) e Trama de contexto (B); não homologadas, não usadas no runtime. Escolha do proprietário e revisão de legibilidade/contraste/proveniência pendentes. Não são biblioteca completa nem assets finais. Fontes SVG editáveis.
+# Nottiva Originals — estudos revisados
+Pranchas claro/escuro e seis ícones individuais 24×24 com currentColor. Manifesto registra proveniência e status. Contraste calculado para traços essenciais sobre cartões; ícones individuais dependem do token de contexto. Sem sobreposição de cores de baixo contraste. Conceitos não usados no runtime; avaliação visual independente, legibilidade e escolha do proprietário continuam necessárias no M04.

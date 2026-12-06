@@ -1,4 +1,6 @@
 # Dossiê Google Play — requisitos e entregáveis pendentes
+
+> Planejamento vigente: consultar docs/engineering/32-release/strategy-authority.md. Especificações comerciais anteriores são históricas; não implementar divisão de planos ou preços antigos. Nenhuma autorização de publicação.
 Revisão documental 05/12/2026 BRT. Complemento T26/T27/T31/T32 solicitado pelo proprietário antes da auditoria T33.9.4. Não altera arquitetura, preço, roadmap, gates, dependências ou configurações externas. Tudo abaixo é preparação futura; nenhuma conta, APK/AAB, assinatura, material final de loja, compra, upload ou publicação foi realizada. Verificar políticas novamente na release.
 
 ## M08 — aplicativo Android e artefatos
@@ -40,7 +42,7 @@ M08: android-real, accessibility-manual, performance-device, sca-licenses. M09: 
 Sem IA generativa remota, fallback de tradução remota ou novos anexos de usuários. Não anunciar esses recursos na ficha. Declarar dados reais inclusive legado e SDKs conforme implementação; preservar ícone/splash/capturas reais promocionais. Preços vigentes mantidos; hipóteses comerciais não aprovadas. Ver [revisão](../../product/30-growth/zero-cost-first.md).
 
 ## Mercado — revisão aprovada 06/12/2026
-Planejamento futuro: mensal único 599x3/998, promoção introdutória elegível e preço regular claros, sem anual ou plano Free/PRO; beta15–20 e requisitos Play efetivos, conta única, restore/cancelamento/exportação; sem ativar cobrança. Leia ../../product/30-growth/market-positioning.md.
+Planejamento futuro: mensal único R$ 5,99 nas três primeiras mensalidades, depois R$ 9,98, promoção introdutória elegível e preço regular claros, sem anual ou plano Free/PRO; beta15–20 e requisitos Play efetivos, conta única, restore/cancelamento/exportação; sem ativar cobrança. Leia ../../product/30-growth/market-positioning.md.
 
 ## Diretrizes permanentes de UX
 Ver ../../design/29-onboarding/product-experience.md. Material/Android core quality, acessibilidade, insets e IME, compra verificada e estados distintos, cancelamento e restore; Apple HIG referência, sem novo escopo iOS. Nenhum upload/compra autorizado.

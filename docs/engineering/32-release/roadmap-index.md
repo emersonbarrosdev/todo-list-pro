@@ -1,4 +1,6 @@
 # Índice das 32 tarefas e autoridade
+
+> Planejamento vigente: consultar docs/engineering/32-release/strategy-authority.md. Especificações comerciais anteriores são históricas; não implementar divisão de planos ou preços antigos. Nenhuma autorização de publicação.
 T30 comercial prevalece sobre históricos T04–29. T31 fonte compartilhada e gates; T32 preço visual/roadmap. Requisitos técnicos anteriores permanecem salvo conflito explícito. Candidatos (bibliotecas, caps secundários, IDs, SLAs) exigem PoC/decisão e não são promessa. Índice revisado com READMEs/arquivos principais (não auditoria integral linha a linha).
 | Tarefa | Fonte | Aplicação |
 |---|---|---|

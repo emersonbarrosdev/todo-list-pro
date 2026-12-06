@@ -1,4 +1,6 @@
 # Backlog mestre — ordem de execução
+
+> Planejamento vigente: consultar docs/engineering/32-release/strategy-authority.md. Especificações comerciais anteriores são históricas; não implementar divisão de planos ou preços antigos. Nenhuma autorização de publicação.
 13 módulos com dependências conservadoras. Status inicial planned, exceto atualizações explícitas de execução abaixo.
 
 **M00:** homologado tecnicamente com ressalvas e integrado à evolução pelo PR #1 (`b4ac2f1`); [registro](../33-quality-baseline/owner-approval.md). CI pós-integração a conferir. M01–M12 permanecem planejados, T34/M01 não autorizada. P0 primeiro; M04–M07 após integridade; Android e billing antes lançamento; M10/M11 podem ser desenvolvidos em ramos paralelos só após dependências e coordenação de contratos. M12 exige todos. Módulo não substitui tarefas originais nem estimativa de prazo. Não abrir 13 branches vazias; abrir uma quando pré-condições satisfeitas.
@@ -29,7 +31,7 @@ Estados aceitos: planned, in_progress, review, integrated, integrated_with_reser
 [Decisões](../../product/30-growth/zero-cost-first.md). M01 capacidade/auth; M02 contabilidade e reserva; M03 sync econômico; M05 templates; M06 legado sem novos anexos; M08 tradução local; M09 checkout condicionado à capacidade; M10 produtividade determinística e tradução local; M11 Notti e painel; M12 validar custo/Google Play. M01–M12 planned, 22 gates pending. Sem novo módulo ou implementação remota.
 
 ## Mercado — revisão aprovada 06/12/2026 11h44 BRT
-[Escopo](../../product/30-growth/market-positioning.md). M01 entitlement; M02 quota2MiB e reserva; M03 sync durável; M04 captura; M05/M06 contexto DEV/QA e busca/templates; M09 mensal599x3/998 sem anual/Free/PRO; M10 regras locais; M11 demo local/Notti/beta15–20; M12 validar usabilidade, preço, capacidade (até50 condicionados), recuperação e Play. Sem mudança DAG/estado/gates.
+[Escopo](../../product/30-growth/market-positioning.md). M01 entitlement; M02 quota2MiB e reserva; M03 sync durável; M04 captura; M05/M06 contexto DEV/QA e busca/templates; M09 R$ 5,99 nas três primeiras mensalidades, depois R$ 9,98 sem anual/Free/PRO; M10 regras locais; M11 demo local/Notti/beta15–20; M12 validar usabilidade, preço, capacidade (até50 condicionados), recuperação e Play. Sem mudança DAG/estado/gates.
 
 ## Experiência e arquitetura — 06/12/2026
 Ler ../../design/29-onboarding/product-experience.md e architecture-review.md. M01/M02/M03 identidade/schema/sync; M04 Originals; M05/M06 core/contexto; M08 Android; M09 compra verificada; M10 guia local; M11 descoberta/pós-venda/Notti/email; M12 testes. Nenhuma progressão.

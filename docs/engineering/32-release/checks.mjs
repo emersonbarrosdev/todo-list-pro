@@ -1,3 +1,4 @@
+import {validateStrategy,negativeStrategyTests} from "./strategy-regression.mjs";
 import {readFileSync,existsSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 import {validateBacklog} from "./backlog-policy.mjs";
@@ -41,3 +42,8 @@ check("verified purchase and guidance",ux.purchase.confirmedByServer&&ux.purchas
 check("identity, persistence and quota",ux.architecture.identity==="clerk"&&ux.architecture.persistence==="d1"&&ux.architecture.singleAuthoritativeStore&&!ux.architecture.rawSessionTokensInD1&&ux.architecture.quotaCandidateBytes===2097152);
 check("experience does not grant authority",!ux.release.implementationAuthorized&&!ux.release.deployAuthorized&&!ux.release.externalActivationAuthorized&&!ux.release.ready&&ux.release.pendingGates===22);
 console.log("EXPERIENCE_PLANNING_REFERENCE verified ("+checks.length+" total checks)");
+
+const manifest=JSON.parse(readFileSync(new URL("../../design/29-onboarding/concepts/manifest.json",import.meta.url),"utf8"));
+const strategyInput={z,m:market,u:ux,b,g:release,files:["planningRevision","marketRevision","experienceRevision"].flatMap(k=>Object.entries(b[k]).filter(([key,v])=>["reference","contract","architecture","agentGuide","infrastructure"].includes(key)&&existsSync(fileURLToPath(new URL(v,import.meta.url)))).map(([key,v])=>v)),prompts:b.modules.map(m=>readFileSync(new URL(m.prompt,import.meta.url),"utf8")),manifest,assets:manifest.assets.map(a=>({name:a.file,content:readFileSync(new URL("../../design/29-onboarding/concepts/"+a.file,import.meta.url),"utf8")}))};
+validateStrategy(strategyInput);
+console.log("STRATEGY_NEGATIVE_REGRESSIONS "+negativeStrategyTests(strategyInput)+" passed");

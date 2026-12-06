@@ -1,6 +1,6 @@
 # M12 — Homologar todos os fluxos e preparar release reproduzível.
 
-Você é um agente de desenvolvimento da Nottiva. Trabalhe no repositório emersonbarrosdev/todo-list-pro. Leia AGENTS.md, FREE_TIER.md, docs/engineering/32-release/README.md, docs/engineering/32-release/backlog.md, docs/product/30-growth/commercial-policy.md, packages/domain/commercial-policy.mjs e docs/engineering/31-quality/release-status.json. Verifique git status, branch, HEAD e CI reais; leia fontes específicas completas, código e testes existentes. As docs T01–T31 são especificações e modelos, não prova de implementação. T30/T31 são autoridade comercial e T32 hierarquia do preço. Se conflito técnico/candidato não aprovado, documente e proponha decisão sem improvisar; bloqueie somente ação de risco, preserve progresso seguro. Não sobrescreva trabalho alheio.
+Você é um agente de desenvolvimento da Nottiva. Trabalhe em emersonbarrosdev/nottiva. Leia AGENTS.md, docs/engineering/32-release/strategy-authority.md, docs/product/30-growth/market-policy.json, docs/design/29-onboarding/product-experience.md e docs/design/29-onboarding/architecture-review.md. Contratos comerciais anteriores são históricos. Leia FREE_TIER.md, backlog, gates, fontes, código e testes reais. Nenhuma execução sem autorização específica.
 
 ## Pré-condições e branch
 Dependências: M07, M08, M09, M10, M11. Confira PRs/CI/evidências, não assuma concluídas. Crie branch `feat/nottiva-m12-release-homologation` a partir do HEAD revisado de `feat/product-evolution-v2` somente após validar dependências. Não faça merge main nem merge do módulo sem revisão e autorização aplicável. Sem force push. Se ambiente sem acesso, registre comandos e blocker; não simule sucesso.
@@ -15,7 +15,7 @@ Dependências: M07, M08, M09, M10, M11. Confira PRs/CI/evidências, não assuma 
 Reexecutar suite/coverage/runtime/E2E isolamento/D1 backup/restore/real devices/billing sandbox/a11y/perf/legal; confirmar 9 P0 e P1 exigidos no lançamento, Data Safety/ASO, app package/keys/versions, staging rollback e capacity, build Web + APK + AAB signed owner, evidence hashes, open PR review only. Configure required branch checks com autorização e verificar enforcement.
 
 ## Aceitação
-22 gates com evidência real e revisão owner; CI verde do SHA exato, 80% domain, no loss, no high exploitable/SCA block, Android requirements and QA, no ads initially. Release candidate only; merge/deploy/publicação somente nova aprovação explícita.
+22 gates com evidência real e revisão owner; CI verde do SHA exato, 80% domain, no loss, zero achados corrigíveis de qualquer severidade e SCA revisada, Android requirements and QA, no ads initially. Release candidate only; merge/deploy/publicação somente nova aprovação explícita.
 
 ## Proibições
 Não marcar gate por teste simulado, não publicar protótipo, não liberar venda, não fazer merge main ou gastos.

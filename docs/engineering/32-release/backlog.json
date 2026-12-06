@@ -37,9 +37,9 @@
       "taskRefs": "T09,T15,T19,T21,T23,T31",
       "status": "planned",
       "prompt": "prompts/M02-data-migration.md",
-      "zeroCostScope": "Medir bytes físicos e lógicos, legado, índices, lixeira, recibos, reservas concorrentes e grandfathering; teto textual PRO 10MiB sujeito à capacidade; sem novos binários.",
+      "zeroCostScope": "Medir bytes físicos e lógicos, legado, índices, lixeira, recibos, reservas concorrentes e grandfathering; quota textual candidata 2MiB por assinante, sujeita à homologação; sem novos binários.",
       "marketScope": "Quota textual candidata 2MiB/assinante, reserva global antes de venda, legado preservado, nenhuma exclusão automática; D1 atual, port de persistência estreita para futura migração autorizada.",
-      "experienceScope": "Auditar legado e T09 protótipo, substituir regras Free/PRO antigas somente em migração nova autorizada; 2MiB candidato e reserva; FK owner+id, preservar bytes e rollback; tiles projeções, não tabela padrão."
+      "experienceScope": "Auditar legado e T09 protótipo, substituir regras comerciais históricas somente em migração nova autorizada; 2MiB candidato e reserva; FK owner+id, preservar bytes e rollback; tiles projeções, não tabela padrão."
     },
     {
       "id": "M03",
@@ -66,7 +66,7 @@
       "taskRefs": "T11,T12,T13,T14,T28,T31",
       "status": "planned",
       "prompt": "prompts/M04-shell-design-i18n.md",
-      "marketScope": "Captura rápida, caixa de entrada e navegação simples DEV/QA/TI; manter identidade oficial, PT/EN/ES e acessibilidade; sem nomenclatura comercial Free/PRO no lançamento futuro.",
+      "marketScope": "Captura rápida, caixa de entrada e navegação simples DEV/QA/TI; manter identidade oficial, PT/EN/ES e acessibilidade; sem divisão de planos no lançamento futuro.",
       "experienceScope": "Nottiva Originals SVG UI/stickers/motion, duas direções candidatas, preservar marca, Apple HIG referência, Material/Android/WCAG, design calls e review; zero scroll normal onboarding com fallback acessível."
     },
     {
@@ -108,7 +108,10 @@
       ],
       "taskRefs": "T22,T18,T26",
       "status": "planned",
-      "prompt": "prompts/M07-calendar-reminders.md"
+      "prompt": "prompts/M07-calendar-reminders.md",
+      "marketScope": "Calendário e agenda na assinatura única; leitura/exportação após expiração.",
+      "experienceScope": "Permissões contextuais e acessibilidade.",
+      "zeroCostScope": "Notificações locais sem polling."
     },
     {
       "id": "M08",
@@ -139,8 +142,8 @@
       "taskRefs": "T05,T06,T27,T30,T31",
       "status": "planned",
       "prompt": "prompts/M09-billing-entitlement.md",
-      "zeroCostScope": "Reservar capacidade antes de vender; preços 1490/8990 vigentes, hipóteses menores não aprovadas; sem cobrança real.",
-      "marketScope": "Assinatura mensal única BRL599 x3 mensalidades elegíveis, depois998; sem anual/Free/PRO/trial cloud; validar preço posterior, recorrência, promoção única, cancelamento, reembolso, restore, direitos de exportação, impedir duplicidade e reservar capacidade antes de vender. Até50 clientes após homologação. Retenção pendente, sem descarte. Sandbox/RTDN/custo antes de venda. Não ativar pagamentos.",
+      "zeroCostScope": "Reservar capacidade antes de vender; preço mensal vigente no planejamento market-policy.json; sem cobrança real.",
+      "marketScope": "Assinatura mensal única R$ 5,99 nas três primeiras mensalidades, depois R$ 9,98; sem assinatura anual ou trial cloud; validar preço posterior, recorrência, promoção única, cancelamento, reembolso, restore, direitos de exportação, impedir duplicidade e reservar capacidade antes de vender. Até50 clientes após homologação. Retenção pendente, sem descarte. Sandbox/RTDN/custo antes de venda. Não ativar pagamentos.",
       "experienceScope": "Tela compra confirmada autoral só após server entitlement verificado, pending/failure/restore distintos, idempotência, CTA criar primeira atividade, evento de boas-vindas mínimo; sem cobrança/email real."
     },
     {
@@ -156,7 +159,7 @@
       "status": "planned",
       "prompt": "prompts/M10-intelligence.md",
       "zeroCostScope": "Somente produtividade determinística e tradução local homologada; nenhuma IA/tradução remota.",
-      "marketScope": "Regras locais e tradução local homologada, disponíveis ao assinante, sem tier PRO nem IA/tradução remota; preservar conteúdo e custos.",
+      "marketScope": "Regras locais e tradução local homologada, disponíveis ao assinante, sem divisão de planos nem IA/tradução remota; preservar conteúdo e custos.",
       "experienceScope": "Notti e orientações determinísticas, ajuda no contexto, nenhum LLM remoto."
     },
     {
@@ -173,7 +176,7 @@
       "status": "planned",
       "prompt": "prompts/M11-landing-onboarding-growth-support.md",
       "zeroCostScope": "Notti determinístico gratuito, capacidade e beta controlado.",
-      "marketScope": "Workspace pessoal tecnologia BR; demo estática sintética sem conta/Clerk/D1/cartão/checkout; mensal599x3/998 transparente, sem anual/Free/PRO. Notti gratuito determinístico, entrevistas, beta15–20, usabilidade, retenção/preço, painel capacidade. Sem anúncios pagos.",
+      "marketScope": "Workspace pessoal tecnologia BR; demo estática sintética sem conta/Clerk/D1/cartão/checkout; R$ 5,99 nas três primeiras mensalidades, depois R$ 9,98 transparente, sem assinatura anual ou plano gratuito permanente. Notti gratuito determinístico, entrevistas, beta15–20, usabilidade, retenção/preço, painel capacidade. Sem anúncios pagos.",
       "experienceScope": "Descoberta opcional até3 telas candidatas, demo local, pós-compra onboarding prático 3 passos, dismiss/resume, Notti, pós-venda e boas-vindas PT/EN/ES; Resend candidato não ativado, falha email não bloqueia acesso."
     },
     {
