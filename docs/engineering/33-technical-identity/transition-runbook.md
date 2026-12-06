@@ -36,3 +36,6 @@ CORS atual em worker/index.ts: origens legada e localhost explícitas, fallback 
 
 ## Evidências e critérios
 Executar transition-checks.mjs via reference runner, testes Worker existentes + caracterização, CI Linux/Windows, unit, E2E isolado, SCA e avisos. Verificar PR e hashes; não declarar transição ativa ou homologação independente. A CI valida somente os modelos e runtime local/isolado, não login Clerk real, conectividade de URL candidata, recovery real ou configuração dos painéis. Continuar 33.9.4 somente após autorização. M01/T34 não iniciada.
+
+## Complemento de auditoria — integração futura (não ativada)
+Ao adaptar o modelo CORS no runtime, interpretar Access-Control-Request-Headers como CSV, trim e normalização de caixa; ausência/valor vazio representa lista vazia; validar tokens e rejeitar cabeçalhos não aprovados. OPTIONS e erros devem respeitar Vary e não conceder acesso por origem desconhecida. Em M08 conferir origem real do WebView Capacitor (https://localhost candidata conforme androidScheme), separar allowlist nativa da Web, exigir JWT/autorizações e testar preflight/bridge oficial. Não habilitar localhost de produção genericamente nem alterar runtime agora.

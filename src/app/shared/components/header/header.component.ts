@@ -161,10 +161,6 @@ import { Project } from '../../../core/models/project.model';
       height: 28px;
       border-radius: var(--radius-sm);
       background: transparent;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #FFFFFF;
       box-shadow: 0 2px 8px rgba(139, 92, 246, 0.35);
     }
 
@@ -175,9 +171,6 @@ import { Project } from '../../../core/models/project.model';
       color: #FFFFFF;
     }
 
-    .logo-highlight {
-      color: var(--primary);
-    }
 
     /* Project Selector Dropdown */
     .project-selector-wrapper {
@@ -594,7 +587,7 @@ export class HeaderComponent {
     if (user?.email) {
       return user.email.split('@')[0].slice(0, 2).toUpperCase();
     }
-    return 'TP';
+    return 'NT';
   });
 
   readonly currentProjectName = computed(() => {

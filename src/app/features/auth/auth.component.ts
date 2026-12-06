@@ -183,10 +183,6 @@ import { environment } from '../../../environments/environment';
       margin: 0 auto 0.85rem;
       border-radius: var(--radius-md);
       background: transparent;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #FFFFFF;
       box-shadow: 0 4px 16px rgba(139, 92, 246, 0.4);
     }
 
@@ -198,9 +194,6 @@ import { environment } from '../../../environments/environment';
       margin-bottom: 0.35rem;
     }
 
-    .highlight {
-      color: var(--primary);
-    }
 
     .brand-subtitle {
       font-size: 0.875rem;

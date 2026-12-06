@@ -31,3 +31,7 @@ M08: android-real, accessibility-manual, performance-device, sca-licenses. M09: 
 - https://support.google.com/googleplay/android-developer/answer/9859152 ; https://support.google.com/googleplay/android-developer/answer/9866151 ; https://support.google.com/googleplay/android-developer/answer/14151465
 - https://support.google.com/googleplay/android-developer/answer/10787469 ; https://support.google.com/googleplay/android-developer/answer/10144311 ; https://support.google.com/googleplay/android-developer/answer/13327111
 - https://support.google.com/googleplay/android-developer/answer/9858738 ; https://developer.android.com/google/play/billing/deprecation-faq
+
+## Complementos da auditoria T33.9.4 (planejados)
+- [ ] Ícone Google Play 512×512: variante quadrada full-bleed com fundo até os cantos, sem pré-máscara arredondada ou sombra duplicada; a Play aplica a própria máscara. Derivar do master v1 sem alterá-lo, preservar zona segura e validar preview. Não é o favicon ICO/SVG atual. M08/M11.
+- [ ] App Access com Clerk OTP: verificar suporte oficial na instância de produção e oferecer ao revisor um fluxo de acesso estável e seguro, documentado na Console (credenciais/instruções privadas quando aplicável), conta isolada com dados sintéticos e sem expiração que impeça revisão. Não assumir que +clerk_test de dev funciona em produção; sem bypass de autenticação ou envio de segredo ao repositório. M01/M08/M12.

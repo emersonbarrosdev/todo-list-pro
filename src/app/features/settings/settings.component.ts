@@ -158,9 +158,6 @@ import { Project } from '../../core/models/project.model';
       color: #FFFFFF;
     }
 
-    .highlight {
-      color: var(--primary);
-    }
 
     .settings-content {
       max-width: 900px;
