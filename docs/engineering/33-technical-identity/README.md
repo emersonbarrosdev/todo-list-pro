@@ -25,3 +25,6 @@ O [parecer original integral](neon-independent-review.md) foi versionado byte a 
 - A3: scanner usa snapshot único dos blobs Git index, falha em alterações tracked não staged e em referências legadas novas no runtime; exceções limitadas por caminho/literal/contagem, não certifica semântica. Testes de regressão isolados. NUL histórico T24 é texto UTF-8, sem alteração dos bytes. Binários não passam por OCR.
 - A4/A5: fallback avatar NT, remoção CSS ocioso, template Clerk/Cloudflare sem segredo, Angular 22.2.5 e PR com escopo atualizado. A6: ícone Play full-bleed e acesso seguro de revisores; CORS CSV e WebView Capacitor no runbook; implementação futura M01/M08/M11/M12, não antecipada. Branch protection (A2) permanece pendente e não modificada.
 - Testes reais CI Linux/Windows e regressões antes de homologar; relatório final no PR para manter SHA testado. Nenhum merge, deploy, alteração de recursos externos, exclusão ou T34.
+
+## Homologação técnica T33.9.4 — 06/12/2026
+Proprietário aprovou o HEAD `63858bf` com ressalvas. Ver [autorização e evidências](owner-approval.md) e [parecer complementar integral](neon-followup-review.md). T33.9.5 autorizada apenas para verificações prévias, sem renomeação. Sem integração, publicação ou T34.
