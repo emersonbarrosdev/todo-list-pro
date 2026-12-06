@@ -28,3 +28,6 @@ O [parecer original integral](neon-independent-review.md) foi versionado byte a 
 
 ## Homologação técnica T33.9.4 — 06/12/2026
 Proprietário aprovou o HEAD `63858bf` com ressalvas. Ver [autorização e evidências](owner-approval.md) e [parecer complementar integral](neon-followup-review.md). T33.9.5 autorizada apenas para verificações prévias, sem renomeação. Sem integração, publicação ou T34.
+
+## T33.9.5 — evidências pós-renomeação
+Ver [registro de renomeação e preflight](repository-rename-evidence.md). Rename manual efetuado, builds desativados, GitHub App com acesso a todos os repos; nome antigo ainda visível no Cloudflare. Sem homologação end-to-end, merge/deploy ou T34.
