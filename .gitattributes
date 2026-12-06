@@ -1,0 +1,2 @@
+# Preserve exact bytes of upstream notices, sources and inventory hashes on Windows.
+third-party/** text eol=lf

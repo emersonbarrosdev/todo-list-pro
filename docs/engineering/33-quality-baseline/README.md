@@ -52,3 +52,7 @@ Auditoria pelo ChatGPT autorizada em substituição ao Codex. Ver [review-round-
 
 ### Resultado T33.7
 CI 47458567835 no 501ce1c: 68/68 unit, 3/3 E2E, 11/11 negativos de aviso, 6/6 asserções de triagem, audit npm ambos 0. Sete JS locais, SDK e dois CCA decodificados analisados; sem inputs diretos dos quatro candidatos, sem marcadores específicos de rotinas afetadas, .omit genérico apenas. Hashes main/notice/CCA preservados. Ver review-round-4.md e embedded-triage-evidence.json para evidência permanente e decisão de risco residual. Nenhum VEX not_affected, aprovação de release, merge/deploy, contratação ou T34.
+
+
+## T33.8 — correções finais após Neon
+Parecer independente aprovado com ressalvas, original preservado em [neon-independent-review.md](neon-independent-review.md). Ver [review-round-5.md](review-round-5.md) para correções LF/CRLF, executor Python, mutações isoladas e pendências de publicação. CI final ainda deve ser conferida; sem merge/deploy, gastos ou T34.

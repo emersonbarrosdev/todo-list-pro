@@ -39,6 +39,7 @@ jobs:
           node-version-file: '.nvmrc'
           package-manager-cache: false
       - run: node --version && npm --version
+      - run: node scripts/quality-checkout-eol.mjs
       - run: npm ci --no-audit
       - run: npm run build -- --configuration production --stats-json
       - run: npm test
@@ -82,10 +83,33 @@ jobs:
       - run: npm ci --no-audit
       - run: npx --no-install playwright install --with-deps chromium
       - run: npm run test:e2e
+  portability:
+    name: windows-portability
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      CI: 'true'
+      NG_CLI_ANALYTICS: 'false'
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+        with:
+          node-version-file: '.nvmrc'
+          package-manager-cache: false
+      - run: node scripts/quality-checkout-eol.mjs
+      - run: node scripts/quality-reference.mjs --python-only
+      - run: npm ci --no-audit
+      - run: npm run build -- --configuration production
+      - run: npm run quality:prepare-web-notices
+      - run: npm run quality:licenses
+      - run: node scripts/quality-notice-regression.mjs
+      - run: git diff --exit-code -- third-party/
   release:
     name: release-readiness
     if: github.event_name == 'pull_request' && github.base_ref == 'main'
-    needs: [reference, runtime, e2e]
+    needs: [reference, runtime, e2e, portability]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
