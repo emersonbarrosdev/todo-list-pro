@@ -6,3 +6,12 @@ Entregas: roadmap-index.md (T01–31), backlog.md e backlog.json, prompts/ (13 p
 Primeira execução de implementação recomendada: M00 quality-baseline. Todos módulos aguardam execução e revisão; não iniciar paralelamente os dependentes. `node docs/engineering/32-release/checks.mjs` valida DAG e mapeamento, não homologação.
 ## Verificação final
 CI 47370138182: reference-models aprovado (incluindo 32 checks backlog e 74 landing), build e 62 Vitest aprovados, audit reprovado (7 high/1 low), release gate pendente. Consulte evidence.md. Os caminhos de contexto nos prompts são relativos a docs/engineering/32-release/, não ao subdiretório prompts/. Próximo passo M00; nenhuma publicação autorizada.
+
+## Zero Cost First — 06/12/2026
+[Decisões de planejamento](../../product/30-growth/zero-cost-first.md) e [contrato](../../product/30-growth/zero-cost-policy.json) prevalecem no escopo futuro. M10 local apenas, sem IA/tradução remota, novos anexos ou KV/R2. PRO texto 10MiB candidato, preços mantidos. Beta controlado; sem progressão ou alteração dos gates. T30/shared domain congelados como evidência até atualização autorizada.
+
+## Mercado — revisão aprovada 06/12/2026 11h44 BRT
+[Decisões](../../product/30-growth/market-positioning.md) e [contrato](../../product/30-growth/market-policy.json) prevalecem para escopo futuro; preservam histórico T30/T31/T32. Assinatura mensal única R$ 5,99 nas três primeiras mensalidades elegíveis, depois R$ 9,98, demo local sem cadastro, sem Free/PRO/anual, quota candidata2MiB, beta15–20 e até50 clientes condicionados. [Infra](../../product/30-growth/infrastructure-comparison.md) recomendação Cloudflare/D1/Clerk, Supabase não autorizado. Não iniciar módulos.
+
+## Diretrizes permanentes — 06/12/2026
+[Experiência](../../design/29-onboarding/product-experience.md), [arquitetura](../../design/29-onboarding/architecture-review.md), [guia de agentes](../../design/29-onboarding/agent-experience-guide.md) obrigatórios. Originals, descoberta opcional, pós-compra, onboarding contextual, e-mail condicionado, HIG/Material/Android/Play/WCAG. Sem alteração de gates ou runtime.

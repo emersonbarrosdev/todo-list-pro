@@ -75,3 +75,9 @@ CA: política acessível sem login, aceite versionado, recusa de recurso opciona
 
 ## 10. Conclusão e gates
 Viável estudar beta controlado em Free sem mensalidade de infraestrutura, não comprovada a operação comercial em escala ou orçamento total zero. Manter Cloudflare/Clerk inicialmente, medir e confirmar termos/contas; Google Pay Web via gateway candidato, Play Billing Android. Quotas comerciais e IA/tradução sujeitas à validação; não anunciar antes de capacidade segura. Priorizar auditoria integral Tarefa 07: árvore, arquitetura, segurança, APIs/SQL/índices, auth, dependências, testes/build, performance, divergências documentação, migração e legado, inventário de dados, branch e CI. Não modificar código nem executar deploy/merge nesta etapa. Métricas reais de conta, faturas, formalização, disponibilidade domínio, credenciais de pagamento e testes em dispositivos não acessíveis/realizados.
+
+## Revisão Zero Cost First — 06/12/2026
+[Decisões vigentes de planejamento](30-growth/zero-cost-first.md): sem inferência/tradução remota, KV/R2/novos anexos; quota textual PRO candidata 10MiB, beta 10–20, margens 60/80/90%. Hipóteses anteriores preservadas como evidência histórica.
+
+## Mercado — revisão posterior aprovada 06/12/2026
+Substitui hipóteses Free/PRO: mensal único R$ 5,99 nas três primeiras mensalidades elegíveis, depois R$ 9,98, 2MiB candidato por assinante, beta15–20 e até50 clientes condicionados. Ver [mercado](30-growth/market-positioning.md) e [infraestrutura](30-growth/infrastructure-comparison.md). Recomendação Cloudflare/D1/Clerk; Supabase alternativa não autorizada. Sem recursos externos novos.

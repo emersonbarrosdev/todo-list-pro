@@ -1,3 +1,8 @@
 # Nottiva — Tarefa 30: revisão comercial, analytics e crescimento
 04/12/2026. 16 decisões aprovadas + observações. Fonte comercial vigente: commercial-policy.md e growth-policy.mjs. Preços 1490/8990 BRL, Gratuito Essencial. Interpretação complementar da observação: 25 tarefas (50% de 50 propostas T29), 3 notas (alternativa 2–3), 2 projetos, 1MiB, lista/Claro Free, Kanban/Dark PRO. Validar interpretação com proprietário; nenhuma perda de dados. Notti nome aprovado. Fase 1 orgânica ASO/Instagram/YouTube posts diários; fase 2 só a partir de 1000 seguidores reais + validação/autorizações. Não criados perfis, postados conteúdos, anúncios, contas, despesas, SDKs ou deploy. 
 Protótipo estático sintético e testes JS isolados. node docs/product/30-growth/checks.mjs; servir raiz HTTP e abrir prototype.html. T31 segurança/performance e integração real pendentes. Histórico T01–29 preservado com avisos de precedência; T28 landing demonstrativa atualizada separadamente. Não substituir evidência antiga por resultado não executado.
+## Zero Cost First — 06/12/2026
+[Revisão de planejamento](zero-cost-first.md) e [contrato](zero-cost-policy.json): preços mantidos, alternativa não aprovada; PRO texto 10MiB candidato, integração futura coordenada. T30/shared domain originais preservados.
+
+## Revisão de mercado aprovada — 06/12/2026 11h44 BRT
+[Decisões](market-positioning.md), [contrato](market-policy.json) e [comparativo infra](infrastructure-comparison.md). Substitui comercial/beta de T30/Zero Cost First no planejamento futuro: assinatura mensal única R$5,99x3/R$9,98, sem anual, demo local, 2MiB candidato, beta 15–20 e até 50 clientes condicionados. Baselines e runtime intactos.

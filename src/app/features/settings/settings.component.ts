@@ -23,14 +23,14 @@ import { Project } from '../../core/models/project.model';
           <span>Voltar para tarefas</span>
         </a>
         <div class="logo-mini">
-          <span>TODO <strong class="highlight">PRO</strong></span>
+          <span>Nottiva</span>
         </div>
       </header>
 
       <main class="settings-content">
         <div class="settings-card">
           <h1 class="page-title">Configurações da Conta</h1>
-          <p class="page-subtitle">Gerencie suas preferências de uso, projetos arquivados e sessão no TODO PRO.</p>
+          <p class="page-subtitle">Gerencie suas preferências de uso, projetos arquivados e sessão no Nottiva.</p>
 
           <!-- Email Section -->
           <section class="settings-section">
@@ -113,7 +113,7 @@ import { Project } from '../../core/models/project.model';
                 class="btn btn-danger btn-sm"
                 (click)="handleLogout()"
               >
-                Sair do TODO PRO
+                Sair do Nottiva
               </button>
             </div>
           </section>
@@ -158,9 +158,6 @@ import { Project } from '../../core/models/project.model';
       color: #FFFFFF;
     }
 
-    .highlight {
-      color: var(--primary);
-    }
 
     .settings-content {
       max-width: 900px;
@@ -320,7 +317,7 @@ export class SettingsComponent implements OnInit {
     if (user?.email) {
       this.userEmail.set(user.email);
     } else {
-      this.userEmail.set('usuario@todopro.app');
+      this.userEmail.set('usuario@example.invalid');
     }
 
     if (user) {

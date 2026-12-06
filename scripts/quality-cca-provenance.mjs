@@ -3,6 +3,7 @@ import ts from 'typescript';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadSourceProvenance, sha256 } from './prepare-web-notices.mjs';
+import { browserDir } from './quality-web-paths.mjs';
 
 export function findCca(text,name){
   const ast=ts.createSourceFile(name,text,ts.ScriptTarget.Latest,true,ts.ScriptKind.JS);
@@ -21,7 +22,7 @@ export function verifyCca(text,name,p){
 }
 export function verifyCcaArtifacts(){
   const p=loadSourceProvenance();
-  const browser='dist/todo-list/browser';
+  const browser=browserDir;
   const mains=readdirSync(browser).filter(x=>/^main-.*\.js$/.test(x));
   if(mains.length!==1)throw Error('Expected exactly one Angular main JS');
   const sdk='node_modules/@clerk/clerk-js/dist/clerk.mjs';

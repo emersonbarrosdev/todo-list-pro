@@ -10,3 +10,6 @@ Data local 03/12/2026. Entrega de referência técnica, não integração funcio
 - prototype.html: protótipo navegável com dados fictícios, reutiliza CSS T11/T13; serve por HTTP local a partir da raiz do repo (python -m http.server 8000; /docs/design/14-app-shell/prototype.html). Não abrir file:// (módulos ES). Temas liberados para teste, não política PRO real; só preferências de demonstração em localStorage; tarefas/notas em memória, sem rede/API ou login.
 - checks.mjs e evidence.md: checks isolados e plano visual/integração.
 Decisões complementares: rotas /app/* propostas com compatibilidade de URLs legadas; login padrão tarefas e última seção recuperável explicitamente (não redirecionar para área sensível/obsoleta); tela móvel lista sem sobrescrever opção desktop; pesquisa inicial de títulos apenas, local, sem enviar texto de busca a terceiros; Ctrl/Cmd+K opcional; detalhe não modal desktop, modal/tablet e tela cheia mobile. Revisar antes de implementar. T15 define projetos/pastas e fixados; T16 board; T17 CRUD/pesquisa; T20/21 notas; T26 Android; T31 release.
+
+## Core e orientação contextual
+Ver ../29-onboarding/product-experience.md. Capturar→Conectar→Executar→Concluir; CTA inicial criação de atividade; dicas progressivas dispensáveis. Preservar deep links e usuários existentes. Tiles/cards são projeções de UI, não entidades novas por padrão.

@@ -9,10 +9,10 @@ import { FormsModule } from '@angular/forms';
   template: `
     <div class="onboarding-overlay">
       <div class="onboarding-modal" role="dialog" aria-modal="true" aria-labelledby="onboarding-title">
-        <div class="onboarding-badge">Boas-vindas ao TODO PRO</div>
+        <div class="onboarding-badge">Boas-vindas ao Nottiva</div>
         <h2 id="onboarding-title" class="onboarding-title">Crie seu primeiro projeto</h2>
         <p class="onboarding-subtitle">
-          O TODO PRO organiza suas tarefas por projetos pessoais de forma leve e rápida.
+          O Nottiva organiza suas tarefas por projetos pessoais de forma leve e rápida.
         </p>
 
         <form (ngSubmit)="confirmProject()" class="onboarding-form">
@@ -24,7 +24,7 @@ import { FormsModule } from '@angular/forms';
               class="input project-input"
               [(ngModel)]="projectName"
               name="projectName"
-              placeholder="Ex: Narrativa Studio, TODO PRO, Site pessoal..."
+              placeholder="Ex: Narrativa Studio, Nottiva, Site pessoal..."
               required
               autofocus
             />

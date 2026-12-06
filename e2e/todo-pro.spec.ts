@@ -5,7 +5,7 @@ const test = base.extend<{ blockedRequests: string[] }>({
   blockedRequests: async ({}, use) => { await use([]); },
 });
 
-test.describe('TODO PRO End-to-End Application Flow', () => {
+test.describe('Nottiva End-to-End Application Flow', () => {
   test.beforeEach(async ({ context, blockedRequests }) => {
     // Test-only browser context: explicit mock auth and no external HTTP/API traffic.
     await context.addInitScript(() => {
@@ -31,7 +31,9 @@ test.describe('TODO PRO End-to-End Application Flow', () => {
   test('should complete end-to-end user workflow: login, project, create, edit, priority, complete, filter, remove', async ({ page }) => {
     // 1. Visit Auth page
     await page.goto('/auth');
-    await expect(page.locator('.brand-title')).toContainText('TODO PRO');
+    await expect(page.locator('.brand-title')).toHaveText('Nottiva');
+    await expect(page.locator('.brand-icon')).toHaveAttribute('src', 'favicon.svg');
+    await expect(page).toHaveTitle('Nottiva');
 
     // 2. Submit test email
     const emailInput = page.locator('#email-input');

@@ -13,3 +13,6 @@ Entrega de referência e código técnico **isolado**, não mudança funcional e
 - contrast-checks.mjs e contrast-report.md: verificações numéricas de contraste
 - visual-test-plan.md: cenários visuais e acessibilidade ainda pendentes
 Fontes e ícones: Inter e JetBrains Mono (OFL 1.1), Lucide (ISC e atribuições upstream), Angular CDK (validar versão/licença antes de instalar). Fontes locais planejadas; arquivos de fontes não incluídos, fallback no protótipo. Sem dependência adicionada ao package.json. Não copiar marca de concorrente. Não realizar deploy/merge. T12 i18n; T13 integração dos temas; T14–23 refatoração por feature. 
+
+## Nottiva Originals — diretriz permanente
+Ler ../29-onboarding/product-experience.md e concepts/. Biblioteca visual autoral UI/stickers/motion, duas direções candidatas; não substituir Lucide de uma vez nem alterar marca v1. Apple HIG, Material/Android, WCAG; review de design, proveniência e legibilidade antes de integração.

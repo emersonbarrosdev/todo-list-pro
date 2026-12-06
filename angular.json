@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "todo-list": {
+    "nottiva": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -17,7 +17,7 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
-            "outputPath": "dist/todo-list",
+            "outputPath": "dist/nottiva",
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": [
@@ -63,10 +63,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "todo-list:build:production"
+              "buildTarget": "nottiva:build:production"
             },
             "development": {
-              "buildTarget": "todo-list:build:development"
+              "buildTarget": "nottiva:build:development"
             }
           },
           "defaultConfiguration": "development"

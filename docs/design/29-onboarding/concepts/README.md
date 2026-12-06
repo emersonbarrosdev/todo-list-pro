@@ -1,0 +1,2 @@
+# Nottiva Originals — estudos revisados
+Pranchas claro/escuro e seis ícones individuais 24×24 com currentColor. Manifesto registra proveniência e status. Contraste calculado para traços essenciais sobre cartões; ícones individuais dependem do token de contexto. Sem sobreposição de cores de baixo contraste. Conceitos não usados no runtime; avaliação visual independente, legibilidade e escolha do proprietário continuam necessárias no M04.

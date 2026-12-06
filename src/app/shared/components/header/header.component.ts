@@ -13,13 +13,9 @@ import { Project } from '../../../core/models/project.model';
       <div class="header-container">
         <!-- Logo -->
         <div class="brand-group">
-          <a routerLink="/" class="logo" aria-label="TODO PRO Início">
-            <div class="logo-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-            </div>
-            <span class="logo-text">TODO <span class="logo-highlight">PRO</span></span>
+          <a routerLink="/" class="logo" aria-label="Nottiva Início">
+            <img class="logo-icon" src="favicon.svg" width="28" height="28" alt="" />
+            <span class="logo-text">Nottiva</span>
           </a>
         </div>
 
@@ -164,11 +160,7 @@ import { Project } from '../../../core/models/project.model';
       width: 28px;
       height: 28px;
       border-radius: var(--radius-sm);
-      background: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #FFFFFF;
+      background: transparent;
       box-shadow: 0 2px 8px rgba(139, 92, 246, 0.35);
     }
 
@@ -179,9 +171,6 @@ import { Project } from '../../../core/models/project.model';
       color: #FFFFFF;
     }
 
-    .logo-highlight {
-      color: var(--primary);
-    }
 
     /* Project Selector Dropdown */
     .project-selector-wrapper {
@@ -598,7 +587,7 @@ export class HeaderComponent {
     if (user?.email) {
       return user.email.split('@')[0].slice(0, 2).toUpperCase();
     }
-    return 'TP';
+    return 'NT';
   });
 
   readonly currentProjectName = computed(() => {

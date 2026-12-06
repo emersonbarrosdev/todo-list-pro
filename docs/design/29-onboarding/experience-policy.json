@@ -1,0 +1,98 @@
+{
+  "version": "2026-12-06-product-experience-v1",
+  "status": "owner_approved_direction_planning_only",
+  "core": {
+    "job": "capture_connected_work_context",
+    "cycle": [
+      "capture",
+      "connect",
+      "execute",
+      "complete"
+    ],
+    "firstAction": "create_activity",
+    "activation": [
+      "real_activity_durable",
+      "context_link_durable",
+      "retrieve_context"
+    ],
+    "noFeatureTour": true
+  },
+  "design": {
+    "brandMaster": "docs/brand/nottiva/v1",
+    "originals": [
+      "ui",
+      "stickers",
+      "motion"
+    ],
+    "artDirection": "pending_owner_review",
+    "genericDecorativeAssets": false,
+    "recognizableUniversalControls": true,
+    "svgLocal": true,
+    "externalGenerationRuntime": false,
+    "designReviewRequired": true
+  },
+  "platforms": {
+    "release": [
+      "web",
+      "android"
+    ],
+    "appleHIG": "reference_not_ios_scope",
+    "material3": true,
+    "androidQuality": true,
+    "googlePlayPolicy": true,
+    "wcag": "2.2 AA",
+    "androidTouchDp": 48,
+    "appleReferenceTouchPt": 44
+  },
+  "discovery": {
+    "maxInitialStepsCandidate": 3,
+    "optional": true,
+    "skip": true,
+    "demoDirect": true,
+    "scrollNormal": false,
+    "accessibleOverflowFallback": true,
+    "profileAndPainLocal": true
+  },
+  "purchase": {
+    "confirmedByServer": true,
+    "celebrationOncePerFirstVerifiedPurchase": true,
+    "animationMsCandidate": [
+      1200,
+      1800
+    ],
+    "reducedMotionStatic": true,
+    "cta": "create_activity",
+    "pendingDistinct": true,
+    "restoreDistinct": true,
+    "welcomeEmail": "planned_provider_pending_approval"
+  },
+  "guidance": {
+    "inApp": true,
+    "steps": [
+      "create_activity",
+      "add_context",
+      "organize_next_step"
+    ],
+    "dismissResume": true,
+    "existingNoForcedRestart": true,
+    "deterministic": true
+  },
+  "architecture": {
+    "identity": "clerk",
+    "persistence": "d1",
+    "singleAuthoritativeStore": true,
+    "supabase": "alternative_only",
+    "reviewLegacyAndPrototypeSeparately": true,
+    "rawSessionTokensInD1": false,
+    "tiles": "ui_projection_not_table_by_default",
+    "commercialSchemaMigration": "pending_authorized_M01_M02",
+    "quotaCandidateBytes": 2097152
+  },
+  "release": {
+    "implementationAuthorized": false,
+    "deployAuthorized": false,
+    "externalActivationAuthorized": false,
+    "ready": false,
+    "pendingGates": 22
+  }
+}

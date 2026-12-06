@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "file": "originals-paper.svg",
+      "kind": "paper",
+      "theme": "dark",
+      "foreground": "#E9D5FF",
+      "background": "#1E1A2E",
+      "viewBox": "0 0 600 200",
+      "provenance": "original geometric study created for Nottiva",
+      "rights": "project concept; legal review pending",
+      "status": "concept"
+    },
+    {
+      "file": "originals-paper-light.svg",
+      "kind": "paper",
+      "theme": "light",
+      "foreground": "#4C1D95",
+      "background": "#F5F3FF",
+      "viewBox": "0 0 600 200",
+      "provenance": "original geometric study created for Nottiva",
+      "rights": "project concept; legal review pending",
+      "status": "concept"
+    },
+    {
+      "file": "paper-capture.svg",
+      "kind": "paper",
+      "theme": "semantic currentColor",
+      "viewBox": "0 0 24 24",
+      "provenance": "original geometric study created for Nottiva",
+      "rights": "project concept; legal review pending",
+      "status": "concept"
+    },
+    {
+      "file": "paper-connect.svg",
+      "kind": "paper",
+      "theme": "semantic currentColor",
+      "viewBox": "0 0 24 24",
+      "provenance": "original geometric study created for Nottiva",
+      "rights": "project concept; legal review pending",
+      "status": "concept"
+    },
+    {
+      "file": "paper-complete.svg",
+      "kind": "paper",
+      "theme": "semantic currentColor",
+      "viewBox": "0 0 24 24",
+      "provenance": "original geometric study created for Nottiva",
+      "rights": "project concept; legal review pending",
+      "status": "concept"
+    },
+    {
+      "file": "originals-context.svg",
+      "kind": "context",
+      "theme": "dark",
+      "foreground": "#E9D5FF",
+      "background": "#1E1A2E",
+      "viewBox": "0 0 600 200",
+      "provenance": "original geometric study created for Nottiva",
+      "rights": "project concept; legal review pending",
+      "status": "concept"
+    },
+    {
+      "file": "originals-context-light.svg",
+      "kind": "context",
+      "theme": "light",
+      "foreground": "#4C1D95",
+      "background": "#F5F3FF",
+      "viewBox": "0 0 600 200",
+      "provenance": "original geometric study created for Nottiva",
+      "rights": "project concept; legal review pending",
+      "status": "concept"
+    },
+    {
+      "file": "context-capture.svg",
+      "kind": "context",
+      "theme": "semantic currentColor",
+      "viewBox": "0 0 24 24",
+      "provenance": "original geometric study created for Nottiva",
+      "rights": "project concept; legal review pending",
+      "status": "concept"
+    },
+    {
+      "file": "context-connect.svg",
+      "kind": "context",
+      "theme": "semantic currentColor",
+      "viewBox": "0 0 24 24",
+      "provenance": "original geometric study created for Nottiva",
+      "rights": "project concept; legal review pending",
+      "status": "concept"
+    },
+    {
+      "file": "context-complete.svg",
+      "kind": "context",
+      "theme": "semantic currentColor",
+      "viewBox": "0 0 24 24",
+      "provenance": "original geometric study created for Nottiva",
+      "rights": "project concept; legal review pending",
+      "status": "concept"
+    }
+  ]
+}

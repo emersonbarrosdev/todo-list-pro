@@ -16,3 +16,9 @@ D1 relacional; tarefas/notas separadas; instâncias independentes com origem pre
 
 ## Decisões complementares e limites
 Copy-on-write de conteúdo imutável deduplicado somente por conta, contagem lógica por instância e histórico; chaves compostas owner/id; sem cascata destrutiva implícita; IDs novos UUID no serviço, aliases para IDs antigos; SQL é esqueleto executável do núcleo, não esquema final de todas as features. Extensões, autenticação e validação runtime ainda pendentes. Não executar em D1 remoto; somente após prova de conceito D1 real, revisão de regras, schema real, backup independente e aprovação. T10 tratará segurança, autenticação e LGPD.
+
+## Revisão arquitetural — 06/12/2026
+Ver ../../design/29-onboarding/architecture-review.md. Legado e protótipo não equivalem a runtime homologado. Revisar regras Free/PRO antigas para assinatura mensal única, 2MiB candidato, entitlement e reservas, preservar Clerk como autoridade de sessões e D1 como dados; tiles são projeção UI, sem tabela por default. Nenhuma migração executada.
+
+## Botan Studio
+Consultar docs/standards/BOTAN_STUDIO_INFRASTRUCTURE_POLICY.md e docs/standards/nottiva-infrastructure-inventory.md: D1 exclusivo Nottiva, quotas agregadas da conta, isolamento de produto/ambiente, restore testado, nenhuma migração automática.

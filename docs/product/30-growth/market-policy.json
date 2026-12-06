@@ -1,0 +1,104 @@
+{
+  "version": "2026-12-06-market-v1",
+  "status": "owner_approved_planning_only",
+  "supersedesPlanning": [
+    "2026-12-06-zero-cost-first:commercial",
+    "2026-12-06-zero-cost-first:beta",
+    "2026-12-06-zero-cost-first:features.localProductivity"
+  ],
+  "positioning": "personal_technology_workspace",
+  "audience": [
+    "DEV",
+    "QA",
+    "IT_analysts_BR"
+  ],
+  "differentiators": [
+    "connected_context",
+    "quick_capture",
+    "durable_sync",
+    "specialized_templates"
+  ],
+  "commercial": {
+    "currency": "BRL",
+    "plan": "single_monthly",
+    "introCents": 599,
+    "introPaidMonths": 3,
+    "regularCents": 998,
+    "annualEnabled": false,
+    "annualReviewAfterMonths": 12,
+    "permanentFree": false,
+    "proTier": false,
+    "trialCloud": false,
+    "demo": {
+      "local": true,
+      "synthetic": true,
+      "registration": false,
+      "card": false,
+      "clerk": false,
+      "d1": false
+    },
+    "eligibility": "once_per_eligible_subscriber",
+    "textQuotaCandidateBytes": 2097152,
+    "quotaSubjectToHomologation": true,
+    "legacyPreserved": true,
+    "expiredReadExport": true,
+    "retentionPolicy": "pending_owner_definition_no_auto_delete",
+    "salesEnabled": false
+  },
+  "beta": {
+    "min": 15,
+    "max": 20,
+    "initialPaidCeiling": 50,
+    "capacityRequired": true
+  },
+  "features": {
+    "remoteGenerativeAI": false,
+    "remoteTranslation": false,
+    "newImageAttachments": false,
+    "legacyImageReadExport": true,
+    "localProductivity": "conditional",
+    "localTranslation": "conditional",
+    "notti": "free_deterministic"
+  },
+  "infra": {
+    "recurringBRL": 0,
+    "existing": [
+      "angular",
+      "cloudflare_workers",
+      "d1",
+      "clerk"
+    ],
+    "recommendation": "keep_existing_stack",
+    "supabase": "alternative_only_pending_specific_approval",
+    "dualWrite": false,
+    "providerActivation": false,
+    "automaticUpgrade": false,
+    "thresholds": [
+      60,
+      80,
+      90
+    ]
+  },
+  "validation": {
+    "interviews": true,
+    "beta": true,
+    "usability": true,
+    "retention": true,
+    "price": true,
+    "capacity": true,
+    "initialMetricsCandidate": {
+      "firstTaskSeconds": 60,
+      "quickCaptureSeconds": 5,
+      "localP95Ms": 100,
+      "apiP95Ms": 500,
+      "week2ReturnPercent": 50,
+      "willingnessToPayPercent": 30
+    }
+  },
+  "release": {
+    "implementationAuthorized": false,
+    "deployAuthorized": false,
+    "ready": false,
+    "pendingGates": 22
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "status": "prepared_not_activated",
+  "sourceCommit": "4d5814b5f4853d497445b8de66100ffe03125de7",
+  "repository": {
+    "current": "emersonbarrosdev/todo-list-pro",
+    "candidate": "emersonbarrosdev/nottiva",
+    "renameAuthorized": false
+  },
+  "cloudflare": {
+    "workerCurrent": "todo-pro",
+    "workerCandidate": "nottiva",
+    "productionBranch": "main",
+    "automaticProductionBuilds": "disabled_by_owner_screenshot",
+    "automaticPreviewBuilds": "disabled_by_owner_screenshot",
+    "liveSettingsVerified": false,
+    "renameAuthorized": false
+  },
+  "web": {
+    "currentOrigin": "https://todo-pro.botanstudio.workers.dev",
+    "candidateOrigin": "https://nottiva.botanstudio.workers.dev",
+    "candidateAvailability": "unverified",
+    "apiPath": "/api",
+    "buildDirectory": "dist/nottiva/browser",
+    "legacyRuntimeEnv": "__TODO_PRO_ENV__",
+    "migrationOfBrowserSessions": "prohibited"
+  },
+  "database": {
+    "name": "todo-pro-db",
+    "binding": "DB",
+    "id": "334ac098-ef06-4fe5-9abd-090a878bacf6",
+    "migrationRequired": false,
+    "remoteMutationAuthorized": false
+  },
+  "clerk": {
+    "preserveApplication": true,
+    "preserveInstance": true,
+    "preserveUserIds": true,
+    "instanceType": "unverified",
+    "domainCompatibility": "unverified",
+    "productionKeysChangeAuthorized": false
+  },
+  "release": {
+    "ready": false,
+    "expectedPendingGates": 22,
+    "deployAuthorized": false,
+    "mergeAuthorized": false,
+    "externalChangesAuthorized": false
+  },
+  "candidateCors": {
+    "status": "reference_only_not_imported_by_runtime",
+    "productionOrigins": [
+      "https://todo-pro.botanstudio.workers.dev",
+      "https://nottiva.botanstudio.workers.dev"
+    ],
+    "developmentOrigins": [
+      "http://localhost:4200",
+      "http://localhost:8787",
+      "http://127.0.0.1:4200",
+      "http://127.0.0.1:8787"
+    ],
+    "methods": [
+      "GET",
+      "POST",
+      "PUT",
+      "PATCH",
+      "DELETE"
+    ],
+    "headers": [
+      "content-type",
+      "authorization"
+    ]
+  }
+}

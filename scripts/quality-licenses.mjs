@@ -2,7 +2,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
-import { buildNotice, loadReviewedSdk, loadNestedInventory, sourceDir, sourceFiles } from './prepare-web-notices.mjs';
+import { buildNotice, loadReviewedSdk, loadNestedInventory, sourceDir, sourceFiles, originalPath, publicPath } from './prepare-web-notices.mjs';
 
 const lock = JSON.parse(readFileSync('package-lock.json', 'utf8'));
 const counts = {};
@@ -41,8 +41,8 @@ function notices(dir) {
   });
 }
 const emitted = notices('dist');
-const publicNotice = emitted.find(e => e.path === join('dist', 'todo-list', 'browser', '3rdpartylicenses.txt'));
-const originalNotice = emitted.find(e => e.path === join('dist', 'todo-list', '3rdpartylicenses.txt'));
+const publicNotice = emitted.find(e => e.path === publicPath);
+const originalNotice = emitted.find(e => e.path === originalPath);
 const sdk = loadReviewedSdk();
 const expected = buildNotice(sdk);
 if (!publicNotice || !originalNotice || !readFileSync(publicNotice.path).equals(expected)) {

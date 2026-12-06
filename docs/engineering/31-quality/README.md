@@ -3,3 +3,11 @@
 Baseline e5ad5df: árvore não-docs idêntica à main 2ccfd2e; revisão estática confirma P0 ainda abertos. 1251 verificações experimentais anteriores reexecutadas em isolate JS, não Node/browser/DB; mais 40 regras comerciais novas, 71 T30 e 62 T28 revalidadas (não somar reexecuções como novos casos); 3 HTML idênticos. T12 e 4 suítes Python não reexecutadas no ambiente local, runner preparado. Container Node22.16.0 npm10.9.2, git DNS github.com falhou; lock exige Node24.15.0 ou alternativas suportadas. Não mascarar versão. Sem npm ci, build, cobertura, npm audit real, Playwright, Android, testes reais ou deploy local. 
 CI candidata versionada com reference runner + build/unit/audit e release manifest pendente; validar run real e habilitar required checks antes merge. Não usar credenciais produção. E2E legado envia e-mail de teste fixo e OTP mock; isolar rede e ambiente antes de automatizar. Nenhum merge/release/serviço pago. 
 Reproduzir node scripts/quality-reference.mjs; node scripts/quality-release-gate.mjs DEVE falhar enquanto pendências. T31 não declara produto pronto.
+## Zero Cost First — 06/12/2026
+Critérios adicionais nos gates existentes: capacidade/concorrência/saturação, ausência de IA/tradução remota e novos anexos, Notti local e catálogo aprovado. Manifesto inalterado. Ver [decisões](../../product/30-growth/zero-cost-first.md).
+
+## Mercado — revisão aprovada 06/12/2026
+Testar modelo mensal único, oferta R$ 5,99 nas três primeiras mensalidades elegíveis, depois R$ 9,98, no duplicate, sem anual/Free permanente, demo local zero Clerk/D1, quota2MiB candidata/reserva, expiração preserva leitura/export e rascunhos, beta15–20, teto50 sujeito a capacidade, métricas UX/carga. Ver [decisões](../../product/30-growth/market-positioning.md). 22 gates intactos.
+
+## Experiência — critérios adicionais de homologação
+Ver ../../design/29-onboarding/product-experience.md e architecture-review.md. Testar no-scroll normal e fallback acessível, originalidade/legibilidade, motion reduzido, compra verificável, onboarding com recibos duráveis, e-mail sem duplicidade/não bloqueante, isolamento owner e migração/rollback. 22 gates existentes intactos.
