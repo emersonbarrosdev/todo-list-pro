@@ -35,3 +35,6 @@ Estados aceitos: planned, in_progress, review, integrated, integrated_with_reser
 
 ## Experiência e arquitetura — 06/12/2026
 Ler ../../design/29-onboarding/product-experience.md e architecture-review.md. M01/M02/M03 identidade/schema/sync; M04 Originals; M05/M06 core/contexto; M08 Android; M09 compra verificada; M10 guia local; M11 descoberta/pós-venda/Notti/email; M12 testes. Nenhuma progressão.
+
+## Infraestrutura compartilhada
+Aplicar política global docs/standards/BOTAN_STUDIO_INFRASTRUCTURE_POLICY.md em cada módulo, conforme matriz docs/standards/nottiva-infrastructure-inventory.md. 30k/dia indicativo Nottiva, limiares compartilhados e locais harmonizados; sem novo serviço ou avanço de estado.

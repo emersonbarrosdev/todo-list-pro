@@ -24,3 +24,6 @@ https://supabase.com/docs/guides/auth/third-party/clerk
 https://supabase.com/docs/guides/database/connecting-to-postgres/pooling-and-limits
 https://developers.cloudflare.com/hyperdrive/platform/pricing/
 https://developers.cloudflare.com/hyperdrive/examples/connect-to-postgres/postgres-database-providers/supabase/
+
+## Orçamento compartilhado Botan Studio
+As projeções anteriores de 100k/dia são limites do provedor por conta, não capacidade dedicada da Nottiva. Adotar referência indicativa 30k/dia e incluir demais produtos, testes e bots. Ver docs/standards/BOTAN_STUDIO_INFRASTRUCTURE_POLICY.md e nottiva-infrastructure-inventory.md (caminho correto docs/standards/nottiva-infrastructure-inventory.md). Sem métricas privadas confirmadas.

@@ -1,0 +1,44 @@
+{
+  "version": "1.0",
+  "date": "2026-12-06",
+  "source": "docs/standards/BOTAN_STUDIO_INFRASTRUCTURE_POLICY.md",
+  "status": "approved_planning_only",
+  "scope": "shared_account",
+  "accountRequestsPerDay": 100000,
+  "reset": "00:00 UTC",
+  "indicativeAllocation": {
+    "nottiva": 30000,
+    "liguardei": 40000,
+    "starPulse": 15000,
+    "reserve": 15000
+  },
+  "providerGuaranteed": false,
+  "hardBlockFromEstimate": false,
+  "accountAndProductThresholds": [
+    50,
+    70,
+    85,
+    95
+  ],
+  "existingAdmissionThresholds": [
+    60,
+    80,
+    90
+  ],
+  "rule": "apply earlier applicable safeguard; global 85% optional reduction does not relax Nottiva 80% sales stop; 95% containment does not relax 90% preservation",
+  "usageObserved": null,
+  "unknownCapacityBlocksGrowth": true,
+  "includeOtherWorkers": true,
+  "includeTestsBotsAutomation": true,
+  "isolatedProducts": true,
+  "sharedCredentials": false,
+  "sharedUserData": false,
+  "paidActivation": false,
+  "automaticUpgrade": false,
+  "newAccountsToBypass": false,
+  "loadTestProduction": false,
+  "monitoringActivated": false,
+  "releaseGatesPending": 22,
+  "releaseReady": false,
+  "implementationAuthorized": false
+}

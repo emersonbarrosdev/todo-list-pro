@@ -66,5 +66,12 @@
       "beta",
       "features.localProductivity"
     ]
+  },
+  "sharedInfrastructure": {
+    "policy": "docs/standards/BOTAN_STUDIO_INFRASTRUCTURE_POLICY.md",
+    "reference": "docs/standards/botan-infrastructure-reference.json",
+    "workerRequestsDayScope": "account_shared",
+    "nottivaIndicativeRequestsDay": 30000,
+    "usageObserved": null
   }
 }

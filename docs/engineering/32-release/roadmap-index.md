@@ -37,3 +37,5 @@ T30 comercial prevalece sobre históricos T04–29. T31 fonte compartilhada e ga
 | 31 | [Abrir](../31-quality/README.md) | M00–M12 gates |
 | 32 | [Abrir](README.md) | M00–M12 implementação |
 Status: documentação/protótipos concluídos como fase de definição, P0/P1 funcional pendente. T04 exige P0/P1 validados no lançamento; adiar qualquer P1 comercial exige decisão explícita, não anunciar feature não homologada.
+## Botan Studio v1.0
+Todos os módulos consultam docs/standards/BOTAN_STUDIO_INFRASTRUCTURE_POLICY.md e inventário Nottiva. M01–M12 permanecem planejados, gates pendentes, nenhuma autorização de implementação.

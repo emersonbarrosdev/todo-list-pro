@@ -11,7 +11,8 @@
       "taskRefs": "T07,T31,T32",
       "status": "integrated_with_reservations",
       "prompt": "prompts/M00-quality-baseline.md",
-      "evidence": "../33-quality-baseline/owner-approval.md"
+      "evidence": "../33-quality-baseline/owner-approval.md",
+      "infrastructurePolicy": "Mandatory shared-account budget, isolated product data, measured capacity, no new services; see infrastructureRevision."
     },
     {
       "id": "M01",
@@ -25,7 +26,8 @@
       "prompt": "prompts/M01-contracts-auth.md",
       "zeroCostScope": "Contratos de quota/capacidade e admissão fail closed; planejar atualização coordenada da política compartilhada preservando baseline T30.",
       "marketScope": "Definir versionamento e entitlement servidor para demo local, beta, assinatura ativa/cancelada até fim pago, expirada leitura/exportação, desconhecida fail closed para crescimento; preservar identidade Clerk. Nenhuma implementação agora.",
-      "experienceScope": "Revisar architecture-review.md: Clerk identidade/sessões; sem duplicar auth/token, entitlement separado, owner server authoritative."
+      "experienceScope": "Revisar architecture-review.md: Clerk identidade/sessões; sem duplicar auth/token, entitlement separado, owner server authoritative.",
+      "infrastructurePolicy": "Mandatory shared-account budget, isolated product data, measured capacity, no new services; see infrastructureRevision."
     },
     {
       "id": "M02",
@@ -39,7 +41,8 @@
       "prompt": "prompts/M02-data-migration.md",
       "zeroCostScope": "Medir bytes físicos e lógicos, legado, índices, lixeira, recibos, reservas concorrentes e grandfathering; quota textual candidata 2MiB por assinante, sujeita à homologação; sem novos binários.",
       "marketScope": "Quota textual candidata 2MiB/assinante, reserva global antes de venda, legado preservado, nenhuma exclusão automática; D1 atual, port de persistência estreita para futura migração autorizada.",
-      "experienceScope": "Auditar legado e T09 protótipo, substituir regras comerciais históricas somente em migração nova autorizada; 2MiB candidato e reserva; FK owner+id, preservar bytes e rollback; tiles projeções, não tabela padrão."
+      "experienceScope": "Auditar legado e T09 protótipo, substituir regras comerciais históricas somente em migração nova autorizada; 2MiB candidato e reserva; FK owner+id, preservar bytes e rollback; tiles projeções, não tabela padrão.",
+      "infrastructurePolicy": "Mandatory shared-account budget, isolated product data, measured capacity, no new services; see infrastructureRevision."
     },
     {
       "id": "M03",
@@ -53,7 +56,8 @@
       "prompt": "prompts/M03-durable-sync.md",
       "zeroCostScope": "Controlar picos, retries e quota global; sem polling, preservar outbox, rascunhos e recuperação.",
       "marketScope": "Contexto conectado, rascunhos recuperáveis, status de confirmação real, outbox preservado após expiração, sem polling. Medir carga e concorrência.",
-      "experienceScope": "Recibos duráveis, revisions, outbox/draft, conflitos, sync status verdadeiro; marcos de onboarding derivados de ações reais; sem polling."
+      "experienceScope": "Recibos duráveis, revisions, outbox/draft, conflitos, sync status verdadeiro; marcos de onboarding derivados de ações reais; sem polling.",
+      "infrastructurePolicy": "Mandatory shared-account budget, isolated product data, measured capacity, no new services; see infrastructureRevision."
     },
     {
       "id": "M04",
@@ -67,7 +71,8 @@
       "status": "planned",
       "prompt": "prompts/M04-shell-design-i18n.md",
       "marketScope": "Captura rápida, caixa de entrada e navegação simples DEV/QA/TI; manter identidade oficial, PT/EN/ES e acessibilidade; sem divisão de planos no lançamento futuro.",
-      "experienceScope": "Nottiva Originals SVG UI/stickers/motion, duas direções candidatas, preservar marca, Apple HIG referência, Material/Android/WCAG, design calls e review; zero scroll normal onboarding com fallback acessível."
+      "experienceScope": "Nottiva Originals SVG UI/stickers/motion, duas direções candidatas, preservar marca, Apple HIG referência, Material/Android/WCAG, design calls e review; zero scroll normal onboarding com fallback acessível.",
+      "infrastructurePolicy": "Mandatory shared-account budget, isolated product data, measured capacity, no new services; see infrastructureRevision."
     },
     {
       "id": "M05",
@@ -82,7 +87,8 @@
       "prompt": "prompts/M05-tasks-organization.md",
       "zeroCostScope": "Templates DEV/QA e regras locais explicáveis; evidência textual e links literais, sem anexos novos.",
       "marketScope": "P0 captura, contexto conectado, pesquisa, templates DEV/QA; P1 candidatos relatórios de bug/PR/daily/commit determinísticos. Validar valor e evitar duplicação. Nenhuma integração externa automática.",
-      "experienceScope": "Core captura→conecta→executa→conclui; primeira atividade título mínimo, captura rápida, templates e contexto; não sobrecarregar novo usuário."
+      "experienceScope": "Core captura→conecta→executa→conclui; primeira atividade título mínimo, captura rápida, templates e contexto; não sobrecarregar novo usuário.",
+      "infrastructurePolicy": "Mandatory shared-account budget, isolated product data, measured capacity, no new services; see infrastructureRevision."
     },
     {
       "id": "M06",
@@ -97,7 +103,8 @@
       "prompt": "prompts/M06-notes-legacy.md",
       "zeroCostScope": "Legado preservado; nenhum novo anexo ou KV/R2.",
       "marketScope": "Vínculos de notas/snippets/referências, busca e exportação; sem novos anexos, preservar legado e direitos após expiração, quota candidata 2MiB agregada.",
-      "experienceScope": "Contexto vinculado a atividade, nota/snippet/link e recuperação; não anexar imagens novas, preservar legado."
+      "experienceScope": "Contexto vinculado a atividade, nota/snippet/link e recuperação; não anexar imagens novas, preservar legado.",
+      "infrastructurePolicy": "Mandatory shared-account budget, isolated product data, measured capacity, no new services; see infrastructureRevision."
     },
     {
       "id": "M07",
@@ -111,7 +118,8 @@
       "prompt": "prompts/M07-calendar-reminders.md",
       "marketScope": "Calendário e agenda na assinatura única; leitura/exportação após expiração.",
       "experienceScope": "Permissões contextuais e acessibilidade.",
-      "zeroCostScope": "Notificações locais sem polling."
+      "zeroCostScope": "Notificações locais sem polling.",
+      "infrastructurePolicy": "Mandatory shared-account budget, isolated product data, measured capacity, no new services; see infrastructureRevision."
     },
     {
       "id": "M08",
@@ -128,7 +136,8 @@
       "prompt": "prompts/M08-android-platform.md",
       "zeroCostScope": "ML Kit somente local homologado, offline e store assets; sem upload novo de imagens; preservar screenshots promocionais.",
       "marketScope": "Continuidade Web/Android com uma conta e entitlement, recuperação offline; assets Google Play preservados; beta 15–20; tradução local quando homologada.",
-      "experienceScope": "Material/Android edge-to-edge/insets, IME, back, 48dp, TalkBack, reduced motion, real device; HIG referência, sem iOS novo."
+      "experienceScope": "Material/Android edge-to-edge/insets, IME, back, 48dp, TalkBack, reduced motion, real device; HIG referência, sem iOS novo.",
+      "infrastructurePolicy": "Mandatory shared-account budget, isolated product data, measured capacity, no new services; see infrastructureRevision."
     },
     {
       "id": "M09",
@@ -144,7 +153,8 @@
       "prompt": "prompts/M09-billing-entitlement.md",
       "zeroCostScope": "Reservar capacidade antes de vender; preço mensal vigente no planejamento market-policy.json; sem cobrança real.",
       "marketScope": "Assinatura mensal única R$ 5,99 nas três primeiras mensalidades, depois R$ 9,98; sem assinatura anual ou trial cloud; validar preço posterior, recorrência, promoção única, cancelamento, reembolso, restore, direitos de exportação, impedir duplicidade e reservar capacidade antes de vender. Até50 clientes após homologação. Retenção pendente, sem descarte. Sandbox/RTDN/custo antes de venda. Não ativar pagamentos.",
-      "experienceScope": "Tela compra confirmada autoral só após server entitlement verificado, pending/failure/restore distintos, idempotência, CTA criar primeira atividade, evento de boas-vindas mínimo; sem cobrança/email real."
+      "experienceScope": "Tela compra confirmada autoral só após server entitlement verificado, pending/failure/restore distintos, idempotência, CTA criar primeira atividade, evento de boas-vindas mínimo; sem cobrança/email real.",
+      "infrastructurePolicy": "Mandatory shared-account budget, isolated product data, measured capacity, no new services; see infrastructureRevision."
     },
     {
       "id": "M10",
@@ -160,7 +170,8 @@
       "prompt": "prompts/M10-intelligence.md",
       "zeroCostScope": "Somente produtividade determinística e tradução local homologada; nenhuma IA/tradução remota.",
       "marketScope": "Regras locais e tradução local homologada, disponíveis ao assinante, sem divisão de planos nem IA/tradução remota; preservar conteúdo e custos.",
-      "experienceScope": "Notti e orientações determinísticas, ajuda no contexto, nenhum LLM remoto."
+      "experienceScope": "Notti e orientações determinísticas, ajuda no contexto, nenhum LLM remoto.",
+      "infrastructurePolicy": "Mandatory shared-account budget, isolated product data, measured capacity, no new services; see infrastructureRevision."
     },
     {
       "id": "M11",
@@ -177,7 +188,8 @@
       "prompt": "prompts/M11-landing-onboarding-growth-support.md",
       "zeroCostScope": "Notti determinístico gratuito, capacidade e beta controlado.",
       "marketScope": "Workspace pessoal tecnologia BR; demo estática sintética sem conta/Clerk/D1/cartão/checkout; R$ 5,99 nas três primeiras mensalidades, depois R$ 9,98 transparente, sem assinatura anual ou plano gratuito permanente. Notti gratuito determinístico, entrevistas, beta15–20, usabilidade, retenção/preço, painel capacidade. Sem anúncios pagos.",
-      "experienceScope": "Descoberta opcional até3 telas candidatas, demo local, pós-compra onboarding prático 3 passos, dismiss/resume, Notti, pós-venda e boas-vindas PT/EN/ES; Resend candidato não ativado, falha email não bloqueia acesso."
+      "experienceScope": "Descoberta opcional até3 telas candidatas, demo local, pós-compra onboarding prático 3 passos, dismiss/resume, Notti, pós-venda e boas-vindas PT/EN/ES; Resend candidato não ativado, falha email não bloqueia acesso.",
+      "infrastructurePolicy": "Mandatory shared-account budget, isolated product data, measured capacity, no new services; see infrastructureRevision."
     },
     {
       "id": "M12",
@@ -195,7 +207,8 @@
       "prompt": "prompts/M12-release-homologation.md",
       "zeroCostScope": "Comprovar custo/capacidade, stress/quotas, ausência de integração IA/tradução remota e novos anexos, catálogo, privacidade e Google Play; todos os gates obrigatórios.",
       "marketScope": "Validar oferta, entitlement e acesso pós-expiração, capacidade/carga, UX, preço, 15–20 beta, até50 pagantes condicionados, políticas Play, zero custos recorrentes não autorizados. Manter 22 gates e aprovação independente. Nenhuma publicação.",
-      "experienceScope": "Testes de autoria/legibilidade/a11y, viewport e no scroll normal, movimento reduzido, compra/restore, milestones duráveis, email idempotente, arquitetura, capacidade e políticas Play vigentes; não liberar gates sem evidência."
+      "experienceScope": "Testes de autoria/legibilidade/a11y, viewport e no scroll normal, movimento reduzido, compra/restore, milestones duráveis, email idempotente, arquitetura, capacidade e políticas Play vigentes; não liberar gates sem evidência.",
+      "infrastructurePolicy": "Mandatory shared-account budget, isolated product data, measured capacity, no new services; see infrastructureRevision."
     }
   ],
   "planningRevision": {
@@ -219,6 +232,13 @@
     "contract": "../../design/29-onboarding/experience-policy.json",
     "architecture": "../../design/29-onboarding/architecture-review.md",
     "agentGuide": "../../design/29-onboarding/agent-experience-guide.md",
+    "implementationAuthorized": false
+  },
+  "infrastructureRevision": {
+    "version": "1.0",
+    "policy": "../../standards/BOTAN_STUDIO_INFRASTRUCTURE_POLICY.md",
+    "reference": "../../standards/botan-infrastructure-reference.json",
+    "inventory": "../../standards/nottiva-infrastructure-inventory.md",
     "implementationAuthorized": false
   }
 }

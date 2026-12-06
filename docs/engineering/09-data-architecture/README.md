@@ -19,3 +19,6 @@ Copy-on-write de conteúdo imutável deduplicado somente por conta, contagem ló
 
 ## Revisão arquitetural — 06/12/2026
 Ver ../../design/29-onboarding/architecture-review.md. Legado e protótipo não equivalem a runtime homologado. Revisar regras Free/PRO antigas para assinatura mensal única, 2MiB candidato, entitlement e reservas, preservar Clerk como autoridade de sessões e D1 como dados; tiles são projeção UI, sem tabela por default. Nenhuma migração executada.
+
+## Botan Studio
+Consultar docs/standards/BOTAN_STUDIO_INFRASTRUCTURE_POLICY.md e docs/standards/nottiva-infrastructure-inventory.md: D1 exclusivo Nottiva, quotas agregadas da conta, isolamento de produto/ambiente, restore testado, nenhuma migração automática.
