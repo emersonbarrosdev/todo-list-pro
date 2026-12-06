@@ -72,7 +72,8 @@
       "prompt": "prompts/M04-shell-design-i18n.md",
       "marketScope": "Captura rápida, caixa de entrada e navegação simples DEV/QA/TI; manter identidade oficial, PT/EN/ES e acessibilidade; sem divisão de planos no lançamento futuro.",
       "experienceScope": "Nottiva Originals SVG UI/stickers/motion, duas direções candidatas, preservar marca, Apple HIG referência, Material/Android/WCAG, design calls e review; zero scroll normal onboarding com fallback acessível.",
-      "infrastructurePolicy": "Mandatory shared-account budget, isolated product data, measured capacity, no new services; see infrastructureRevision."
+      "infrastructurePolicy": "Mandatory shared-account budget, isolated product data, measured capacity, no new services; see infrastructureRevision.",
+      "zeroCostScope": "Assets locais, temas e idiomas sem serviços pagos, tradução remota ou polling; preservar acessibilidade e orçamento compartilhado."
     },
     {
       "id": "M05",

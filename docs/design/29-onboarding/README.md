@@ -9,7 +9,7 @@ Reproduzir node docs/design/29-onboarding/checks.mjs. Protótipo HTML PT-BR em m
 Notti público/gratuito determinístico, suporte humano, sem LLM ou novos anexos; beta 10–20 e validação de valor/preço sem cobrança. Ver [decisões](../../product/30-growth/zero-cost-first.md).
 
 ## Mercado — revisão posterior aprovada 06/12/2026
-Demo estática local sintética sem cadastro/cartão/Clerk/D1, sem Free permanente/PRO/trial cloud; mensal599x3/998, Notti determinístico gratuito, beta15–20, entrevistas e retenção. Ver ../../product/30-growth/market-positioning.md.
+Demo estática local sintética sem cadastro/cartão/Clerk/D1, sem Free permanente/PRO/trial cloud; mensal R$ 5,99 nas três primeiras mensalidades elegíveis, depois R$ 9,98, Notti determinístico gratuito, beta15–20, entrevistas e retenção. Ver ../../product/30-growth/market-positioning.md.
 
 ## Experiência permanente — 06/12/2026
 [Contrato](product-experience.md), [referência](experience-policy.json), [arquitetura](architecture-review.md), [guia de agentes](agent-experience-guide.md). Prevalece no planejamento futuro: descoberta opcional até3 telas, sem scroll normal/fallback acessível, celebração após verificação, onboarding contextual e suporte pós-venda. Nenhuma integração ativada.

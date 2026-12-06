@@ -16,7 +16,7 @@
 | M07 | P1 | Calendário e lembretes locais com datas civis e recorrência. | M05 | [Executar](prompts/M07-calendar-reminders.md) |
 | M08 | P1 | Android nativo híbrido e adaptadores offline homologados. | M03, M04, M06, M07 | [Executar](prompts/M08-android-platform.md) |
 | M09 | P1 | Assinatura Web/Android verificável e direitos seguros. | M02, M03, M08 | [Executar](prompts/M09-billing-entitlement.md) |
-| M10 | P1 | Tradução e assistente PRO com privacidade e custo controlado. | M06, M08, M09 | [Executar](prompts/M10-intelligence.md) |
+| M10 | P1 | Produtividade determinística e tradução local condicionada à homologação. | M06, M08, M09 | [Executar](prompts/M10-intelligence.md) |
 | M11 | P1 | Landing, ativação, Notti e administração privados. | M04, M05, M06, M09 | [Executar](prompts/M11-landing-onboarding-growth-support.md) |
 | M12 | P0 release | Homologar todos os fluxos e preparar release reproduzível. | M07, M08, M09, M10, M11 | [Executar](prompts/M12-release-homologation.md) |
 ## Critérios transversais

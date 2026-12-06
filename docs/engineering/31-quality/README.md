@@ -7,7 +7,7 @@ Reproduzir node scripts/quality-reference.mjs; node scripts/quality-release-gate
 Critérios adicionais nos gates existentes: capacidade/concorrência/saturação, ausência de IA/tradução remota e novos anexos, Notti local e catálogo aprovado. Manifesto inalterado. Ver [decisões](../../product/30-growth/zero-cost-first.md).
 
 ## Mercado — revisão aprovada 06/12/2026
-Testar modelo mensal único, oferta 599x3/998, no duplicate, sem anual/Free permanente, demo local zero Clerk/D1, quota2MiB candidata/reserva, expiração preserva leitura/export e rascunhos, beta15–20, teto50 sujeito a capacidade, métricas UX/carga. Ver [decisões](../../product/30-growth/market-positioning.md). 22 gates intactos.
+Testar modelo mensal único, oferta R$ 5,99 nas três primeiras mensalidades elegíveis, depois R$ 9,98, no duplicate, sem anual/Free permanente, demo local zero Clerk/D1, quota2MiB candidata/reserva, expiração preserva leitura/export e rascunhos, beta15–20, teto50 sujeito a capacidade, métricas UX/carga. Ver [decisões](../../product/30-growth/market-positioning.md). 22 gates intactos.
 
 ## Experiência — critérios adicionais de homologação
 Ver ../../design/29-onboarding/product-experience.md e architecture-review.md. Testar no-scroll normal e fallback acessível, originalidade/legibilidade, motion reduzido, compra verificável, onboarding com recibos duráveis, e-mail sem duplicidade/não bloqueante, isolamento owner e migração/rollback. 22 gates existentes intactos.
