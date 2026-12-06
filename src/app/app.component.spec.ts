@@ -18,9 +18,9 @@ describe('AppComponent', () => {
     expect(app).toBeTruthy();
   });
 
-  it(`should have title 'TODO PRO'`, () => {
+  it(`should have title 'Nottiva'`, () => {
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
-    expect(app.title).toBe('TODO PRO');
+    expect(app.title).toBe('Nottiva');
   });
 });

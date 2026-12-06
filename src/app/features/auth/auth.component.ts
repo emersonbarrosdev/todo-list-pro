@@ -15,13 +15,9 @@ import { environment } from '../../../environments/environment';
       <div class="auth-card">
         <!-- Logo -->
         <div class="auth-brand">
-          <div class="brand-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
-          </div>
-          <h1 class="brand-title">TODO <span class="highlight">PRO</span></h1>
-          <p class="brand-subtitle">Simplicidade, velocidade e foco nas suas tarefas.</p>
+          <img class="brand-icon" src="favicon.svg" width="44" height="44" alt="" />
+          <h1 class="brand-title">Nottiva</h1>
+          <p class="brand-subtitle">Suas ideias em ação.</p>
         </div>
 
         <!-- Step 1: Email Form -->
@@ -186,7 +182,7 @@ import { environment } from '../../../environments/environment';
       height: 44px;
       margin: 0 auto 0.85rem;
       border-radius: var(--radius-md);
-      background: var(--primary);
+      background: transparent;
       display: flex;
       align-items: center;
       justify-content: center;
