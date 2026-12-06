@@ -2,7 +2,7 @@
 
 > Planejamento vigente: consultar docs/engineering/32-release/strategy-authority.md. Especificações comerciais anteriores são históricas; não implementar divisão de planos ou preços antigos. Nenhuma autorização de publicação.
 
-> T33.9 (branch de preparação, ainda sem integração): identidade interna Nottiva, pacote/projeto Angular `nottiva`, build `dist/nottiva/browser`, kit oficial v1. Recursos externos continuam `todo-list-pro`, Worker `todo-pro`, D1 `todo-pro-db`, instância Clerk e URL antigas. Consulte [escopo e compatibilidade](docs/engineering/33-technical-identity/README.md). Não publicar nem executar migrações remotas sem autorização.
+> T33.9 (branch de preparação, ainda sem integração): identidade interna Nottiva, pacote/projeto Angular `nottiva`, build `dist/nottiva/browser`, kit oficial v1. O repositório GitHub já é `emersonbarrosdev/nottiva`; Worker `todo-pro`, D1 `todo-pro-db`, instância Clerk e URL legada permanecem inalterados. Consulte [escopo e compatibilidade](docs/engineering/33-technical-identity/README.md). Não publicar nem executar migrações remotas sem autorização.
 
 > **Status:** planejamento T01–T32 consolidado; o código executável atual ainda é o legado TODO PRO. Não é uma release Nottiva pronta. [Plano mestre](docs/engineering/32-release/README.md) · [Backlog e prompts](docs/engineering/32-release/backlog.md) · [Política comercial](docs/product/30-growth/commercial-policy.md) · [Gate de publicação](docs/engineering/31-quality/release-status.json). Abaixo, documentação histórica do runtime legado; não confundir autosave/mock/claims antigos com requisitos vigentes. Nenhum merge main ou publicação autorizado.
 
@@ -68,7 +68,7 @@
 ```bash
 # 1. Clonar repositório
 git clone https://github.com/emersonbarrosdev/nottiva.git
-cd todo-list-pro
+cd nottiva
 
 # 2. Selecionar Node real e instalar dependências
 nvm install
