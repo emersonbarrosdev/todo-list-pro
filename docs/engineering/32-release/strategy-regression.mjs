@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 export function validateStrategy({z,m,u,b,g,files,prompts,assets,manifest}){
- const c=m.commercial;const yes=(v,n)=>assert.equal(v,true,n);
+ const c=m.commercial;const yes=(v,n)=>assert.ok(v,n);
  yes(c.currency==="BRL"&&c.plan==="single_monthly"&&c.introCents===599&&c.introPaidMonths===3&&c.regularCents===998,"price");
  for(const k of ["annualEnabled","permanentFree","proTier","trialCloud","salesEnabled"])assert.equal(c[k],false,k);
  for(const k of ["local","synthetic"])assert.equal(c.demo[k],true,k);
