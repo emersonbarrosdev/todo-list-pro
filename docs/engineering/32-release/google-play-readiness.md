@@ -41,3 +41,6 @@ Sem IA generativa remota, fallback de tradução remota ou novos anexos de usuá
 
 ## Mercado — revisão aprovada 06/12/2026
 Planejamento futuro: mensal único 599x3/998, promoção introdutória elegível e preço regular claros, sem anual ou plano Free/PRO; beta15–20 e requisitos Play efetivos, conta única, restore/cancelamento/exportação; sem ativar cobrança. Leia ../../product/30-growth/market-positioning.md.
+
+## Diretrizes permanentes de UX
+Ver ../../design/29-onboarding/product-experience.md. Material/Android core quality, acessibilidade, insets e IME, compra verificada e estados distintos, cancelamento e restore; Apple HIG referência, sem novo escopo iOS. Nenhum upload/compra autorizado.

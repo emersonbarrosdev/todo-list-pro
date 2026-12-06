@@ -35,3 +35,6 @@ Ler docs/product/30-growth/zero-cost-first.md e zero-cost-policy.json. Comprovar
 
 ## Revisão de mercado aprovada — 06/12/2026 11h44 BRT (prevalece sobre escopo comercial anterior)
 Leia docs/product/30-growth/market-positioning.md, market-policy.json e infrastructure-comparison.md. Validar oferta, entitlement e acesso pós-expiração, capacidade/carga, UX, preço, 15–20 beta, até50 pagantes condicionados, políticas Play, zero custos recorrentes não autorizados. Manter 22 gates e aprovação independente. Nenhuma publicação.
+
+## Diretrizes permanentes de produto e experiência — 06/12/2026
+Leitura obrigatória: docs/design/29-onboarding/product-experience.md, experience-policy.json, architecture-review.md e agent-experience-guide.md. Testes de autoria/legibilidade/a11y, viewport e no scroll normal, movimento reduzido, compra/restore, milestones duráveis, email idempotente, arquitetura, capacidade e políticas Play vigentes; não liberar gates sem evidência. Sem execução nesta revisão.

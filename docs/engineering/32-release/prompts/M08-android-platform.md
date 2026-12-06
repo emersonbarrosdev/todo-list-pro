@@ -35,3 +35,6 @@ Ler docs/product/30-growth/zero-cost-first.md e zero-cost-policy.json. ML Kit so
 
 ## Revisão de mercado aprovada — 06/12/2026 11h44 BRT (prevalece sobre escopo comercial anterior)
 Leia docs/product/30-growth/market-positioning.md, market-policy.json e infrastructure-comparison.md. Continuidade Web/Android com uma conta e entitlement, recuperação offline; assets Google Play preservados; beta 15–20; tradução local quando homologada.
+
+## Diretrizes permanentes de produto e experiência — 06/12/2026
+Leitura obrigatória: docs/design/29-onboarding/product-experience.md, experience-policy.json, architecture-review.md e agent-experience-guide.md. Material/Android edge-to-edge/insets, IME, back, 48dp, TalkBack, reduced motion, real device; HIG referência, sem iOS novo. Sem execução nesta revisão.

@@ -32,3 +32,6 @@ Ler docs/product/30-growth/zero-cost-first.md e zero-cost-policy.json. Controlar
 
 ## Revisão de mercado aprovada — 06/12/2026 11h44 BRT (prevalece sobre escopo comercial anterior)
 Leia docs/product/30-growth/market-positioning.md, market-policy.json e infrastructure-comparison.md. Contexto conectado, rascunhos recuperáveis, status de confirmação real, outbox preservado após expiração, sem polling. Medir carga e concorrência.
+
+## Diretrizes permanentes de produto e experiência — 06/12/2026
+Leitura obrigatória: docs/design/29-onboarding/product-experience.md, experience-policy.json, architecture-review.md e agent-experience-guide.md. Recibos duráveis, revisions, outbox/draft, conflitos, sync status verdadeiro; marcos de onboarding derivados de ações reais; sem polling. Sem execução nesta revisão.

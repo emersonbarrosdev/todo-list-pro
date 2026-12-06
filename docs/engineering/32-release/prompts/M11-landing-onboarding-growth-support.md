@@ -32,3 +32,6 @@ Ler docs/product/30-growth/zero-cost-first.md e zero-cost-policy.json. Notti FAQ
 
 ## Revisão de mercado aprovada — 06/12/2026 11h44 BRT (prevalece sobre escopo comercial anterior)
 Leia docs/product/30-growth/market-positioning.md, market-policy.json e infrastructure-comparison.md. Workspace pessoal tecnologia BR; demo estática sintética sem conta/Clerk/D1/cartão/checkout; mensal599x3/998 transparente, sem anual/Free/PRO. Notti gratuito determinístico, entrevistas, beta15–20, usabilidade, retenção/preço, painel capacidade. Sem anúncios pagos.
+
+## Diretrizes permanentes de produto e experiência — 06/12/2026
+Leitura obrigatória: docs/design/29-onboarding/product-experience.md, experience-policy.json, architecture-review.md e agent-experience-guide.md. Descoberta opcional até3 telas candidatas, demo local, pós-compra onboarding prático 3 passos, dismiss/resume, Notti, pós-venda e boas-vindas PT/EN/ES; Resend candidato não ativado, falha email não bloqueia acesso. Sem execução nesta revisão.

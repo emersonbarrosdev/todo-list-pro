@@ -29,3 +29,6 @@ Não reescrever tudo de uma vez, não liberar tema Dark gratuito, não bloquear 
 
 ## Revisão de mercado aprovada — 06/12/2026 11h44 BRT (prevalece sobre escopo comercial anterior)
 Leia docs/product/30-growth/market-positioning.md, market-policy.json e infrastructure-comparison.md. Captura rápida, caixa de entrada e navegação simples DEV/QA/TI; manter identidade oficial, PT/EN/ES e acessibilidade; sem nomenclatura comercial Free/PRO no lançamento futuro.
+
+## Diretrizes permanentes de produto e experiência — 06/12/2026
+Leitura obrigatória: docs/design/29-onboarding/product-experience.md, experience-policy.json, architecture-review.md e agent-experience-guide.md. Nottiva Originals SVG UI/stickers/motion, duas direções candidatas, preservar marca, Apple HIG referência, Material/Android/WCAG, design calls e review; zero scroll normal onboarding com fallback acessível. Sem execução nesta revisão.

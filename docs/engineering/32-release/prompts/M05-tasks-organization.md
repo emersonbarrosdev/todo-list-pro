@@ -32,3 +32,6 @@ Ler docs/product/30-growth/zero-cost-first.md e zero-cost-policy.json. Templates
 
 ## Revisão de mercado aprovada — 06/12/2026 11h44 BRT (prevalece sobre escopo comercial anterior)
 Leia docs/product/30-growth/market-positioning.md, market-policy.json e infrastructure-comparison.md. P0 captura, contexto conectado, pesquisa, templates DEV/QA; P1 candidatos relatórios de bug/PR/daily/commit determinísticos. Validar valor e evitar duplicação. Nenhuma integração externa automática.
+
+## Diretrizes permanentes de produto e experiência — 06/12/2026
+Leitura obrigatória: docs/design/29-onboarding/product-experience.md, experience-policy.json, architecture-review.md e agent-experience-guide.md. Core captura→conecta→executa→conclui; primeira atividade título mínimo, captura rápida, templates e contexto; não sobrecarregar novo usuário. Sem execução nesta revisão.

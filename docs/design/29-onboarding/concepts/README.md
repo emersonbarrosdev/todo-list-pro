@@ -1,0 +1,2 @@
+# Estudos Nottiva Originals
+Duas pranchas vetoriais autorais criadas nesta revisão (captura, conexão, conclusão), sem dependências, sem referência externa e sem alteração de marca v1. Papel em movimento (A) e Trama de contexto (B); não homologadas, não usadas no runtime. Escolha do proprietário e revisão de legibilidade/contraste/proveniência pendentes. Não são biblioteca completa nem assets finais. Fontes SVG editáveis.

@@ -31,3 +31,6 @@ Ler docs/product/30-growth/zero-cost-first.md. Manter bloqueio de novos anexos, 
 
 ## Revisão de mercado aprovada — 06/12/2026 11h44 BRT (prevalece sobre escopo comercial anterior)
 Leia docs/product/30-growth/market-positioning.md, market-policy.json e infrastructure-comparison.md. Vínculos de notas/snippets/referências, busca e exportação; sem novos anexos, preservar legado e direitos após expiração, quota candidata 2MiB agregada.
+
+## Diretrizes permanentes de produto e experiência — 06/12/2026
+Leitura obrigatória: docs/design/29-onboarding/product-experience.md, experience-policy.json, architecture-review.md e agent-experience-guide.md. Contexto vinculado a atividade, nota/snippet/link e recuperação; não anexar imagens novas, preservar legado. Sem execução nesta revisão.

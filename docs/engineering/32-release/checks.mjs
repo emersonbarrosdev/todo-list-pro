@@ -31,3 +31,13 @@ check("zero cost and disabled features",market.infra.recurringBRL===0&&!market.i
 check("commercial validation required",["interviews","beta","usability","retention","price","capacity"].every(k=>market.validation[k]===true));
 check("no authority to implement or deploy",!market.release.implementationAuthorized&&!market.release.deployAuthorized&&!market.release.ready&&market.release.pendingGates===22);
 console.log("MARKET_PLANNING_REFERENCE verified ("+checks.length+" total checks)");
+
+const ux=JSON.parse(readFileSync(new URL("../../design/29-onboarding/experience-policy.json",import.meta.url),"utf8"));
+check("experience references",b.experienceRevision.version===ux.version&&[b.experienceRevision.reference,b.experienceRevision.contract,b.experienceRevision.architecture,b.experienceRevision.agentGuide].every(p=>existsSync(fileURLToPath(new URL(p,import.meta.url)))));
+check("core and first useful action",ux.core.job==="capture_connected_work_context"&&ux.core.firstAction==="create_activity"&&ux.core.cycle.join(",")==="capture,connect,execute,complete");
+check("originals and platform scope",ux.design.svgLocal&&!ux.design.externalGenerationRuntime&&!ux.design.genericDecorativeAssets&&ux.design.recognizableUniversalControls&&ux.design.designReviewRequired&&ux.platforms.release.join(",")==="web,android"&&ux.platforms.wcag==="2.2 AA");
+check("optional discovery and accessibility",ux.discovery.optional&&ux.discovery.skip&&ux.discovery.demoDirect&&ux.discovery.maxInitialStepsCandidate===3&&!ux.discovery.scrollNormal&&ux.discovery.accessibleOverflowFallback);
+check("verified purchase and guidance",ux.purchase.confirmedByServer&&ux.purchase.celebrationOncePerFirstVerifiedPurchase&&ux.purchase.reducedMotionStatic&&ux.purchase.pendingDistinct&&ux.purchase.restoreDistinct&&ux.guidance.inApp&&ux.guidance.dismissResume&&ux.guidance.existingNoForcedRestart&&ux.guidance.deterministic);
+check("identity, persistence and quota",ux.architecture.identity==="clerk"&&ux.architecture.persistence==="d1"&&ux.architecture.singleAuthoritativeStore&&!ux.architecture.rawSessionTokensInD1&&ux.architecture.quotaCandidateBytes===2097152);
+check("experience does not grant authority",!ux.release.implementationAuthorized&&!ux.release.deployAuthorized&&!ux.release.externalActivationAuthorized&&!ux.release.ready&&ux.release.pendingGates===22);
+console.log("EXPERIENCE_PLANNING_REFERENCE verified ("+checks.length+" total checks)");

@@ -30,3 +30,6 @@ Estados aceitos: planned, in_progress, review, integrated, integrated_with_reser
 
 ## Mercado — revisão aprovada 06/12/2026 11h44 BRT
 [Escopo](../../product/30-growth/market-positioning.md). M01 entitlement; M02 quota2MiB e reserva; M03 sync durável; M04 captura; M05/M06 contexto DEV/QA e busca/templates; M09 mensal599x3/998 sem anual/Free/PRO; M10 regras locais; M11 demo local/Notti/beta15–20; M12 validar usabilidade, preço, capacidade (até50 condicionados), recuperação e Play. Sem mudança DAG/estado/gates.
+
+## Experiência e arquitetura — 06/12/2026
+Ler ../../design/29-onboarding/product-experience.md e architecture-review.md. M01/M02/M03 identidade/schema/sync; M04 Originals; M05/M06 core/contexto; M08 Android; M09 compra verificada; M10 guia local; M11 descoberta/pós-venda/Notti/email; M12 testes. Nenhuma progressão.

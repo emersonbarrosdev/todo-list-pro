@@ -32,3 +32,6 @@ Ler docs/product/30-growth/zero-cost-first.md e zero-cost-policy.json. Contratos
 
 ## Revisão de mercado aprovada — 06/12/2026 11h44 BRT (prevalece sobre escopo comercial anterior)
 Leia docs/product/30-growth/market-positioning.md, market-policy.json e infrastructure-comparison.md. Definir versionamento e entitlement servidor para demo local, beta, assinatura ativa/cancelada até fim pago, expirada leitura/exportação, desconhecida fail closed para crescimento; preservar identidade Clerk. Nenhuma implementação agora.
+
+## Diretrizes permanentes de produto e experiência — 06/12/2026
+Leitura obrigatória: docs/design/29-onboarding/product-experience.md, experience-policy.json, architecture-review.md e agent-experience-guide.md. Revisar architecture-review.md: Clerk identidade/sessões; sem duplicar auth/token, entitlement separado, owner server authoritative. Sem execução nesta revisão.
