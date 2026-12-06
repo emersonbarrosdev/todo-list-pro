@@ -1,5 +1,7 @@
 # Nottiva — evolução do TODO PRO
 
+> T33.9 (branch de preparação, ainda sem integração): identidade interna Nottiva, pacote/projeto Angular `nottiva`, build `dist/nottiva/browser`, kit oficial v1. Recursos externos continuam `todo-list-pro`, Worker `todo-pro`, D1 `todo-pro-db`, instância Clerk e URL antigas. Consulte [escopo e compatibilidade](docs/engineering/33-technical-identity/README.md). Não publicar nem executar migrações remotas sem autorização.
+
 > **Status:** planejamento T01–T32 consolidado; o código executável atual ainda é o legado TODO PRO. Não é uma release Nottiva pronta. [Plano mestre](docs/engineering/32-release/README.md) · [Backlog e prompts](docs/engineering/32-release/backlog.md) · [Política comercial](docs/product/30-growth/commercial-policy.md) · [Gate de publicação](docs/engineering/31-quality/release-status.json). Abaixo, documentação histórica do runtime legado; não confundir autosave/mock/claims antigos com requisitos vigentes. Nenhum merge main ou publicação autorizado.
 
 ## Runtime legado — documentação histórica
@@ -148,7 +150,7 @@ Para compilar e publicar:
 npm run deploy
 ```
 
-Consulte [FREE_TIER.md](file:///c:/Users/emers/PROJETOS/APLICA%C3%87%C3%95ES/todo-list-pro/FREE_TIER.md) para detalhes de cotas gratuitas e boas práticas.
+Consulte [FREE_TIER.md](FREE_TIER.md) para detalhes de cotas gratuitas e boas práticas.
 
 ### Toolchain de testes e extração (M00)
 O comando oficial de testes deste repositório é `npm test` (Vitest direto, incluindo Worker e domínio), não `ng test`. O target Karma legado foi removido para não indicar suporte a um runner ausente. Use `npm run test:watch` para modo contínuo. `ng extract-i18n` também não é suportado: a aplicação ainda não utiliza `@angular/localize` nem marcadores Angular i18n. O target legado foi removido; o catálogo e a ferramenta de extração serão definidos no módulo de internacionalização M04. A tentativa com o builder moderno confirmou a ausência de `@angular/localize` (CI 47442847529). Nenhuma atualização de stack ou dependência adicional para Karma.

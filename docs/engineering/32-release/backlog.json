@@ -9,8 +9,9 @@
       "priority": "P0",
       "dependsOn": [],
       "taskRefs": "T07,T31,T32",
-      "status": "planned",
-      "prompt": "prompts/M00-quality-baseline.md"
+      "status": "integrated_with_reservations",
+      "prompt": "prompts/M00-quality-baseline.md",
+      "evidence": "../33-quality-baseline/owner-approval.md"
     },
     {
       "id": "M01",
