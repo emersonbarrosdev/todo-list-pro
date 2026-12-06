@@ -1,3 +1,4 @@
+import { fixtureProviders } from '../../../testing/fixtures';
 import { describe, it, expect, beforeEach } from 'vitest';
 import { TestBed } from '@angular/core/testing';
 import { ProjectService } from './project.service';
@@ -11,7 +12,7 @@ describe('ProjectService', () => {
   beforeEach(() => {
     localStorage.clear();
     TestBed.configureTestingModule({
-      providers: [ProjectService, ApiClientService, AuthService, ClerkService],
+      providers: [ProjectService, ApiClientService, AuthService, ClerkService, ...fixtureProviders],
     });
     service = TestBed.inject(ProjectService);
   });

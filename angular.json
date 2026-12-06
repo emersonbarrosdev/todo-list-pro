@@ -55,6 +55,12 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "e2e": {
+              "browser": "src/main.e2e.ts",
+              "tsConfig": "tsconfig.e2e.json",
+              "optimization": false,
+              "sourceMap": true
             }
           },
           "defaultConfiguration": "production"
@@ -67,6 +73,9 @@
             },
             "development": {
               "buildTarget": "nottiva:build:development"
+            },
+            "e2e": {
+              "buildTarget": "nottiva:build:e2e"
             }
           },
           "defaultConfiguration": "development"

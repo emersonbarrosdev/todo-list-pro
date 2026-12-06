@@ -1,3 +1,4 @@
+import { fixtureProviders } from '../../../../testing/fixtures';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
@@ -17,8 +18,7 @@ describe('HeaderComponent', () => {
       providers: [
         provideRouter([]),
         AuthService,
-        ClerkService,
-      ],
+        ClerkService, ...fixtureProviders],
     }).compileComponents();
 
     fixture = TestBed.createComponent(HeaderComponent);

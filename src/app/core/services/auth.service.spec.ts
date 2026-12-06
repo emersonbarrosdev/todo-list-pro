@@ -1,3 +1,4 @@
+import { fixtureProviders } from '../../../testing/fixtures';
 import { describe, it, expect, beforeEach } from 'vitest';
 import { TestBed } from '@angular/core/testing';
 import { AuthService } from './auth.service';
@@ -9,7 +10,7 @@ describe('AuthService (Clerk)', () => {
   beforeEach(() => {
     localStorage.clear();
     TestBed.configureTestingModule({
-      providers: [AuthService, ClerkService],
+      providers: [AuthService, ClerkService, ...fixtureProviders],
     });
     service = TestBed.inject(AuthService);
   });
