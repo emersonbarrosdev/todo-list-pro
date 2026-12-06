@@ -29,9 +29,9 @@ class FixtureApi {
   private handleMockRequest<T>(method: string, endpoint: string, body?: any, token?: string): T {
 
     const userId = token?.replace('mock_token_', '') || 'guest';
-    const storeKey = `todo_pro_mock_d1_tasks_${userId}`;
-    const profileKey = `todo_pro_mock_d1_profile_${userId}`;
-    const projectsKey = `todo_pro_mock_d1_projects_${userId}`;
+    const storeKey = `nottiva_fixture_d1_tasks_${userId}`;
+    const profileKey = `nottiva_fixture_d1_profile_${userId}`;
+    const projectsKey = `nottiva_fixture_d1_projects_${userId}`;
 
     // Ensure default project exists in mock
     let projects: any[] = [];
