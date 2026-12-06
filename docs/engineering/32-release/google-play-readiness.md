@@ -35,3 +35,6 @@ M08: android-real, accessibility-manual, performance-device, sca-licenses. M09: 
 ## Complementos da auditoria T33.9.4 (planejados)
 - [ ] Ícone Google Play 512×512: variante quadrada full-bleed com fundo até os cantos, sem pré-máscara arredondada ou sombra duplicada; a Play aplica a própria máscara. Derivar do master v1 sem alterá-lo, preservar zona segura e validar preview. Não é o favicon ICO/SVG atual. M08/M11.
 - [ ] App Access com Clerk OTP: verificar suporte oficial na instância de produção e oferecer ao revisor um fluxo de acesso estável e seguro, documentado na Console (credenciais/instruções privadas quando aplicável), conta isolada com dados sintéticos e sem expiração que impeça revisão. Não assumir que +clerk_test de dev funciona em produção; sem bypass de autenticação ou envio de segredo ao repositório. M01/M08/M12.
+
+## Zero Cost First — escopo de lançamento
+Sem IA generativa remota, fallback de tradução remota ou novos anexos de usuários. Não anunciar esses recursos na ficha. Declarar dados reais inclusive legado e SDKs conforme implementação; preservar ícone/splash/capturas reais promocionais. Preços vigentes mantidos; hipóteses comerciais não aprovadas. Ver [revisão](../../product/30-growth/zero-cost-first.md).

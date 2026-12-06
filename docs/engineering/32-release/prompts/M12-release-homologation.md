@@ -29,3 +29,6 @@ Não marcar gate por teste simulado, não publicar protótipo, não liberar vend
 
 ## Complemento obrigatório de planejamento Google Play (05/12/2026)
 Consulte [dossiê Google Play](../google-play-readiness.md); entregar ficha completa, capturas reais, declarações Data safety/IARC, links de exclusão/privacidade e homologação do dono; revalidar regras da loja.
+
+## Zero Cost First — 06/12/2026 (prevalece sobre escopo anterior)
+Ler docs/product/30-growth/zero-cost-first.md e zero-cost-policy.json. Comprovar custo/capacidade, stress/quotas, ausência de integração IA/tradução remota e novos anexos, catálogo, privacidade e Google Play; todos os gates obrigatórios. Não iniciar módulo sem autorização.

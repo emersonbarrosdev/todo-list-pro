@@ -1,0 +1,62 @@
+{
+  "version": "2026-12-06-zero-cost-first",
+  "status": "approved_planning_only",
+  "commercial": {
+    "currency": "BRL",
+    "monthlyCents": 1490,
+    "annualCents": 8990,
+    "freeTextBytes": 1048576,
+    "proTextBytes": 10485760,
+    "quotaSubjectToCapacity": true,
+    "pricingExperiment": {
+      "status": "proposal_not_approved",
+      "monthlyCents": 990,
+      "annualCents": 5990
+    }
+  },
+  "budget": {
+    "recurringBRL": 0,
+    "paidFallback": false,
+    "automaticUpgrade": false,
+    "providerActivation": false
+  },
+  "features": {
+    "remoteGenerativeAI": false,
+    "remoteTranslation": false,
+    "localTranslation": "conditional",
+    "localProductivity": "pro_conditional",
+    "notti": "free_deterministic",
+    "newImageAttachments": false,
+    "legacyImageReadExport": true,
+    "kvPilot": false,
+    "r2": false
+  },
+  "capacity": {
+    "thresholds": [
+      60,
+      80,
+      90
+    ],
+    "workerRequestsDay": 100000,
+    "d1RowsReadDay": 5000000,
+    "d1RowsWrittenDay": 100000,
+    "d1DatabaseBytes": 500000000,
+    "d1AccountBytes": 5000000000,
+    "d1DatabaseCount": 10,
+    "clerkMonthlyRetainedUsers": 50000,
+    "admissionRequiresMeasuredCapacity": true,
+    "unknownCapacityBlocksGrowth": true
+  },
+  "beta": {
+    "min": 10,
+    "max": 20,
+    "publicRegistration": false,
+    "paidSalesBeforeHomologation": false
+  },
+  "release": {
+    "ready": false,
+    "pendingGates": 22,
+    "implementationAuthorized": false,
+    "deployAuthorized": false
+  }
+}

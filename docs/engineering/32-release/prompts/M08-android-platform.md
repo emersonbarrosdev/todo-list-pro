@@ -29,3 +29,6 @@ Não gerar release key para usuário, subir secrets, criar pacote definitivo sem
 
 ## Complemento obrigatório de planejamento Google Play (05/12/2026)
 Consulte [dossiê Google Play](../google-play-readiness.md); gerar ícones adaptive/legacy e splash nativo oficial, APK/AAB e testes reais, sem EAS obrigatório.
+
+## Zero Cost First — 06/12/2026 (prevalece sobre escopo anterior)
+Ler docs/product/30-growth/zero-cost-first.md e zero-cost-policy.json. ML Kit somente local homologado, offline e store assets; sem upload novo de imagens; preservar screenshots promocionais. Não iniciar módulo sem autorização.

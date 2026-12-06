@@ -22,7 +22,8 @@
       ],
       "taskRefs": "T08,T10,T27,T29,T31",
       "status": "planned",
-      "prompt": "prompts/M01-contracts-auth.md"
+      "prompt": "prompts/M01-contracts-auth.md",
+      "zeroCostScope": "Contratos de quota/capacidade e admissão fail closed; planejar atualização coordenada da política compartilhada preservando baseline T30."
     },
     {
       "id": "M02",
@@ -33,7 +34,8 @@
       ],
       "taskRefs": "T09,T15,T19,T21,T23,T31",
       "status": "planned",
-      "prompt": "prompts/M02-data-migration.md"
+      "prompt": "prompts/M02-data-migration.md",
+      "zeroCostScope": "Medir bytes físicos e lógicos, legado, índices, lixeira, recibos, reservas concorrentes e grandfathering; teto textual PRO 10MiB sujeito à capacidade; sem novos binários."
     },
     {
       "id": "M03",
@@ -44,7 +46,8 @@
       ],
       "taskRefs": "T08,T09,T17,T19,T26,T31",
       "status": "planned",
-      "prompt": "prompts/M03-durable-sync.md"
+      "prompt": "prompts/M03-durable-sync.md",
+      "zeroCostScope": "Controlar picos, retries e quota global; sem polling, preservar outbox, rascunhos e recuperação."
     },
     {
       "id": "M04",
@@ -68,7 +71,8 @@
       ],
       "taskRefs": "T15,T16,T17,T18,T19",
       "status": "planned",
-      "prompt": "prompts/M05-tasks-organization.md"
+      "prompt": "prompts/M05-tasks-organization.md",
+      "zeroCostScope": "Templates DEV/QA e regras locais explicáveis; evidência textual e links literais, sem anexos novos."
     },
     {
       "id": "M06",
@@ -80,7 +84,8 @@
       ],
       "taskRefs": "T20,T21,T23",
       "status": "planned",
-      "prompt": "prompts/M06-notes-legacy.md"
+      "prompt": "prompts/M06-notes-legacy.md",
+      "zeroCostScope": "Legado preservado; nenhum novo anexo ou KV/R2."
     },
     {
       "id": "M07",
@@ -105,7 +110,8 @@
       ],
       "taskRefs": "T08,T10,T22,T24,T26,T32",
       "status": "planned",
-      "prompt": "prompts/M08-android-platform.md"
+      "prompt": "prompts/M08-android-platform.md",
+      "zeroCostScope": "ML Kit somente local homologado, offline e store assets; sem upload novo de imagens; preservar screenshots promocionais."
     },
     {
       "id": "M09",
@@ -118,7 +124,8 @@
       ],
       "taskRefs": "T05,T06,T27,T30,T31",
       "status": "planned",
-      "prompt": "prompts/M09-billing-entitlement.md"
+      "prompt": "prompts/M09-billing-entitlement.md",
+      "zeroCostScope": "Reservar capacidade antes de vender; preços 1490/8990 vigentes, hipóteses menores não aprovadas; sem cobrança real."
     },
     {
       "id": "M10",
@@ -131,7 +138,8 @@
       ],
       "taskRefs": "T24,T25,T06,T10",
       "status": "planned",
-      "prompt": "prompts/M10-intelligence.md"
+      "prompt": "prompts/M10-intelligence.md",
+      "zeroCostScope": "Somente produtividade determinística e tradução local homologada; nenhuma IA/tradução remota."
     },
     {
       "id": "M11",
@@ -145,7 +153,8 @@
       ],
       "taskRefs": "T01–T06,T28,T29,T30",
       "status": "planned",
-      "prompt": "prompts/M11-landing-onboarding-growth-support.md"
+      "prompt": "prompts/M11-landing-onboarding-growth-support.md",
+      "zeroCostScope": "Notti determinístico gratuito, capacidade e beta controlado."
     },
     {
       "id": "M12",
@@ -160,7 +169,16 @@
       ],
       "taskRefs": "T31,T32",
       "status": "planned",
-      "prompt": "prompts/M12-release-homologation.md"
+      "prompt": "prompts/M12-release-homologation.md",
+      "zeroCostScope": "Comprovar custo/capacidade, stress/quotas, ausência de integração IA/tradução remota e novos anexos, catálogo, privacidade e Google Play; todos os gates obrigatórios."
     }
-  ]
+  ],
+  "planningRevision": {
+    "version": "2026-12-06-zero-cost-first",
+    "reference": "../../product/30-growth/zero-cost-first.md",
+    "contract": "../../product/30-growth/zero-cost-policy.json",
+    "remoteAI": false,
+    "newAttachments": false,
+    "implementationAuthorized": false
+  }
 }

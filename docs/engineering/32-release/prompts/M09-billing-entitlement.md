@@ -30,3 +30,6 @@ Não cobrar, ativar live, criar paid Pub/Sub, alterar preço aprovado, direciona
 
 ## Complemento obrigatório de planejamento Google Play (05/12/2026)
 Consulte [dossiê Google Play](../google-play-readiness.md); validar produto, base plans, ciclo completo de assinaturas e sandbox; não ativar cobrança.
+
+## Zero Cost First — 06/12/2026 (prevalece sobre escopo anterior)
+Ler docs/product/30-growth/zero-cost-first.md e zero-cost-policy.json. Reservar capacidade antes de vender; preços 1490/8990 vigentes, hipóteses menores não aprovadas; sem cobrança real. Não iniciar módulo sem autorização.
