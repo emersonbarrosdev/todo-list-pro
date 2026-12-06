@@ -1,0 +1,465 @@
+{
+  "base": "743e2a08981d05d658bab07154c7fb2574c9cc4f",
+  "trackedFiles": 479,
+  "protectedBlobs": [
+    {
+      "path": ".gitattributes",
+      "sha": "026656b2dc07596beea11dc5e4d85ebcb311cf15"
+    },
+    {
+      "path": "FREE_TIER.md",
+      "sha": "75f2aa7e71b6d855348c53303e89bffe2a790c63"
+    },
+    {
+      "path": "NOTICE.md",
+      "sha": "769277033f722abd8e9b30083a609d2a7d614cca"
+    },
+    {
+      "path": "docs/brand/nottiva/v1/README.md",
+      "sha": "3f7bc371b228ca38ee7ccd912d4be5393d7b21bc"
+    },
+    {
+      "path": "docs/brand/nottiva/v1/export-png.sh",
+      "sha": "05172fe7f9fa53b739b58fbd3bfcbde56938263f"
+    },
+    {
+      "path": "docs/brand/nottiva/v1/pdf/icone-digital.pdf",
+      "sha": "7dcbaac277bb3cdbb1ac569c6097af930125978f"
+    },
+    {
+      "path": "docs/brand/nottiva/v1/pdf/icone-mono-branco.pdf",
+      "sha": "e942e745294fba93f3b8003736ea5b2299357f84"
+    },
+    {
+      "path": "docs/brand/nottiva/v1/pdf/icone-mono-preto.pdf",
+      "sha": "e5941b7e78f330c3bb9375f836e607d649bb4983"
+    },
+    {
+      "path": "docs/brand/nottiva/v1/pdf/icone-plano.pdf",
+      "sha": "c03cb22439d5cfd03e34da37aebc2c9167717cfd"
+    },
+    {
+      "path": "docs/brand/nottiva/v1/pdf/logo-horizontal-claro.pdf",
+      "sha": "5c43ad74355718e0af152527f2eaa6d65f9f28e2"
+    },
+    {
+      "path": "docs/brand/nottiva/v1/pdf/logo-horizontal-digital-escuro.pdf",
+      "sha": "efc438230a424489debd51a8fc7b616bb06a4b83"
+    },
+    {
+      "path": "docs/brand/nottiva/v1/pdf/logo-horizontal-escuro.pdf",
+      "sha": "8ae74c1f6998407bca8e3ced85fb6d90e81b2291"
+    },
+    {
+      "path": "docs/brand/nottiva/v1/pdf/logo-horizontal-mono-branco.pdf",
+      "sha": "05412b6ff4ee0d910f85a7668187ed48f87dab07"
+    },
+    {
+      "path": "docs/brand/nottiva/v1/pdf/logo-horizontal-mono-preto.pdf",
+      "sha": "86e1dfb0c156e06aae215134bffbc5d3acc05b80"
+    },
+    {
+      "path": "docs/brand/nottiva/v1/pdf/logo-vertical-claro.pdf",
+      "sha": "c351c70f007096832adb83dfc58b798e1bb25dee"
+    },
+    {
+      "path": "docs/brand/nottiva/v1/pdf/logo-vertical-digital-escuro.pdf",
+      "sha": "3266b1c5d56b4ffc7df43d10279e17046e35595a"
+    },
+    {
+      "path": "docs/brand/nottiva/v1/pdf/logo-vertical-escuro.pdf",
+      "sha": "747202255adf8b84a042a97105df3a3153a82d94"
+    },
+    {
+      "path": "docs/brand/nottiva/v1/pdf/logo-vertical-mono-branco.pdf",
+      "sha": "4b878b953e82374f994d02daad07075e29403f80"
+    },
+    {
+      "path": "docs/brand/nottiva/v1/pdf/logo-vertical-mono-preto.pdf",
+      "sha": "ff40cce7940154baa6c94876915c6d5e26d320c3"
+    },
+    {
+      "path": "docs/brand/nottiva/v1/svg/icone-digital.svg",
+      "sha": "214cdeb47ff1427ff294e5b4c66f924069220646"
+    },
+    {
+      "path": "docs/brand/nottiva/v1/svg/icone-mono-branco.svg",
+      "sha": "43fd03cd9fe38a6adfa1ce24fc5a96ce6fb9529b"
+    },
+    {
+      "path": "docs/brand/nottiva/v1/svg/icone-mono-preto.svg",
+      "sha": "8cbcb869348f4f57ed28f15c1884890a77c5eda0"
+    },
+    {
+      "path": "docs/brand/nottiva/v1/svg/icone-plano.svg",
+      "sha": "d227e90b7f97ec9ab7f589063bcb3bde4271f029"
+    },
+    {
+      "path": "docs/brand/nottiva/v1/svg/logo-horizontal-claro.svg",
+      "sha": "94acb72a004e43b664c4a8e8f10d21ecf86e1ac7"
+    },
+    {
+      "path": "docs/brand/nottiva/v1/svg/logo-horizontal-digital-escuro.svg",
+      "sha": "2f1f2b1b8db2202523e55becc313819251d359d5"
+    },
+    {
+      "path": "docs/brand/nottiva/v1/svg/logo-horizontal-escuro.svg",
+      "sha": "61012c9eada06ecb4afc298e005d32130518404e"
+    },
+    {
+      "path": "docs/brand/nottiva/v1/svg/logo-horizontal-mono-branco.svg",
+      "sha": "f9ab4f2c077399d653384efe2fc67f4f0c1553d6"
+    },
+    {
+      "path": "docs/brand/nottiva/v1/svg/logo-horizontal-mono-preto.svg",
+      "sha": "a8e9e09f2ce0350b51264c8f43892b3f994cf4ff"
+    },
+    {
+      "path": "docs/brand/nottiva/v1/svg/logo-vertical-claro.svg",
+      "sha": "55344a2cd728d710b846f2878c13e11cd82648a6"
+    },
+    {
+      "path": "docs/brand/nottiva/v1/svg/logo-vertical-digital-escuro.svg",
+      "sha": "77a04bfbcca711e2e133d2dcd408212a46a6dd3a"
+    },
+    {
+      "path": "docs/brand/nottiva/v1/svg/logo-vertical-escuro.svg",
+      "sha": "4e427286ef3024ea56867aefa3ad486674f3cc1a"
+    },
+    {
+      "path": "docs/brand/nottiva/v1/svg/logo-vertical-mono-branco.svg",
+      "sha": "cbfcb9da321bfc523626144a699fe94c500cc84c"
+    },
+    {
+      "path": "docs/brand/nottiva/v1/svg/logo-vertical-mono-preto.svg",
+      "sha": "e87ef91809b9d4bb3f87971a31a18bf5f3775f14"
+    },
+    {
+      "path": "docs/engineering/31-quality/release-status.json",
+      "sha": "db9ea06eedb9449ae196726694a2f3283ab89d80"
+    },
+    {
+      "path": "docs/product/30-growth/commercial-policy.md",
+      "sha": "554055edfa08b4af4a971342f0987c6e944faa38"
+    },
+    {
+      "path": "migrations/0001_create_todo_pro_d1.sql",
+      "sha": "5a249e4c41eb836a0ca1d8b8e3ecea8c8f5db368"
+    },
+    {
+      "path": "migrations/0002_add_projects_and_simplify_tasks.sql",
+      "sha": "3b5ff573d6f60838cc73b6592dad8b6347417749"
+    },
+    {
+      "path": "packages/domain/commercial-policy.mjs",
+      "sha": "bb4478f2daf7570f49258b4803a1a5f7add1d7cb"
+    },
+    {
+      "path": "src/app/core/auth/clerk.service.ts",
+      "sha": "4bf5b9aefa9b60ddeecf214482dff4c9ee0db69d"
+    },
+    {
+      "path": "src/app/core/services/api-client.service.ts",
+      "sha": "7498b332c2521de5aad7894694dabdd5b550790e"
+    },
+    {
+      "path": "src/environments/environment.development.ts",
+      "sha": "cf9a0c4852829fb15ac85cd0f45ff5cb6b1f0062"
+    },
+    {
+      "path": "src/environments/environment.ts",
+      "sha": "4839a0a60a7fa03064af9fa720c7630ce18b24aa"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/_zxcvbn-ts_language-common_3.0.4.txt",
+      "sha": "fc05119533146b99f2665ff10de1fd3b9f3996e9"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/browser-tabs-lock_1.3.0.txt",
+      "sha": "ab488efda5b0db5340e033208a3394621cfdc32a"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/glob-to-regexp_0.4.1.txt",
+      "sha": "11ffa9a3489263fb304041d026c57a5d7d61a85b"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/inventory.json",
+      "sha": "702e74ac34518029ecc50956a2593363dc8e2237"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/nested-inventory.json",
+      "sha": "6a6a12346124ebaa3370378ec200d98a2187584b"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/nested-notices/1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5.txt",
+      "sha": "a612ad9813b006ce81d1ee438dd784da99a54007"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/nested-notices/4eeb3271453a891df609e5a9f4ee79a68307f730c13417a3bfeffa604ac8cf25.txt",
+      "sha": "983fbe8aec3f4e2d4add592bb1083b00d7366f66"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/nested-notices/64f81f09269307e5a034dd2f26ba06237695b5548c481c82302688703f766156.txt",
+      "sha": "ee38ae89f47a5d8a8435bc539d92d44847745dae"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/nested-notices/74e116190bb682ea35c0632159c71801815c5554df4e01a9c9ba08662f61949f.txt",
+      "sha": "96d4c428ea8071ac2dc983ff3c3413178cf198b5"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/nested-notices/b08b42c21289534dc6dab871be541faec551ea584349370c5081e00e5d58f0b4.txt",
+      "sha": "f476d11e7da6d9bddb706becdd32d1b7e9e4a273"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/nested-notices/b12df53139b4354451822199c9bd9a045d6ee72d5bf3f19c4035c33a17c0881b.txt",
+      "sha": "df9d4a2be8277ed0c15dabd024fa3475a8d622ff"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/nested-notices/bfdeded4040e05da31ca9b6239dc83bd23fa26ac8db87342a7ca4363f68916ff.txt",
+      "sha": "618d629b34698247942650cfed9dcc11b8ba036b"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/nested-notices/c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383.txt",
+      "sha": "9e841e7a26e4eb057b24511e7b92d42b257a80e5"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/nested-notices/c7cc929b57080f4b9d0c6cf57669f0463fc5b39906344dfc8d3bc43426b30eac.txt",
+      "sha": "0c068ceecbd48fc4e8279e6451793fec2bf12178"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/nested-notices/fb9548e36708f09ae0cc1047ebd8153928bfe5bed67e4051f0ace552bdcbf0b3.txt",
+      "sha": "01d840a461853bb449ba6e0257109a59b249bcdf"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/ox_0.1.1.txt",
+      "sha": "4ad154633f32e17e64bd8a7c291c7d186ab2c21d"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/source-provenance.json",
+      "sha": "1e859a6faf3953b1a8c965a7bbf367c8d68e281a"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/standardwebhooks_1.1.1.txt",
+      "sha": "55b14b3a3ce649a2f1b05428dcc9c6db95b37c04"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-candidates.json",
+      "sha": "77b2c912f7aab6a64b10428e58fbd5102076d036"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/04512a63dce4d2d506ad612dc0bd7681ccf6e3655f7b6eaef7dfac8323d1ec0b.txt",
+      "sha": "10f997ab104594695189c3fca8fa6c65ae9ccdd6"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/091d17ae5f625ffeb381e7109daaf6c492dd32502d612d8ecd24e2ddf6d16b74.txt",
+      "sha": "bac2027ae94db0b4c4715e57701259ec54eb3ea5"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/11d55bd4541c75ee7879547ac49089c489163dae49551389713c3d026cab383e.txt",
+      "sha": "ac06f6224a2dc6037597897162af62d927f24f49"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/1565efd0ec4580bfaa96c7eeaaa9af3791baa1cc562c3bde62d0a055910b9ec7.txt",
+      "sha": "68222b809d14bf079a0a9785dd2b833560d2b687"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/1f9573d2dd24dbeed40bd90f76e08f7b2ce178259d33c3636d20d71f03eea067.txt",
+      "sha": "5cc1d065c70151f5991e04b9816cbdc978079d23"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/1fe6958409c8c257a70c587a18b6f7f412b179b456630790d30b2ec9a8e4b7d4.txt",
+      "sha": "da5389a93cbaa3ffcde17e2c76df6cb850912477"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/20c27d6339619eeb3113cb865d4e98a3f559e52964fc75caea9cb5fa72674565.txt",
+      "sha": "e234988309ac5645fdf88a85156381bbb6820dbe"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/210b19e543130388c68654b7497e967119ce17145f66ab7d85688fbd70f08751.txt",
+      "sha": "bfe6430cb0d83f34f5ed859d118dd3dc8ec1f7e8"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/2213d91c606205c71eb051a199478cdc2adde945893404d7f1421436dd6d5cc1.txt",
+      "sha": "54aef52f3a464e59316eca4068f24717a40b0ec0"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/2b29dcfe0d6471f7e8c92c5fb38c9f93edee10330937055440192f1832b1ecef.txt",
+      "sha": "1da5b96a11ac2c83160e3085188f04eba7e3dd7d"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/306fa513e39b23a6e8747520de761809d206b99800ef41907b530226574c59ae.txt",
+      "sha": "a3f96f828458d4ccf4ca8e9b0949300f1916e114"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/3239e134eb6e6d64538ca76498c7fcb08a395249dd9d4af9927bf6d0169ee429.txt",
+      "sha": "5b91e4cbb22e70cc3ec81c1ef6de6237a34dc051"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/3aecc12b1cb28832b5f65ab64291de96568c3f236a74d646281b4491f7bcadbf.txt",
+      "sha": "abcbd54e5eefdac272de763e774ca75825ca55ce"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/3b458813ab3316b16bf004c4201d4a0583cf615514422dabf4d7c025988d613d.txt",
+      "sha": "c8a213d0cd24f047482e0eb87aba08d5aea1b2ce"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8.txt",
+      "sha": "c06579627b432d09779094cd0166b7f37fe51db8"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/4eb7543b08d955a6d23fcc224601d43ff566e775be918805e26210d7f6eb4893.txt",
+      "sha": "fbafb48758c78039fedb1dbce1ffa6de019870d1"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/4f221aee6e072336700c408c68ab3b96a3fc09f6aebe6f48f1bd99e5ef13faec.txt",
+      "sha": "9297a046d01cf521f93679535be51a8e5b736c0d"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85.txt",
+      "sha": "b96dcb0480a0b0be0727976e5202a1e7b23edc3f"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/52c9940fbc5cb33de73787e6d3e5cf6697d8e3aabab22fb85c609a574fcacaf1.txt",
+      "sha": "05f48c28a57d0c03a43f717c03b98722ad906145"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/55205fa31c71667e5b6ef99b0420baa6ddcaf7792e9aefa07713582d817fc261.txt",
+      "sha": "8c95703d60cabb9cf098b66379c7eb7f2382f9c7"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3.txt",
+      "sha": "fa7ceba3eb4a9657a9db7f3ffca4e4e97a9019de"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/75863f712f8f0603b0dba33edf4b725bab80fc858a51756e5905a3c4c8087169.txt",
+      "sha": "03b085aac3b74e2fb503eca8e6ab19c9c14b9d19"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/7b3638496004b2daed183a91c4ba45d3ef6331db6c9d0eb1dd882a505630c172.txt",
+      "sha": "56fce0895e13ffe83650a7274d79fbcfb80d3e2f"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/84ecb61c470de66e88a79c7d0ee8ce068e743693a4c249017545b4c8d4f9984d.txt",
+      "sha": "4ad154633f32e17e64bd8a7c291c7d186ab2c21d"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/8fd6c9ffe44291acd207a4d3cf7d6db5ac05f585ee1cf45db9fc6b153b08990f.txt",
+      "sha": "fc05119533146b99f2665ff10de1fd3b9f3996e9"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/9a9edad7baae52622bddf3c15b2ef8a33d2c89f2d25408ad13e8a7481c6b0c97.txt",
+      "sha": "fa6089faba3cf381229744c9f21ed3ae9ed5014a"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/a405ee70c632bb938acb7ac5f210e814409b3760ea9d2329d8ed8ffcfd11a0e7.txt",
+      "sha": "1869e21fc3c80b3010c3e60c5ab6dda077ce1f22"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47.txt",
+      "sha": "8746124b277914d0f0fd9cf4aef2ed3b587143d9"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/b36183cf0be2cbda03d80db9b96e5aacd2879462b15fc8e4f4e179a7c91f1ca7.txt",
+      "sha": "012593b8e5c8c8f03749f88aa189b5241516b408"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/b8baf91be313643f3e87a01da77704b68e12795184a62e51e537a5a43c2932f3.txt",
+      "sha": "0e62da309fa1ebd816df676419cfd7c2f454390e"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/c1e6e266563517467b1bf874817d23e426f3149252bd7d42758cd697514b8417.txt",
+      "sha": "a2c2649deec2aabf248294a60a6e2e63a58f4a2b"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt",
+      "sha": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/coinbase-root-mit.txt",
+      "sha": "255d297cfcbdfd4c10a4c096f7bf2baa2ee6e4b9"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/d96eba1f1881334d50ffc144276dfa98e147a415e7c591ecdfcb81680361dc91.txt",
+      "sha": "6a08504909fe063aedf79b9113c240dec13858d5"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93.txt",
+      "sha": "b93be90515ccd0b9daedaa589e42bf5929693f1f"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/e7f5360a60628940fee8653802d7221d2b9575e26268be2a3a2fdbc04aa84321.txt",
+      "sha": "650c3c1c00293106c4c1ad0cc665ad581c5cb1db"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/ebf774f60dd27325cfd62c233917dfcc8551f808f69ca8656be7d1eaf13c44f2.txt",
+      "sha": "710d09fc1e75eb979a5efd252610e5589cd68d50"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/eff040f4184445a6d1f7f76d918101d631402436ff12256b924fb68e4df28a94.txt",
+      "sha": "3c581cad4eb2b441187eff5e6060c4d8882c375b"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/f36671a5487c9c5050efacb58011c37c24c55a889803cb036cf9d9a6347c1e2d.txt",
+      "sha": "5a53d5f181739a33f6ea3e58bd464f4ec25cd458"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/f5ecc63f26b1bf790f68fd8e4a84376385b19b9246100dc93a5b6ba9bf17f964.txt",
+      "sha": "a97e81d3844a6fc3c704196c502ad15fccd8e2cd"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/f71e8ed126b46346494aad5486874cd8f0aafe95092ed67d2e3cb6110f939abc.txt",
+      "sha": "77c42f1408a38a0609cac12c887616cb21bfb736"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/f729d14b7e1bf8adca0dcc38b93b929d14d53fcd5db56c3d1c9b2daa7aa69396.txt",
+      "sha": "b0828e52a6b3f0716727bc4e03c4634d25a7568c"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/upstream-notices/web-vitals-onLCP-header.txt",
+      "sha": "50a99b3d06ff05aa30e4728a8ccc96ddf15b4c64"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/vendored/eth-eip712-util.LICENSE.txt",
+      "sha": "e4de2a9fd8595022e176939a3ca2aa27e18614bf"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/vendored/eth-eip712-util.cjs.txt",
+      "sha": "c40c52e5ee0453ac758308641dcff11fb9ffa31f"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/vendored/ethereumjs-abi.cjs.txt",
+      "sha": "9d85693826329aabfd30bb901290719b1d6246b5"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/vendored/ethereumjs-util.cjs.txt",
+      "sha": "47755cb8d1441225055142a40b412b89958f17c6"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/vendored/path-to-regexp.LICENSE.txt",
+      "sha": "983fbe8aec3f4e2d4add592bb1083b00d7366f66"
+    },
+    {
+      "path": "third-party/clerk-6.40.0/viem_2.38.6.txt",
+      "sha": "bac2027ae94db0b4c4715e57701259ec54eb3ea5"
+    },
+    {
+      "path": "worker/index.ts",
+      "sha": "29a9501daaf91aef5529646ab6886fab447aeecf"
+    }
+  ],
+  "external": {
+    "repository": "emersonbarrosdev/todo-list-pro",
+    "worker": "todo-pro",
+    "database": "todo-pro-db",
+    "binding": "DB",
+    "productionOrigin": "https://todo-pro.botanstudio.workers.dev",
+    "runtimeEnvironment": "__TODO_PRO_ENV__"
+  },
+  "planned": {
+    "package": "nottiva",
+    "angularProject": "nottiva",
+    "outputPath": "dist/nottiva",
+    "worker": "nottiva",
+    "repository": "emersonbarrosdev/nottiva"
+  }
+}
