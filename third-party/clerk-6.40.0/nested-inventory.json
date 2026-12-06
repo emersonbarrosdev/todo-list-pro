@@ -1,0 +1,486 @@
+{
+  "schemaVersion": 1,
+  "scope": "Observed code families and exact reference tarballs; versions unresolved unless explicitly independently corroborated. No completeness claim.",
+  "evidence": {
+    "runs": [
+      47449224937,
+      47449523308
+    ],
+    "clerkSource": "ec91b9b1826328a327154d0f56ea928f57c277a7",
+    "baseSource": "9c780f11064e828622c4b8d52b5091012609aa52",
+    "coinbaseSource": "19cf710adf79793a9e33a3456a01d8ffddde6b60",
+    "baseVendoredPath": "packages/account-sdk/src/vendor-js/CCA/ca.js",
+    "baseVendoredGitBlob": "c1d0b10bf814231cd4226d0408e48c254af52dad",
+    "baseTelemetryPath": "packages/account-sdk/src/core/telemetry/telemetry-content.ts",
+    "baseTelemetryGitBlob": "e4b9620655c1a853f5fca34d8e197c8577a298ca",
+    "perfumeReference": "243e139c6fb56c6b193308809f4ca04f90e64940"
+  },
+  "observations": [
+    {
+      "name": "ox",
+      "candidateVersions": [
+        "0.6.9",
+        "0.9.6",
+        "0.1.1"
+      ],
+      "scope": "observed-version-unresolved",
+      "license": "MIT",
+      "markers": [
+        "ox@0.1.1",
+        "BaseError"
+      ],
+      "evidence": "All three published versions contain internal version 0.1.1; upstream lock resolves 0.6.9 and 0.9.6; no unique version proof."
+    },
+    {
+      "name": "md5",
+      "candidateVersions": [
+        "2.3.0"
+      ],
+      "scope": "observed-version-unresolved",
+      "license": "BSD-3-Clause",
+      "markers": [
+        "-680876936",
+        "-389564586",
+        "606105819",
+        "._ff",
+        "._gg",
+        "._hh",
+        "._ii"
+      ],
+      "evidence": "Structural correspondence of MD5 core with package md5.js; CCA module 762 in Base Account vendored telemetry. Exact published version not uniquely proven."
+    },
+    {
+      "name": "crypt",
+      "candidateVersions": [
+        "0.0.2"
+      ],
+      "scope": "observed-version-unresolved",
+      "license": "BSD-3-Clause",
+      "markers": [
+        "bytesToWords",
+        "bytesToBase64",
+        "16711935",
+        "4278255360"
+      ],
+      "evidence": "CCA module 562 matches conversion routines and dependency declared by md5 reference package."
+    },
+    {
+      "name": "charenc",
+      "candidateVersions": [
+        "0.0.2"
+      ],
+      "scope": "observed-version-unresolved",
+      "license": "BSD-3-Clause",
+      "markers": [
+        "stringToBytes(unescape(encodeURIComponent",
+        "decodeURIComponent(escape"
+      ],
+      "evidence": "CCA module 792 matches UTF8 and binary conversion routines; md5 reference dependency."
+    },
+    {
+      "name": "is-buffer",
+      "candidateVersions": [
+        "1.1.6"
+      ],
+      "scope": "observed-version-unresolved",
+      "license": "MIT",
+      "markers": [
+        "readFloatLE",
+        "_isBuffer",
+        "constructor.isBuffer"
+      ],
+      "evidence": "CCA module 335 matches isBuffer/isSlowBuffer implementation; md5 reference dependency."
+    },
+    {
+      "name": "perfume.js",
+      "candidateVersions": [
+        "9.0.0-rc.3"
+      ],
+      "scope": "observed-version-unresolved",
+      "license": "MIT",
+      "markers": [
+        "Perfume.js:",
+        "incrementUjNavigation",
+        "isLowEndExperience"
+      ],
+      "evidence": "CCA module 2 identifies Perfume and custom navigation helpers; reference revision 243e139 has related functions, may be fork. Exact version unresolved."
+    },
+    {
+      "name": "web-vitals",
+      "candidateVersions": [
+        "3.1.0"
+      ],
+      "scope": "observed-version-unresolved",
+      "license": "Apache-2.0",
+      "markers": [
+        "firstHiddenTime",
+        "largest-contentful-paint",
+        "first-input"
+      ],
+      "evidence": "Metrics implementation in CCA module 2 resembles web-vitals, dependency in reference Perfume lock. Exact version unresolved."
+    },
+    {
+      "name": "ua-parser-js",
+      "candidateVersions": [
+        "1.0.35"
+      ],
+      "scope": "observed-version-marker",
+      "license": "MIT",
+      "markers": [
+        "VERSION=\"1.0.35\"",
+        "BROWSER",
+        "DEVICE"
+      ],
+      "evidence": "CCA module 353 contains UA parser implementation and version constant matching reference tarball."
+    },
+    {
+      "name": "react",
+      "candidateVersions": [
+        "18.3.1"
+      ],
+      "scope": "observed-version-unresolved",
+      "license": "MIT",
+      "markers": [
+        "setState(...): takes an object of state variables to update",
+        "react.element",
+        "isPureReactComponent"
+      ],
+      "evidence": "CCA modules 426/784 contain React implementation. 18.3.1 from Clerk lock is reference, not proof of nested version."
+    },
+    {
+      "name": "eth-eip712-util",
+      "candidateVersions": [],
+      "scope": "observed-vendored-source",
+      "license": "ISC",
+      "markers": [
+        "TYPED_MESSAGE_SCHEMA",
+        "TypedDataUtils",
+        "missing value for field"
+      ],
+      "evidence": "Coinbase vendored index.cjs matches structure in JS; exact vendored source commit, no npm version claim.",
+      "source": "https://github.com/coinbase/coinbase-wallet-sdk/blob/19cf710adf79793a9e33a3456a01d8ffddde6b60/packages/wallet-sdk/src/vendor-js/eth-eip712-util/index.cjs"
+    },
+    {
+      "name": "ethereumjs-abi",
+      "candidateVersions": [
+        "0.6.8"
+      ],
+      "scope": "observed-vendored-source",
+      "license": "MIT",
+      "markers": [
+        "fixed128x128",
+        "Unsupported or invalid type",
+        "Number of types are not matching the values"
+      ],
+      "evidence": "Coinbase abi.cjs declares extracted/modified code; matching implementation in JS, version unresolved.",
+      "source": "https://github.com/coinbase/coinbase-wallet-sdk/blob/19cf710adf79793a9e33a3456a01d8ffddde6b60/packages/wallet-sdk/src/vendor-js/eth-eip712-util/abi.cjs"
+    },
+    {
+      "name": "ethereumjs-util",
+      "candidateVersions": [
+        "5.2.1",
+        "6.2.1"
+      ],
+      "scope": "observed-vendored-source",
+      "license": "MPL-2.0",
+      "markers": [
+        "intToBuffer",
+        "Buffer.allocUnsafe",
+        "isBuffer"
+      ],
+      "evidence": "Coinbase util.cjs declares MPL-2.0 and contains matched conversion implementation; exact vendored source preserved, original npm version unresolved.",
+      "source": "https://github.com/coinbase/coinbase-wallet-sdk/blob/19cf710adf79793a9e33a3456a01d8ffddde6b60/packages/wallet-sdk/src/vendor-js/eth-eip712-util/util.cjs"
+    }
+  ],
+  "candidates": [
+    {
+      "target": "md5@2.3.0",
+      "name": "md5",
+      "version": "2.3.0",
+      "license": "BSD-3-Clause",
+      "integrity": "sha512-T1GITYmFaKuO91vxyoQMFETst+O71VUPEU3ze5GNzDm0OWdP8v1ziTaAEPUr/3kLsY3Sftgz242A1SetQiDL7g==",
+      "tarball": "https://registry.npmjs.org/md5/-/md5-2.3.0.tgz",
+      "gitHead": "2788bbf53f29d9f7df822c1bb08c74184b50f147",
+      "repository": {
+        "url": "git://github.com/pvorb/node-md5.git",
+        "type": "git"
+      },
+      "scope": "reference-version-not-necessarily-exact",
+      "notices": [
+        {
+          "file": "nested-notices/b08b42c21289534dc6dab871be541faec551ea584349370c5081e00e5d58f0b4.txt",
+          "sourcePath": "package/LICENSE",
+          "sha256": "b08b42c21289534dc6dab871be541faec551ea584349370c5081e00e5d58f0b4"
+        }
+      ]
+    },
+    {
+      "target": "crypt@0.0.2",
+      "name": "crypt",
+      "version": "0.0.2",
+      "license": "BSD-3-Clause",
+      "integrity": "sha512-mCxBlsHFYh9C+HVpiEacem8FEBnMXgU9gy4zmNC+SXAZNB/1idgp/aulFJ4FgCi7GPEVbfyng092GqL2k2rmow==",
+      "tarball": "https://registry.npmjs.org/crypt/-/crypt-0.0.2.tgz",
+      "gitHead": "b275e2cde03cab40206dbb2a551b781f51feca3f",
+      "repository": {
+        "type": "git",
+        "url": "git://github.com/pvorb/node-crypt.git"
+      },
+      "scope": "reference-version-not-necessarily-exact",
+      "notices": [
+        {
+          "file": "nested-notices/74e116190bb682ea35c0632159c71801815c5554df4e01a9c9ba08662f61949f.txt",
+          "sourcePath": "package/LICENSE.mkd",
+          "sha256": "74e116190bb682ea35c0632159c71801815c5554df4e01a9c9ba08662f61949f"
+        }
+      ]
+    },
+    {
+      "target": "charenc@0.0.2",
+      "name": "charenc",
+      "version": "0.0.2",
+      "license": "BSD-3-Clause",
+      "integrity": "sha512-yrLQ/yVUFXkzg7EDQsPieE/53+0RlaWTs+wBrvW36cyilJ2SaDWfl4Yj7MtLTXleV9uEKefbAGUPv2/iWSooRA==",
+      "tarball": "https://registry.npmjs.org/charenc/-/charenc-0.0.2.tgz",
+      "gitHead": "01d66efb429d0cb242b2dd5af2ce338554fd3e54",
+      "repository": {
+        "type": "git",
+        "url": "git://github.com/pvorb/node-charenc.git"
+      },
+      "scope": "reference-version-not-necessarily-exact",
+      "notices": [
+        {
+          "file": "nested-notices/74e116190bb682ea35c0632159c71801815c5554df4e01a9c9ba08662f61949f.txt",
+          "sourcePath": "package/LICENSE.mkd",
+          "sha256": "74e116190bb682ea35c0632159c71801815c5554df4e01a9c9ba08662f61949f"
+        }
+      ]
+    },
+    {
+      "target": "is-buffer@1.1.6",
+      "name": "is-buffer",
+      "version": "1.1.6",
+      "license": "MIT",
+      "integrity": "sha512-NcdALwpXkTm5Zvvbk7owOUSvVvBKDgKP5/ewfXEznmQFfs4ZRmanOeKBTjRVjka3QFoN6XJ+9F3USqfHqTaU5w==",
+      "tarball": "https://registry.npmjs.org/is-buffer/-/is-buffer-1.1.6.tgz",
+      "gitHead": "1e84e7ee31cf6b660b12500f3111a05501da387f",
+      "repository": {
+        "type": "git",
+        "url": "git://github.com/feross/is-buffer.git"
+      },
+      "scope": "reference-version-not-necessarily-exact",
+      "notices": [
+        {
+          "file": "nested-notices/c7cc929b57080f4b9d0c6cf57669f0463fc5b39906344dfc8d3bc43426b30eac.txt",
+          "sourcePath": "package/LICENSE",
+          "sha256": "c7cc929b57080f4b9d0c6cf57669f0463fc5b39906344dfc8d3bc43426b30eac"
+        }
+      ]
+    },
+    {
+      "target": "perfume.js@9.0.0-rc.3",
+      "name": "perfume.js",
+      "version": "9.0.0-rc.3",
+      "license": "MIT",
+      "integrity": "sha512-USn15cJ3jmOj8wpVHItR8wvbm9Wdir3JJFME6GcLGmc+MUMDz6MrdRi0VFv9U/HeaUhS7sb2Y0kf+ORQ3rtkQg==",
+      "tarball": "https://registry.npmjs.org/perfume.js/-/perfume.js-9.0.0-rc.3.tgz",
+      "gitHead": "243e139c6fb56c6b193308809f4ca04f90e64940",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Zizzamia/perfume.js.git"
+      },
+      "scope": "reference-version-not-necessarily-exact",
+      "notices": [
+        {
+          "file": "nested-notices/64f81f09269307e5a034dd2f26ba06237695b5548c481c82302688703f766156.txt",
+          "sourcePath": "package/LICENSE",
+          "sha256": "64f81f09269307e5a034dd2f26ba06237695b5548c481c82302688703f766156"
+        }
+      ]
+    },
+    {
+      "target": "web-vitals@3.1.0",
+      "name": "web-vitals",
+      "version": "3.1.0",
+      "license": "Apache-2.0",
+      "integrity": "sha512-zCeQ+bOjWjJbXv5ZL0r8Py3XP2doCQMZXNKlBGfUjPAVZWokApdeF/kFlK1peuKlCt8sL9TFkKzyXE9/cmNJQA==",
+      "tarball": "https://registry.npmjs.org/web-vitals/-/web-vitals-3.1.0.tgz",
+      "gitHead": "39f178242afbb96dca3d48b216d60e7cd4cfa633",
+      "repository": {
+        "url": "git+https://github.com/GoogleChrome/web-vitals.git",
+        "type": "git"
+      },
+      "scope": "reference-version-not-necessarily-exact",
+      "notices": [
+        {
+          "file": "nested-notices/bfdeded4040e05da31ca9b6239dc83bd23fa26ac8db87342a7ca4363f68916ff.txt",
+          "sourcePath": "package/LICENSE",
+          "sha256": "bfdeded4040e05da31ca9b6239dc83bd23fa26ac8db87342a7ca4363f68916ff"
+        }
+      ]
+    },
+    {
+      "target": "ua-parser-js@1.0.35",
+      "name": "ua-parser-js",
+      "version": "1.0.35",
+      "license": "MIT",
+      "integrity": "sha512-fKnGuqmTBnIE+/KXSzCn4db8RTigUzw1AN0DmdU6hJovUTbYJKyqj+8Mt1c4VfRDnOVJnENmfYkIPZ946UrSAA==",
+      "tarball": "https://registry.npmjs.org/ua-parser-js/-/ua-parser-js-1.0.35.tgz",
+      "gitHead": "d810feb8442eead7745a509a2dc6e397f2d8032c",
+      "repository": {
+        "url": "git+https://github.com/faisalman/ua-parser-js.git",
+        "type": "git"
+      },
+      "scope": "reference-version-not-necessarily-exact",
+      "notices": [
+        {
+          "file": "nested-notices/fb9548e36708f09ae0cc1047ebd8153928bfe5bed67e4051f0ace552bdcbf0b3.txt",
+          "sourcePath": "package/license.md",
+          "sha256": "fb9548e36708f09ae0cc1047ebd8153928bfe5bed67e4051f0ace552bdcbf0b3"
+        }
+      ]
+    },
+    {
+      "target": "ethereumjs-abi@0.6.8",
+      "name": "ethereumjs-abi",
+      "version": "0.6.8",
+      "license": "MIT",
+      "integrity": "sha512-Tx0r/iXI6r+lRsdvkFDlut0N08jWMnKRZ6Gkq+Nmw75lZe4e6o3EkSnkaBP5NF6+m5PTGAr9JP43N3LyeoglsA==",
+      "tarball": "https://registry.npmjs.org/ethereumjs-abi/-/ethereumjs-abi-0.6.8.tgz",
+      "gitHead": "1cfbb13862f90f0b391d8a699544d5fe4dfb8c7b",
+      "repository": {
+        "url": "git+https://github.com/axic/ethereumjs-abi.git",
+        "type": "git"
+      },
+      "scope": "reference-version-not-necessarily-exact",
+      "notices": [
+        {
+          "file": "nested-notices/b12df53139b4354451822199c9bd9a045d6ee72d5bf3f19c4035c33a17c0881b.txt",
+          "sourcePath": "package/LICENSE",
+          "sha256": "b12df53139b4354451822199c9bd9a045d6ee72d5bf3f19c4035c33a17c0881b"
+        }
+      ]
+    },
+    {
+      "target": "ethereumjs-util@5.2.1",
+      "name": "ethereumjs-util",
+      "version": "5.2.1",
+      "license": "MPL-2.0",
+      "integrity": "sha512-v3kT+7zdyCm1HIqWlLNrHGqHGLpGYIhjeHxQjnDXjLT2FyGJDsd3LWMYUo7pAFRrk86CR3nUJfhC81CCoJNNGQ==",
+      "tarball": "https://registry.npmjs.org/ethereumjs-util/-/ethereumjs-util-5.2.1.tgz",
+      "gitHead": "d909c086ae35a17ff31703dbad479716835a1abe",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/ethereumjs/ethereumjs-util.git"
+      },
+      "scope": "reference-version-not-necessarily-exact",
+      "notices": [
+        {
+          "file": "nested-notices/1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5.txt",
+          "sourcePath": "package/LICENSE",
+          "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5"
+        }
+      ]
+    },
+    {
+      "target": "ethereumjs-util@6.2.1",
+      "name": "ethereumjs-util",
+      "version": "6.2.1",
+      "license": "MPL-2.0",
+      "integrity": "sha512-W2Ktez4L01Vexijrm5EB6w7dg4n/TgpoYU4avuT5T3Vmnw/eCRtiBrJfQYS/DCSvDIOLn2k57GcHdeBcgVxAqw==",
+      "tarball": "https://registry.npmjs.org/ethereumjs-util/-/ethereumjs-util-6.2.1.tgz",
+      "gitHead": "d996942815ef32aa8b1e696f98bbbdf589a60bdb",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/ethereumjs/ethereumjs-util.git"
+      },
+      "scope": "reference-version-not-necessarily-exact",
+      "notices": [
+        {
+          "file": "nested-notices/1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5.txt",
+          "sourcePath": "package/LICENSE",
+          "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5"
+        }
+      ]
+    },
+    {
+      "target": "path-to-regexp@6.3.0",
+      "name": "path-to-regexp",
+      "version": "6.3.0",
+      "license": "MIT",
+      "integrity": "sha512-Yhpw4T9C6hPpgPeA28us07OJeqZ5EzQTkbfwuhsUg0c237RomFoETJgmp2sa3F/41gfLE6G5cqcYwznmeEeOlQ==",
+      "tarball": "https://registry.npmjs.org/path-to-regexp/-/path-to-regexp-6.3.0.tgz",
+      "gitHead": "75a92c3d7c42159f459ab42f346899152906ea8c",
+      "repository": {
+        "url": "git+https://github.com/pillarjs/path-to-regexp.git",
+        "type": "git"
+      },
+      "scope": "reference-version-not-necessarily-exact",
+      "notices": [
+        {
+          "file": "nested-notices/4eeb3271453a891df609e5a9f4ee79a68307f730c13417a3bfeffa604ac8cf25.txt",
+          "sourcePath": "package/LICENSE",
+          "sha256": "4eeb3271453a891df609e5a9f4ee79a68307f730c13417a3bfeffa604ac8cf25"
+        }
+      ]
+    },
+    {
+      "target": "path-to-regexp@6.2.1",
+      "name": "path-to-regexp",
+      "version": "6.2.1",
+      "license": "MIT",
+      "integrity": "sha512-JLyh7xT1kizaEvcaXOQwOc2/Yhw6KZOvPf1S8401UyLk86CU79LN3vl7ztXGm/pZ+YjoyAJ4rxmHwbkBXJX+yw==",
+      "tarball": "https://registry.npmjs.org/path-to-regexp/-/path-to-regexp-6.2.1.tgz",
+      "gitHead": "b0778f5e8e6c6e9ee4e2f5b34e877cc5229f8036",
+      "repository": {
+        "url": "git+https://github.com/pillarjs/path-to-regexp.git",
+        "type": "git"
+      },
+      "scope": "reference-version-not-necessarily-exact",
+      "notices": [
+        {
+          "file": "nested-notices/4eeb3271453a891df609e5a9f4ee79a68307f730c13417a3bfeffa604ac8cf25.txt",
+          "sourcePath": "package/LICENSE",
+          "sha256": "4eeb3271453a891df609e5a9f4ee79a68307f730c13417a3bfeffa604ac8cf25"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "vendored/path-to-regexp.LICENSE.txt",
+      "gitBlobSha": "983fbe8aec3f4e2d4add592bb1083b00d7366f66",
+      "sourceUrl": "https://github.com/clerk/javascript/blob/ec91b9b1826328a327154d0f56ea928f57c277a7/packages/shared/src/compiled/path-to-regexp/LICENSE.txt",
+      "scope": "source-candidate-not-observed-in-JS",
+      "license": "MIT"
+    },
+    {
+      "file": "vendored/eth-eip712-util.LICENSE.txt",
+      "gitBlobSha": "e4de2a9fd8595022e176939a3ca2aa27e18614bf",
+      "sourceUrl": "https://github.com/coinbase/coinbase-wallet-sdk/blob/19cf710adf79793a9e33a3456a01d8ffddde6b60/packages/wallet-sdk/src/vendor-js/eth-eip712-util/LICENSE",
+      "scope": "observed-vendored",
+      "license": "ISC"
+    },
+    {
+      "file": "vendored/ethereumjs-util.cjs.txt",
+      "gitBlobSha": "47755cb8d1441225055142a40b412b89958f17c6",
+      "sourceUrl": "https://github.com/coinbase/coinbase-wallet-sdk/blob/19cf710adf79793a9e33a3456a01d8ffddde6b60/packages/wallet-sdk/src/vendor-js/eth-eip712-util/util.cjs",
+      "scope": "observed-vendored-source",
+      "license": "MPL-2.0"
+    },
+    {
+      "file": "vendored/ethereumjs-abi.cjs.txt",
+      "gitBlobSha": "9d85693826329aabfd30bb901290719b1d6246b5",
+      "sourceUrl": "https://github.com/coinbase/coinbase-wallet-sdk/blob/19cf710adf79793a9e33a3456a01d8ffddde6b60/packages/wallet-sdk/src/vendor-js/eth-eip712-util/abi.cjs",
+      "scope": "observed-vendored-source",
+      "license": "MIT"
+    },
+    {
+      "file": "vendored/eth-eip712-util.cjs.txt",
+      "gitBlobSha": "c40c52e5ee0453ac758308641dcff11fb9ffa31f",
+      "sourceUrl": "https://github.com/coinbase/coinbase-wallet-sdk/blob/19cf710adf79793a9e33a3456a01d8ffddde6b60/packages/wallet-sdk/src/vendor-js/eth-eip712-util/index.cjs",
+      "scope": "observed-vendored-source",
+      "license": "ISC"
+    }
+  ]
+}

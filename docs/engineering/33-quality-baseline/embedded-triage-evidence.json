@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "codeSha": "501ce1c14cfb4fbbede13479b2f22efab84b92b8",
+  "ciRun": 47458567835,
+  "job": 145478107476,
+  "artifact": {
+    "id": 15906700994,
+    "sha256": "6b7d9db03a8a46e3d5e0cf762984c0ce5429ee57e66b94d1fb1040416d07bc31"
+  },
+  "scope": "Permanent transcription of EMBEDDED_TRIAGE CI log, not a full SBOM or VEX. Full marker groups in scripts/quality-embedded-triage.mjs; absent groups had no literal hits. No runtime version/absence/exploitability conclusion from literal screening alone.",
+  "directStatsInputs": [],
+  "outputContributions": [],
+  "assets": [
+    {
+      "path": "node_modules/@clerk/clerk-js/dist/clerk.mjs",
+      "sha256": "747efce79b3d6e9bab7657d2f90baf0bfd2878db86631e374d373ce523aaabc6",
+      "hits": {
+        "lodashMutationNames": [
+          ".omit"
+        ],
+        "mplVendored": [
+          "intToBuffer",
+          "Buffer.allocUnsafe",
+          "isBuffer"
+        ],
+        "positiveControl": [
+          "incrementUjNavigation",
+          "stringToBytes(unescape(encodeURIComponent"
+        ]
+      }
+    },
+    {
+      "path": "node_modules/@clerk/clerk-js/dist/clerk.mjs#decoded-cca-0",
+      "sha256": "373bcdaea9398c1f586404f0a39045e09a11949d361ec9c58a46ca5e010f75a4",
+      "hits": {
+        "mplVendored": [
+          "isBuffer"
+        ],
+        "positiveControl": [
+          "incrementUjNavigation",
+          "stringToBytes(unescape(encodeURIComponent"
+        ]
+      }
+    },
+    {
+      "path": "dist/todo-list/browser/chunk-BzLATJdI.js",
+      "sha256": "9ae6303ac7de06d516d6048261520a436829544caba425ae9858b337274549af",
+      "hits": {}
+    },
+    {
+      "path": "dist/todo-list/browser/chunk-CEW7gtps.js",
+      "sha256": "c9166dd0ca874f05a353dac31ea8af9cdfaa8ed50bd9f1263639ef15f1cd4249",
+      "hits": {}
+    },
+    {
+      "path": "dist/todo-list/browser/chunk-DO-45X-T.js",
+      "sha256": "c79a5378dc42836263d841e8c1305e3e0c2f81ef8f443f5b2cec14d34331a2c0",
+      "hits": {}
+    },
+    {
+      "path": "dist/todo-list/browser/chunk-nUMvIbej.js",
+      "sha256": "d69f5a9a23047609c79399e7743b50c336d0126b830d194e3e7fed0e2f505212",
+      "hits": {}
+    },
+    {
+      "path": "dist/todo-list/browser/chunk-xbxkbuY8.js",
+      "sha256": "ecf072cc1c5685f870d73ad92256c58875b3aa8a7c5961d94af483dba86547ea",
+      "hits": {}
+    },
+    {
+      "path": "dist/todo-list/browser/main-SOEKDYLR.js",
+      "sha256": "8ea1bd8c9ac6c265cc43f319e6a1c396c89d101847b4ec282b346c0c33940354",
+      "hits": {
+        "lodashMutationNames": [
+          ".omit"
+        ],
+        "mplVendored": [
+          "intToBuffer",
+          "Buffer.allocUnsafe",
+          "isBuffer"
+        ],
+        "positiveControl": [
+          "incrementUjNavigation",
+          "stringToBytes(unescape(encodeURIComponent"
+        ]
+      }
+    },
+    {
+      "path": "dist/todo-list/browser/main-SOEKDYLR.js#decoded-cca-0",
+      "sha256": "373bcdaea9398c1f586404f0a39045e09a11949d361ec9c58a46ca5e010f75a4",
+      "hits": {
+        "mplVendored": [
+          "isBuffer"
+        ],
+        "positiveControl": [
+          "incrementUjNavigation",
+          "stringToBytes(unescape(encodeURIComponent"
+        ]
+      }
+    },
+    {
+      "path": "dist/todo-list/browser/polyfills-LVNOU2XZ.js",
+      "sha256": "f1b35a3b4db37b73ca0281d6b6247701465ff9e56a7a7b3aff9784518dc2c30a",
+      "hits": {}
+    }
+  ]
+}

@@ -9,7 +9,8 @@ export default defineConfig({
   reporter: 'list',
   use: {
     baseURL: 'http://localhost:4288',
-    trace: 'on-first-retry',
+    trace: 'retain-on-failure',
+    serviceWorkers: 'block',
   },
   projects: [
     {
@@ -18,7 +19,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'npm run start -- --port 4288',
+    command: 'npm run start -- --host localhost --port 4288',
     url: 'http://localhost:4288',
     reuseExistingServer: false,
     timeout: 120 * 1000,
