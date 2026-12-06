@@ -1,12 +1,20 @@
 import assert from 'node:assert/strict';
-import {readFileSync,mkdtempSync,writeFileSync,rmSync,mkdirSync} from 'node:fs';
+import {readFileSync,mkdtempSync,writeFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {permanentBlob,unexpectedLegacy,validateWrangler,validateGates} from './quality-identity-policy.mjs';
+import {permanentBlob,unexpectedLegacy,validateWrangler,validateGates,gateIds} from './quality-identity-policy.mjs';
 import {validateBacklog} from '../docs/engineering/32-release/backlog-policy.mjs';
 const read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url)));
-const base=read('docs/engineering/33-technical-identity/baseline.json'),cfg=read('wrangler.json'),g=read('docs/engineering/31-quality/release-status.json'),b=read('docs/engineering/32-release/backlog.json');
+const base=read('docs/engineering/33-technical-identity/baseline.json'),cfg=read('wrangler.json');
+const actualGates=read('docs/engineering/31-quality/release-status.json'),actualBacklog=read('docs/engineering/32-release/backlog.json');
+// Regression fixtures must not freeze the real future backlog or gate states.
+const g={releaseReady:false,gates:gateIds.map(id=>({id,status:'pending',evidence:null}))};
+const b={...structuredClone(actualBacklog),releaseReady:false,modules:actualBacklog.modules.map((m,i)=>i===0?structuredClone(m):{...m,status:'planned',evidence:undefined,ownerApproval:undefined})};
+validateGates(actualGates);
+const args=process.argv.slice(2);
+assert.ok(args.length===0||(args.length===1&&args[0]==='--freeze-t33'));
+const isT33=args.includes('--freeze-t33');
 let count=0;const test=(name,fn)=>{fn();count++;console.log('PASS '+name)};
 const exists=r=>['../33-quality-baseline/owner-approval.md','evidence.md','approval.md',...b.modules.map(m=>m.prompt)].includes(r);
 test('permanent vs freeze file scope',()=>{for(const p of ['worker/index.ts','package-lock.json','src/environments/environment.ts','docs/engineering/31-quality/release-status.json'])assert.equal(permanentBlob(p),false);for(const p of ['.gitattributes','FREE_TIER.md','migrations/0001_create_todo_pro_d1.sql','third-party/a','docs/brand/nottiva/v1/svg/a.svg'])assert.equal(permanentBlob(p),true)});
@@ -44,13 +52,12 @@ test('identity CLI distinguishes future runtime changes from frozen evidence',()
  const source=new URL('../',import.meta.url);
  try{
   const run=(args,options={})=>execFileSync('git',args,{cwd:dir,stdio:['ignore','pipe','pipe'],...options});
-  const names=execFileSync('git',['ls-files','-z'],{cwd:source}).toString('utf8').split('\0').filter(Boolean);
-  for(const name of names){const dest=join(dir,name);mkdirSync(join(dest,'..'),{recursive:true});writeFileSync(dest,execFileSync('git',['show',':'+name],{cwd:source,maxBuffer:32*1024*1024}));}
-  run(['init','-q']);run(['config','core.autocrlf','false']);run(['add','.']);run(['-c','user.name=Identity test','-c','user.email=identity@example.invalid','commit','-qm','fixture']);
+  // Checkout only tracked files in one command. Preserve raw protected CRLF blobs via .gitattributes.
+  execFileSync('git',['-c','core.autocrlf=false','checkout-index','--all','--prefix='+dir.replaceAll('\\','/')+'/'],{cwd:source,maxBuffer:32*1024*1024});
+  run(['init','-q']);run(['config','core.autocrlf','false']);run(['add','-f','.']);run(['-c','user.name=Identity test','-c','user.email=identity@example.invalid','commit','-qm','fixture']);
   const cli=freeze=>execFileSync(process.execPath,['scripts/quality-technical-identity.mjs',...(freeze?['--freeze-t33']:[])],{cwd:dir,stdio:['ignore','pipe','pipe']});
   cli(false);
   // Freeze is expected only on the identity PR. Future module runs need not pass old freeze.
-  const isT33=b.modules.slice(1).every(m=>m.status==='planned');
   if(isT33)cli(true);
   const path='worker/index.ts',original=readFileSync(join(dir,path));
   writeFileSync(join(dir,path),Buffer.concat([original,Buffer.from('\n// future legitimate runtime edit\n')]));

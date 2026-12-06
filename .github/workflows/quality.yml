@@ -53,7 +53,10 @@ jobs:
       - run: node scripts/quality-technical-identity.mjs
       - if: github.event_name == 'pull_request' && github.head_ref == 'feat/nottiva-m00-technical-identity'
         run: node scripts/quality-technical-identity.mjs --freeze-t33
-      - run: node scripts/quality-identity-regression.mjs
+      - if: github.event_name == 'pull_request' && github.head_ref == 'feat/nottiva-m00-technical-identity'
+        run: node scripts/quality-identity-regression.mjs --freeze-t33
+      - if: github.event_name != 'pull_request' || github.head_ref != 'feat/nottiva-m00-technical-identity'
+        run: node scripts/quality-identity-regression.mjs
       - run: mkdir -p tmp/quality
       - run: npm sbom --sbom-format=cyclonedx --package-lock-only > tmp/quality/nottiva-sbom.json
       - run: node scripts/quality-web-sbom.mjs tmp/quality/nottiva-sbom.json tmp/quality/nottiva-web-embedded-sbom.json
@@ -108,7 +111,10 @@ jobs:
       - run: node scripts/quality-technical-identity.mjs
       - if: github.event_name == 'pull_request' && github.head_ref == 'feat/nottiva-m00-technical-identity'
         run: node scripts/quality-technical-identity.mjs --freeze-t33
-      - run: node scripts/quality-identity-regression.mjs
+      - if: github.event_name == 'pull_request' && github.head_ref == 'feat/nottiva-m00-technical-identity'
+        run: node scripts/quality-identity-regression.mjs --freeze-t33
+      - if: github.event_name != 'pull_request' || github.head_ref != 'feat/nottiva-m00-technical-identity'
+        run: node scripts/quality-identity-regression.mjs
       - run: npm ci --no-audit
       - run: npm run build -- --configuration production
       - run: npm run quality:prepare-web-notices
