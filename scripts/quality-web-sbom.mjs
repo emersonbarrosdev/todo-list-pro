@@ -6,7 +6,7 @@ import { loadReviewedSdk, loadNestedInventory, loadSourceProvenance, sha256, not
 import { verifyCcaArtifacts } from './quality-cca-provenance.mjs';
 import { writeEmbeddedTriage } from './quality-embedded-triage.mjs';
 
-const root='dist/todo-list';
+import { buildRoot as root } from './quality-web-paths.mjs';
 const statsCandidates=[join(root,'browser-stats.json'),join(root,'stats.json'),join(root,'browser','stats.json')].filter(existsSync);
 if(statsCandidates.length!==1)throw Error('Expected exactly one Angular build statistics file; found '+JSON.stringify(statsCandidates)+'; output: '+JSON.stringify(readdirSync(root)));
 const statsPath=statsCandidates[0];

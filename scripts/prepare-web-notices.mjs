@@ -3,10 +3,11 @@ import { readFileSync, writeFileSync, statSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { originalNoticePath, publicNoticePath, publicSourceDir } from './quality-web-paths.mjs';
 
 export const noticeDir = 'third-party/clerk-6.40.0';
-export const originalPath = 'dist/todo-list/3rdpartylicenses.txt';
-export const publicPath = 'dist/todo-list/browser/3rdpartylicenses.txt';
+export const originalPath = originalNoticePath;
+export const publicPath = publicNoticePath;
 export const sha256 = data => createHash('sha256').update(data).digest('hex');
 
 export function loadReviewedSdk() {
@@ -44,7 +45,7 @@ export function loadNestedInventory() {
   return m;
 }
 
-export const sourceDir = 'dist/todo-list/browser/third-party-source';
+export const sourceDir = publicSourceDir;
 export function sourceFiles(m=loadNestedInventory()) {
   const source=m.sources.find(s=>s.scope==='observed-vendored-source'&&s.license==='MPL-2.0');
   if (!source) throw Error('MPL covered source missing');

@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
-import { buildNotice, loadReviewedSdk, loadNestedInventory, loadSourceProvenance, noticeDir, publicPath, sourceDir } from './prepare-web-notices.mjs';
+import { buildNotice, loadReviewedSdk, loadNestedInventory, loadSourceProvenance, noticeDir, originalPath, publicPath, sourceDir } from './prepare-web-notices.mjs';
 
 import { verifyCca } from './quality-cca-provenance.mjs';
 
@@ -17,7 +17,7 @@ assert.deepEqual(readFileSync(publicPath),buildNotice(verified));
 const sandbox=mkdtempSync(join(tmpdir(),'nottiva-notice-regression-'));
 try {
   // Only files required by the real validators; no hardlinks, symlinks or package execution.
-  for(const path of [noticeDir,'dist/todo-list/3rdpartylicenses.txt',publicPath,sourceDir,'package-lock.json','node_modules/@clerk/clerk-js/package.json',verified.sdk.path]) {
+  for(const path of [noticeDir,originalPath,publicPath,sourceDir,'package-lock.json','node_modules/@clerk/clerk-js/package.json',verified.sdk.path]) {
     const dest=join(sandbox,path);
     mkdirSync(dirname(dest),{recursive:true});
     cpSync(join(root,path),dest,{recursive:true});
