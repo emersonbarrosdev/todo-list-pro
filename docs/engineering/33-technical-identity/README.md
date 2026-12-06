@@ -15,3 +15,6 @@ Preservar lock de dependências salvo dois nomes raiz, configuração Wrangler s
 - `quality-web-paths.mjs` deriva a saída Angular e compartilha os caminhos dos avisos/SBOM/CCA. O validador de identidade exige reversão byte a byte apenas dos nomes raiz de npm e do caminho de assets no Wrangler para conferir hashes originais, além dos 111 blobs protegidos e 22 gates. Inventário lista todos arquivos rastreados, inclui binários como entradas sem pesquisa textual e registra linhas, não conteúdo. CI gera artefato na pasta tmp/quality. Não usar buscas globais para alterar histórico ou licenças.
 - Backlog JSON alinhado à homologação M00 já realizada, sem modificar o módulo M01 ou o gate de release; teste de referência exige evidência de M00 e demais módulos planned.
 - Validação pendente até CI real; não confundir commits candidatos com homologação. Sem acesso autenticado ao painel externo; nenhum recurso externo alterado.
+
+## T33.9.3 — preparação dos contratos
+Ver [runbook de transição](transition-runbook.md), [manifesto](transition-contract.json) e modelo de referência com testes. CORS/Worker/Clerk ativos permanecem intactos; configuração candidata não implantável automaticamente. Sem autorização de renomeação externa ou T34.

@@ -292,4 +292,26 @@ describe('Worker Security & Cryptographic JWT Validation', () => {
     expect(allowOrigin).toBe('https://todo-pro.botanstudio.workers.dev');
     expect(allowOrigin).not.toBe('*');
   });
+  // Characterize the unchanged live-compatible contract; new origin remains inactive.
+  it('preserves the legacy service identifier and origin for existing clients', async () => {
+    const origin = 'https://todo-pro.botanstudio.workers.dev';
+    const response = await worker.fetch(new Request(origin + '/api/health', {headers:{Origin:origin}}), dummyEnv);
+    expect(response.status).toBe(200);
+    expect(response.headers.get('Access-Control-Allow-Origin')).toBe(origin);
+    expect(await response.json()).toMatchObject({status:'ok',service:'todo-pro'});
+  });
+
+  it('does not grant CORS access to the candidate origin before activation', async () => {
+    const origin = 'https://nottiva.botanstudio.workers.dev';
+    for (const method of ['GET','OPTIONS']) {
+      const response = await worker.fetch(new Request('https://todo-pro.botanstudio.workers.dev/api/health', {method,headers:{Origin:origin}}), dummyEnv);
+      expect(response.headers.get('Access-Control-Allow-Origin')).toBe('https://todo-pro.botanstudio.workers.dev');
+      expect(response.headers.get('Access-Control-Allow-Origin')).not.toBe(origin);
+    }
+  });
+
+  it('does not turn CORS into authentication on the existing Worker', async () => {
+    const response = await worker.fetch(new Request('https://todo-pro.botanstudio.workers.dev/api/tasks', {headers:{Origin:'https://todo-pro.botanstudio.workers.dev'}}), dummyEnv);
+    expect(response.status).toBe(401);
+  });
 });
