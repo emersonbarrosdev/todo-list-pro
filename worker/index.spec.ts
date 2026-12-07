@@ -1,9 +1,22 @@
+import { generateKeyPairSync, sign } from 'node:crypto';
 import { describe, it, expect, beforeEach } from 'vitest';
 import worker, { authenticateRequest, Env } from './index';
 
 function base64UrlEncode(str: string): string {
   const base64 = Buffer.from(str).toString('base64');
   return base64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+const keys = generateKeyPairSync('rsa', { modulusLength: 2048 });
+const issuer = 'https://fixture.example.invalid';
+const azp = 'http://localhost:8787';
+const trust = { CLERK_JWT_KEY: keys.publicKey.export({type:'spki',format:'pem'}).toString(), CLERK_JWT_KID:'fixture-key', CLERK_ISSUER:issuer, CLERK_AUTHORIZED_PARTIES:azp };
+function signedToken(sub: string, overrides: Record<string, unknown> = {}, headerOverrides: Record<string, unknown> = {}, signingKey = keys.privateKey) {
+  const now = Math.floor(Date.now()/1000);
+  const header = base64UrlEncode(JSON.stringify({alg:'RS256',typ:'JWT',kid:'fixture-key',...headerOverrides}));
+  const payload = base64UrlEncode(JSON.stringify({sub,sid:'sess_fixture',iss:issuer,azp,iat:now-1,nbf:now-1,exp:now+120,fva:[0,-1],...overrides}));
+  const data = header+'.'+payload;
+  return data+'.'+sign('RSA-SHA256',Buffer.from(data),signingKey).toString('base64url');
 }
 
 describe('Worker Security & Cryptographic JWT Validation', () => {
@@ -75,8 +88,8 @@ describe('Worker Security & Cryptographic JWT Validation', () => {
                 if (query.includes('INSERT INTO tasks')) {
                   mockDbStorage.tasks.push({
                     id: boundArgs[0],
-                    project_id: boundArgs[1],
-                    user_id: boundArgs[2],
+                    project: boundArgs[2],
+                    user_id: boundArgs[1],
                     title: boundArgs[3],
                     description: boundArgs[4],
                     status: boundArgs[5],
@@ -85,9 +98,10 @@ describe('Worker Security & Cryptographic JWT Validation', () => {
                     qa_checklist: boundArgs[8],
                     qa_result: boundArgs[9],
                     qa_notes: boundArgs[10],
-                    completed_at: boundArgs[11],
-                    created_at: boundArgs[12],
-                    updated_at: boundArgs[13],
+                    images: boundArgs[11],
+                    completed_at: boundArgs[12],
+                    created_at: boundArgs[13],
+                    updated_at: boundArgs[14],
                   });
                 }
                 if (query.includes('DELETE FROM tasks WHERE id = ? AND user_id = ?')) {
@@ -107,6 +121,10 @@ describe('Worker Security & Cryptographic JWT Validation', () => {
   const dummyEnv: Env = {
     ASSETS: { fetch: async () => new Response('Asset') },
     DB: createMockDb() as any,
+    ...trust,
+    M01_ACCOUNT_LIMIT: {limit:async()=>({success:true})},
+    M01_ENTITLEMENTS_JSON: JSON.stringify({user_a:{state:'beta',betaAuthorized:true},user_b:{state:'beta',betaAuthorized:true}}),
+    M01_CAPACITY_APPROVED:'true',
   };
 
   beforeEach(() => {
@@ -216,14 +234,14 @@ describe('Worker Security & Cryptographic JWT Validation', () => {
     const devEnv: Env = {
       ...dummyEnv,
       ENVIRONMENT: 'test',
-      ALLOW_TEST_MOCK_TOKEN: true,
+
     };
 
     // User A creates a project and task
     const createProjReq = new Request('http://localhost:8787/api/projects', {
       method: 'POST',
       headers: {
-        Authorization: 'Bearer mock_token_user_a',
+        Authorization: 'Bearer '+signedToken('user_a'),
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({ name: 'Projeto Secreto A' }),
@@ -236,7 +254,7 @@ describe('Worker Security & Cryptographic JWT Validation', () => {
     const createTaskReq = new Request('http://localhost:8787/api/tasks', {
       method: 'POST',
       headers: {
-        Authorization: 'Bearer mock_token_user_a',
+        Authorization: 'Bearer '+signedToken('user_a'),
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
@@ -250,11 +268,13 @@ describe('Worker Security & Cryptographic JWT Validation', () => {
     const taskData = (await taskRes.json()) as any;
     const taskAId = taskData.id;
 
+    const owner = await worker.fetch(new Request('http://localhost:8787/api/tasks/'+taskAId,{headers:{Authorization:'Bearer '+signedToken('user_a')}}),devEnv);
+    expect(owner.status).toBe(200);
     // User B tries to read User A's task directly
     const accessReq = new Request(`http://localhost:8787/api/tasks/${taskAId}`, {
       method: 'GET',
       headers: {
-        Authorization: 'Bearer mock_token_user_b',
+        Authorization: 'Bearer '+signedToken('user_b'),
       },
     });
     const accessRes = await worker.fetch(accessReq, devEnv);
@@ -264,7 +284,7 @@ describe('Worker Security & Cryptographic JWT Validation', () => {
     const updateReq = new Request(`http://localhost:8787/api/tasks/${taskAId}`, {
       method: 'PUT',
       headers: {
-        Authorization: 'Bearer mock_token_user_b',
+        Authorization: 'Bearer '+signedToken('user_b'),
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({ title: 'Hacked by B' }),
@@ -276,11 +296,119 @@ describe('Worker Security & Cryptographic JWT Validation', () => {
     const projAccessReq = new Request(`http://localhost:8787/api/projects/${projAId}`, {
       method: 'GET',
       headers: {
-        Authorization: 'Bearer mock_token_user_b',
+        Authorization: 'Bearer '+signedToken('user_b'),
       },
     });
     const projAccessRes = await worker.fetch(projAccessReq, devEnv);
     expect(projAccessRes.status).toBe(404);
+  });
+
+  it('accepts signed session and rejects signed invalid claims and wrong key id', async () => {
+    const check = (token:string,env:Env=dummyEnv) => authenticateRequest(new Request('http://localhost:8787/api/tasks',{headers:{Authorization:'Bearer '+token}}),env);
+    expect(await check(signedToken('user_a'))).toMatchObject({userId:'user_a'});
+    const now = Math.floor(Date.now()/1000);
+    for(const claims of [{iss:'https://wrong.example.invalid'},{azp:'https://wrong.example.invalid'},{azp:null},{exp:now-1},{nbf:now+100},{iat:now+100},{sid:null},{sub:''}]) {
+      expect(await check(signedToken('user_a',claims))).toBeNull();
+    }
+    expect(await check(signedToken('user_a',{}, {kid:'wrong'}))).toBeNull();
+    expect(await check(signedToken('user_a'),{...dummyEnv,CLERK_JWT_KEY:undefined})).toBeNull();
+    expect(await check('mock_token_user_a')).toBeNull();
+    expect(await check(signedToken('user_a'),{...dummyEnv,CLERK_AUDIENCE:'expected'})).toBeNull();
+  });
+
+  it('rejects malformed and mass-assignment payloads at all five write routes', async () => {
+    for (const [method,path] of [['PUT','profile'],['POST','tasks'],['PUT','tasks/fixture'],['POST','projects'],['PATCH','projects/fixture']]) {
+      for (const body of ['{','null','[]',JSON.stringify({user_id:'another'}),JSON.stringify({title:42,name:42,display_name:42})]) {
+        const res=await worker.fetch(new Request('http://localhost:8787/api/'+path,{method,headers:{Authorization:'Bearer '+signedToken('user_a'),'Content-Type':'application/json'},body}),dummyEnv);
+        expect(res.status).toBe(400);
+        expect(await res.json()).toMatchObject({code:'INVALID_PAYLOAD'});
+      }
+    }
+  });
+
+  it('enforces server-only admission, denies unknown growth and preserves expired reads', async()=>{
+    const req=(path:string,method='GET',sub='user_a',body?:string)=>new Request('http://localhost:8787/api/'+path,{method,headers:{Authorization:'Bearer '+signedToken(sub,{capacityApproved:true,state:'active'})},...(body?{body}:{})});
+    const absent={...dummyEnv,M01_ENTITLEMENTS_JSON:undefined};
+    expect((await worker.fetch(req('tasks','POST','user_a','{"title":"test"}'),absent)).status).toBe(403);
+    expect((await worker.fetch(req('tasks','GET','unknown'),dummyEnv)).status).toBe(403);
+    const expired={...dummyEnv,M01_ENTITLEMENTS_JSON:JSON.stringify({user_a:{state:'expired'}})};
+    expect((await worker.fetch(req('tasks'),expired)).status).toBe(200);
+    expect((await worker.fetch(req('tasks','POST','user_a','{"title":"test"}'),expired)).status).toBe(403);
+    const noCapacity={...dummyEnv,M01_CAPACITY_APPROVED:undefined};
+    expect((await worker.fetch(req('tasks','POST','user_a','{"title":"test"}'),noCapacity)).status).toBe(403);
+    const me=await worker.fetch(req('v1/me'),expired);
+    expect(await me.json()).toMatchObject({userId:'user_a',entitlement:{read:true,export:true,growth:false,salesEnabled:false}});
+  });
+
+  it('supports overlapping trusted key rotation and denies retired or malformed trust', async()=>{
+    const next=generateKeyPairSync('rsa',{modulusLength:2048});
+    const pem=next.publicKey.export({type:'spki',format:'pem'}).toString();
+    const oldToken=signedToken('user_a');
+    const nextToken=signedToken('user_a',{}, {kid:'next-key'},next.privateKey);
+    const check=(token:string,env:Env)=>authenticateRequest(new Request('http://localhost:8787/api/tasks',{headers:{Authorization:'Bearer '+token}}),env);
+    const overlap={...dummyEnv,CLERK_JWT_KEYS_JSON:JSON.stringify({'fixture-key':trust.CLERK_JWT_KEY,'next-key':pem})};
+    expect(await check(oldToken,overlap)).toMatchObject({userId:'user_a'});
+    expect(await check(nextToken,overlap)).toMatchObject({userId:'user_a'});
+    const retired={...overlap,CLERK_JWT_KEYS_JSON:JSON.stringify({'next-key':pem})};
+    expect(await check(oldToken,retired)).toBeNull();
+    expect(await check(nextToken,retired)).toMatchObject({userId:'user_a'});
+    expect(await check(oldToken,{...overlap,CLERK_JWT_KEYS_JSON:'{'})).toBeNull();
+    expect(await check(oldToken,{...overlap,CLERK_JWT_KEYS_JSON:'{}'})).toBeNull();
+    expect(await check(signedToken('user_a',{}, {kid:'next-key'}),overlap)).toBeNull();
+  });
+
+  it('enforces account limiter and verified recent factor before database operations',async()=>{
+    const req=(method='GET',claims:Record<string,unknown>={})=>new Request('http://localhost:8787/api/tasks/fixture',{method,headers:{Authorization:'Bearer '+signedToken('user_a',claims)}});
+    let observed='';
+    const limited={...dummyEnv,M01_ACCOUNT_LIMIT:{limit:async({key}:{key:string})=>{observed=key;return {success:false};}}};
+    expect((await worker.fetch(req(),limited)).status).toBe(429);
+    expect(observed).toBe('user_a');
+    expect((await worker.fetch(req(),{...dummyEnv,M01_ACCOUNT_LIMIT:undefined})).status).toBe(503);
+    expect((await worker.fetch(req(),{...dummyEnv,M01_ACCOUNT_LIMIT:{limit:async()=>{throw Error('private');}}})).status).toBe(503);
+    for(const fva of [undefined,null,[-1,-1],[10,-1],['0',-1],[0]]){
+      const response=await worker.fetch(req('DELETE',{fva}),dummyEnv);
+      expect(response.status).toBe(403);
+      expect(await response.json()).toMatchObject({code:'REAUTH_REQUIRED'});
+    }
+    mockDbStorage.tasks.push({id:'fixture',user_id:'user_a'});
+    expect((await worker.fetch(req('DELETE',{fva:[0,-1]}),dummyEnv)).status).toBe(200);
+  });
+
+  it('keeps profile reads free of DDL and writes for expired accounts',async()=>{
+    const queries:string[]=[];
+    const db={prepare:(sql:string)=>{queries.push(sql);return {bind:()=>({first:async()=>null})};}};
+    const env={...dummyEnv,DB:db as any,M01_ENTITLEMENTS_JSON:JSON.stringify({user_a:{state:'expired'}})};
+    const res=await worker.fetch(new Request('http://localhost:8787/api/profile',{headers:{Authorization:'Bearer '+signedToken('user_a')}}),env);
+    expect(res.status).toBe(200);
+    expect(queries).toHaveLength(1);
+    expect(queries[0]).toMatch(/^SELECT/);
+  });
+  it('denies new images while preserving existing legacy values',async()=>{
+    const req=(path:string,method:string,body:unknown)=>new Request('http://localhost:8787/api/'+path,{method,headers:{Authorization:'Bearer '+signedToken('user_a')},body:JSON.stringify(body)});
+    expect((await worker.fetch(req('tasks','POST',{title:'Task',images:['new']}),dummyEnv)).status).toBe(403);
+    mockDbStorage.tasks.push({id:'legacy',user_id:'user_a',title:'Task',images:'["old"]',qa_checklist:'[]',status:'backlog'});
+    expect((await worker.fetch(req('tasks/legacy','PUT',{images:['old','new']}),dummyEnv)).status).toBe(403);
+    expect((await worker.fetch(req('tasks/legacy','PUT',{images:['old','old']}),dummyEnv)).status).toBe(403);
+    expect((await worker.fetch(req('tasks/legacy','PUT',{images:['old']}),dummyEnv)).status).toBe(200);
+  });
+  it('never acknowledges rejected or unsuccessful writes',async()=>{
+    for(const run of [async()=>({success:false}),async()=>{throw Error('private SQL details');}]){
+      const env={...dummyEnv,DB:{prepare:()=>({bind:()=>({run,first:async()=>null})})} as any};
+      for(const [path,method,body] of [['projects','POST',{name:'Project'}],['profile','PUT',{display_name:'Name'}],['tasks','POST',{title:'Task'}]] as const){
+        const response=await worker.fetch(new Request('http://localhost:8787/api/'+path,{method,headers:{Authorization:'Bearer '+signedToken('user_a')},body:JSON.stringify(body)}),env);
+        expect(response.status).toBe(500);
+        expect(await response.json()).toEqual({error:'Erro interno ao processar a requisição.',code:'INTERNAL_ERROR'});
+      }
+    }
+  });
+
+  it('does not acknowledge cross-owner deletion and preserves the owned task',async()=>{
+    mockDbStorage.tasks.push({id:'owned',user_id:'user_a'});
+    const req=(sub:string)=>new Request('http://localhost:8787/api/tasks/owned',{method:'DELETE',headers:{Authorization:'Bearer '+signedToken(sub)}});
+    expect((await worker.fetch(req('user_b'),dummyEnv)).status).toBe(404);
+    expect(mockDbStorage.tasks).toHaveLength(1);
+    expect((await worker.fetch(req('user_a'),dummyEnv)).status).toBe(200);
+    expect(mockDbStorage.tasks).toHaveLength(0);
   });
 
   it('should return CORS headers without wildcard in production', async () => {

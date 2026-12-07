@@ -8,13 +8,6 @@ const test = base.extend<{ blockedRequests: string[] }>({
 test.describe('Nottiva End-to-End Application Flow', () => {
   test.beforeEach(async ({ context, blockedRequests }) => {
     // Test-only browser context: explicit mock auth and no external HTTP/API traffic.
-    await context.addInitScript(() => {
-      (window as Window & { __TODO_PRO_ENV__?: Record<string, string> }).__TODO_PRO_ENV__ = {
-        CLERK_PUBLISHABLE_KEY: 'placeholder-e2e-only',
-        API_URL: '/api',
-        PRODUCTION: 'false',
-      };
-    });
     await context.route('**/*', async route => {
       const url = new URL(route.request().url());
       if (url.origin !== 'http://localhost:4288' || /^\/api(?:\/|$)/.test(url.pathname)) {
@@ -159,13 +152,10 @@ test.describe('Nottiva End-to-End Application Flow', () => {
 
   test('should support keyboard shortcuts N, Ctrl+K, and Esc', async ({ page }) => {
     await page.goto('/auth');
-    await page.evaluate(() => {
-      const mockUser = { id: 'mock-user-shortcuts', email: 'shortcuts@example.invalid' };
-      localStorage.setItem('todo_pro_clerk_mock_user', JSON.stringify(mockUser));
-    });
+    await page.locator('#email-input').fill('shortcuts@example.invalid');
+    await page.locator('#btn-continue').click();
+    for (let i=0;i<6;i++) await page.locator('.otp-digit').nth(i).fill(String(i+1));
 
-    await page.goto('/');
-    
     await expect(page.locator('.workspace-header')).toBeVisible({ timeout: 15000 });
 
     // Press 'N' to open new task sheet

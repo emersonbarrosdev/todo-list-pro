@@ -1,14 +1,17 @@
+import { resolveEntitlements } from '../packages/domain/market-entitlements.mjs';
+import { validPayload, payloadKind } from '../packages/contracts/legacy-payload';
+import { verifyToken } from '@clerk/backend';
 /**
  * TODO PRO - Cloudflare Worker API & Static Assets Handler
  * Service: todo-pro
  * Database: todo-pro-db (Cloudflare D1)
  *
  * Security & Free-tier Hardening:
- * - Cryptographic RS256 JWT signature verification (Web Crypto API)
- * - Strict rejection of mock tokens in production (401 Unauthorized)
+ * - Cryptographic RS256 JWT signature verification (Clerk SDK)
+ * - Strict rejection of mock tokens in all environments (401 Unauthorized)
  * - Networkless local token verification (0 Clerk backend calls per API request)
  * - Strict CORS allowlist (No wildcard '*' in production)
- * - Automatic schema self-healing on D1 (zero 500 errors on missing columns or check constraints)
+ * - Existing D1 schema required; no runtime DDL
  * - User isolation enforced across all tasks
  * - Cloudflare Static Assets for SPA routes
  */
@@ -63,7 +66,35 @@ export interface Env {
   CLERK_PUBLISHABLE_KEY?: string;
   CLERK_JWT_KEY?: string;
   ENVIRONMENT?: string;
-  ALLOW_TEST_MOCK_TOKEN?: boolean;
+  CLERK_JWT_KID?: string;
+  CLERK_JWT_KEYS_JSON?: string;
+  CLERK_ISSUER?: string;
+  CLERK_AUTHORIZED_PARTIES?: string;
+  CLERK_AUDIENCE?: string;
+  // Server-only provisional admission configuration; no client input or production activation.
+  M01_ENTITLEMENTS_JSON?: string;
+  M01_CAPACITY_APPROVED?: string;
+  M01_ACCOUNT_LIMIT?: { limit(input: { key: string }): Promise<{ success: boolean }> };
+}
+
+// Configuration is controlled by the Worker operator. Absence/malformed entries deny growth.
+function accountEntitlements(env: Env, userId: string) {
+  let account: Record<string, unknown> = {};
+  try {
+    const records = JSON.parse(env.M01_ENTITLEMENTS_JSON || '{}');
+    if (records && typeof records === 'object' && !Array.isArray(records) && Object.hasOwn(records,userId)) {
+      const entry = records[userId];
+      if (entry && typeof entry === 'object' && !Array.isArray(entry)) account = entry;
+    }
+  } catch { /* unknown state */ }
+  return resolveEntitlements({
+    state: account['state'],
+    paidUntil: account['paidUntil'],
+    betaAuthorized: account['betaAuthorized'] === true,
+    legacyAccount: account['legacyAccount'] === true,
+    verifiedSession: true,
+    capacityApproved: env.M01_CAPACITY_APPROVED === 'true',
+  });
 }
 
 // Allowed CORS origins: production Worker URL and standard local development origins
@@ -101,241 +132,57 @@ function json(data: unknown, status = 200, request?: Request): Response {
   });
 }
 
-// Clerk Instance Public JWK for networkless cryptographic RS256 signature verification
-const CLERK_JWK = {
-  kty: 'RSA',
-  use: 'sig',
-  alg: 'RS256',
-  kid: 'ins_3L3EJj8FXBURDNq1yNkH0OJli4C',
-  n: 'yldx-Q2EVJFNj9ygV3mnyLz94K6GnbJnrFVAF4H8Iz7E-e7xjIzWSRrv-i_zqc_Ep_QXGpb9Uu_qkpPsPucOVDmT4b60jG-NHszpB_ygdKYRrFxDHWyMoV96WTC2vj1aweXjOcvhQZdnevehz0eEFBIUNx_xLuwO8kTqcI0j92D7hKpNk8A8cqQ6Mhqeg7adzshgHaV7nhJ-6gyYav31SJr70V2MCZV8sunb1h2D32Smtyb-t0q8KUNLTrGDXrQIiq8GzMcX29kAp3ZiCRa22kEKEsUCBpIXZBw2prBs7Hktjio1s1aonsiqOPF5z2sByRmlbdqzyTbjTzcFGS00ew',
-  e: 'AQAB',
-};
-
-let cachedCryptoKey: CryptoKey | null = null;
-
-async function getPublicKey(jwtKeyPem?: string): Promise<CryptoKey> {
-  if (cachedCryptoKey) return cachedCryptoKey;
-
-  if (jwtKeyPem) {
-    const cleanPem = jwtKeyPem
-      .replace(/-----BEGIN PUBLIC KEY-----/, '')
-      .replace(/-----END PUBLIC KEY-----/, '')
-      .replace(/\s+/g, '');
-    const binaryDer = Uint8Array.from(atob(cleanPem), (c) => c.charCodeAt(0));
-    cachedCryptoKey = await crypto.subtle.importKey(
-      'spki',
-      binaryDer.buffer,
-      {
-        name: 'RSASSA-PKCS1-v1_5',
-        hash: 'SHA-256',
-      },
-      false,
-      ['verify']
-    );
-    return cachedCryptoKey;
-  }
-
-  cachedCryptoKey = await crypto.subtle.importKey(
-    'jwk',
-    CLERK_JWK,
-    {
-      name: 'RSASSA-PKCS1-v1_5',
-      hash: 'SHA-256',
-    },
-    false,
-    ['verify']
-  );
-  return cachedCryptoKey;
-}
-
-function base64UrlToUint8Array(base64Url: string): Uint8Array {
-  const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-  const padded = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), '=');
-  const binary = atob(padded);
-  const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i++) {
-    bytes[i] = binary.charCodeAt(i);
-  }
-  return bytes;
-}
-
-function base64UrlDecode(base64Url: string): string {
-  const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-  const padded = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), '=');
-  return decodeURIComponent(
-    atob(padded)
-      .split('')
-      .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
-      .join('')
-  );
-}
-
-/**
- * Validates JWT cryptographically using Web Crypto API.
- * In production, mock tokens are STRICTLY REJECTED with 401.
- */
-export async function authenticateRequest(
-  request: Request,
-  env: Env
-): Promise<{ userId: string } | null> {
-  const authHeader = request.headers.get('Authorization') || '';
-  if (!authHeader.startsWith('Bearer ')) {
-    return null;
-  }
-
-  const token = authHeader.substring(7).trim();
-  if (!token) return null;
-
-  // STRICT SECURITY: Reject mock tokens in production unconditionally
-  if (token.startsWith('mock_token_')) {
-    const url = new URL(request.url);
-    const isProduction =
-      url.hostname.includes('workers.dev') ||
-      env.ENVIRONMENT === 'production' ||
-      !env.ALLOW_TEST_MOCK_TOKEN;
-
-    if (isProduction) {
-      return null;
-    }
-
-    const mockId = token.replace('mock_token_', '');
-    return { userId: mockId || 'mock-user' };
-  }
-
-  const parts = token.split('.');
-  if (parts.length !== 3) {
-    return null;
-  }
-
-  const [headerB64, payloadB64, signatureB64] = parts;
-
-  let header: any;
-  let payload: any;
+// Trust configuration is explicit; never select a key or issuer from an untrusted token.
+export async function authenticateRequest(request: Request, env: Env): Promise<{ userId: string; recentFactor: boolean } | null> {
+  const match = /^Bearer ([A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)$/.exec(request.headers.get('Authorization') || '');
+  if (!match || !env.CLERK_ISSUER || !env.CLERK_AUTHORIZED_PARTIES) return null;
+  const parties = env.CLERK_AUTHORIZED_PARTIES.split(',').map(s => s.trim()).filter(Boolean);
+  if (!parties.length) return null;
   try {
-    header = JSON.parse(base64UrlDecode(headerB64));
-    payload = JSON.parse(base64UrlDecode(payloadB64));
-  } catch {
-    return null;
-  }
-
-  if (header.alg !== 'RS256') {
-    return null;
-  }
-
-  if (!payload.sub || typeof payload.sub !== 'string') {
-    return null;
-  }
-
-  const nowSec = Math.floor(Date.now() / 1000);
-
-  if (!payload.exp || typeof payload.exp !== 'number' || payload.exp < nowSec) {
-    return null;
-  }
-
-  if (payload.nbf && typeof payload.nbf === 'number' && payload.nbf > nowSec + 10) {
-    return null;
-  }
-
-  if (payload.iss && typeof payload.iss === 'string' && !payload.iss.includes('clerk')) {
-    return null;
-  }
-
-  try {
-    const key = await getPublicKey(env.CLERK_JWT_KEY);
-    const signatureBytes = base64UrlToUint8Array(signatureB64);
-    const signedData = new TextEncoder().encode(`${headerB64}.${payloadB64}`);
-
-    const isValid = await crypto.subtle.verify(
-      'RSASSA-PKCS1-v1_5',
-      key,
-      signatureBytes,
-      signedData
-    );
-
-    if (!isValid) {
-      return null;
+    const header = JSON.parse(atob(match[1].split('.')[0].replace(/-/g, '+').replace(/_/g, '/')));
+    if (header.alg !== 'RS256' || typeof header.kid !== 'string' || !header.kid || header.typ !== 'JWT') return null;
+    let key: unknown;
+    if (env.CLERK_JWT_KEYS_JSON !== undefined) {
+      const keys = JSON.parse(env.CLERK_JWT_KEYS_JSON);
+      if (!keys || typeof keys !== 'object' || Array.isArray(keys) || !Object.hasOwn(keys, header.kid)) return null;
+      key = keys[header.kid];
+    } else if (header.kid === env.CLERK_JWT_KID) {
+      key = env.CLERK_JWT_KEY;
     }
-
-    return { userId: payload.sub };
+    if (typeof key !== 'string' || !key.startsWith('-----BEGIN PUBLIC KEY-----')) return null;
+    const claims = await verifyToken(match[1], {
+      jwtKey: key,
+      authorizedParties: parties,
+      clockSkewInMs: 0,
+      ...(env.CLERK_AUDIENCE ? { audience: env.CLERK_AUDIENCE } : {}),
+    });
+    if (env.CLERK_AUDIENCE && !(claims.aud === env.CLERK_AUDIENCE || (Array.isArray(claims.aud) && claims.aud.includes(env.CLERK_AUDIENCE)))) return null;
+    const now = Math.floor(Date.now()/1000);
+    if (claims.iss !== env.CLERK_ISSUER || typeof claims.azp !== 'string' || !parties.includes(claims.azp)) return null;
+    if (typeof claims.sub !== 'string' || !claims.sub.trim() || typeof claims.sid !== 'string' || !claims.sid.trim()) return null;
+    if (!Number.isSafeInteger(claims.exp) || claims.exp <= now || !Number.isSafeInteger(claims.nbf) || claims.nbf > now || !Number.isSafeInteger(claims.iat) || claims.iat > now) return null;
+    const fva: unknown = claims['fva'];
+    const recentFactor = Array.isArray(fva) && fva.length === 2 && Number.isSafeInteger(fva[0]) && fva[0] >= 0 && fva[0] * 60 + (now - claims.iat) <= 240;
+    return { userId: claims.sub, recentFactor };
   } catch {
     return null;
   }
 }
 
-/**
- * Self-healing database schema:
- * Runs seamlessly on D1 to ensure all needed columns exist,
- * removing any restrictive legacy CHECK constraints without losing data.
- */
-let schemaEnsured = false;
-
-async function ensureDbSchema(db: D1Database): Promise<void> {
-  if (schemaEnsured) return;
-
-  try {
-    // 1. Ensure tasks table exists
-    const createTasksStmt = db.prepare(`
-      CREATE TABLE IF NOT EXISTS tasks (
-        id TEXT PRIMARY KEY,
-        user_id TEXT NOT NULL,
-        project TEXT NOT NULL DEFAULT '',
-        title TEXT NOT NULL,
-        description TEXT NOT NULL DEFAULT '',
-        status TEXT NOT NULL DEFAULT 'backlog',
-        priority TEXT NOT NULL DEFAULT 'normal',
-        due_at TEXT,
-        qa_checklist TEXT NOT NULL DEFAULT '[]',
-        qa_result TEXT NOT NULL DEFAULT 'not_started',
-        qa_notes TEXT NOT NULL DEFAULT '',
-        images TEXT NOT NULL DEFAULT '[]',
-        completed_at TEXT,
-        created_at TEXT NOT NULL,
-        updated_at TEXT NOT NULL
-      )
-    `);
-    if (typeof createTasksStmt?.run === 'function') {
-      await createTasksStmt.run().catch(() => {});
-    } else if (typeof createTasksStmt?.bind === 'function') {
-      await createTasksStmt.bind().run().catch(() => {});
-    }
-
-    // 2. Safe non-destructive column additions (if table was created with an older schema)
-    const columnsToAdd = [
-      "ALTER TABLE tasks ADD COLUMN project TEXT NOT NULL DEFAULT ''",
-      "ALTER TABLE tasks ADD COLUMN qa_checklist TEXT NOT NULL DEFAULT '[]'",
-      "ALTER TABLE tasks ADD COLUMN qa_result TEXT NOT NULL DEFAULT 'not_started'",
-      "ALTER TABLE tasks ADD COLUMN qa_notes TEXT NOT NULL DEFAULT ''",
-      "ALTER TABLE tasks ADD COLUMN images TEXT NOT NULL DEFAULT '[]'",
-    ];
-
-    for (const sql of columnsToAdd) {
-      const stmt = db.prepare(sql);
-      if (typeof stmt?.run === 'function') {
-        await stmt.run().catch(() => {});
-      } else if (typeof stmt?.bind === 'function') {
-        await stmt.bind().run().catch(() => {});
-      }
-    }
-
-    // 3. Ensure indexes exist safely
-    const idx1 = db.prepare('CREATE INDEX IF NOT EXISTS idx_tasks_user_id ON tasks(user_id)');
-    if (typeof idx1?.run === 'function') {
-      await idx1.run().catch(() => {});
-    } else if (typeof idx1?.bind === 'function') {
-      await idx1.bind().run().catch(() => {});
-    }
-
-    const idx2 = db.prepare('CREATE INDEX IF NOT EXISTS idx_tasks_user_status ON tasks(user_id, status)');
-    if (typeof idx2?.run === 'function') {
-      await idx2.run().catch(() => {});
-    } else if (typeof idx2?.bind === 'function') {
-      await idx2.bind().run().catch(() => {});
-    }
-
-    schemaEnsured = true;
-  } catch (err) {
-    console.error('ensureDbSchema error:', err);
+// Runtime must not mutate schema. Existing schema is a deployment prerequisite.
+async function checkedWrite(statement: D1PreparedStatement): Promise<void> {
+  const result = await statement.run();
+  if (result?.success !== true) throw new Error('Persistence failed');
+}
+function legacyImagesAllowed(existing: unknown, proposed: unknown): boolean {
+  if (!Array.isArray(existing) || !Array.isArray(proposed)) return false;
+  const remaining = [...existing];
+  for (const item of proposed) {
+    const index = remaining.indexOf(item);
+    if (index < 0) return false;
+    remaining.splice(index,1);
   }
+  return true;
 }
 
 export default {
@@ -381,6 +228,22 @@ export default {
         }
 
         const { userId } = auth;
+        try {
+          if (!env.M01_ACCOUNT_LIMIT) throw new Error('missing binding');
+          const limit = await env.M01_ACCOUNT_LIMIT.limit({key: userId});
+          if (limit.success === false) return json({error:'Limite de requisições atingido.',code:'RATE_LIMITED'},429,request);
+          if (limit.success !== true) throw new Error('invalid limiter response');
+        } catch { return json({error:'Proteção temporariamente indisponível.',code:'RATE_LIMIT_UNAVAILABLE'},503,request); }
+        if ((request.method === 'DELETE' || (request.method === 'PUT' && url.pathname === '/api/profile')) && !auth.recentFactor) {
+          return json({error:'Confirme sua autenticação novamente.',code:'REAUTH_REQUIRED'},403,request);
+        }
+
+        const entitlement = accountEntitlements(env,userId);
+        if (url.pathname === '/api/v1/me' && request.method === 'GET') {
+          return json({userId,entitlement},200,request);
+        }
+        if (request.method === 'GET' && !entitlement.read) return json({error:'Acesso indisponível.',code:'ENTITLEMENT_REQUIRED'},403,request);
+        if (['POST','PUT','PATCH','DELETE'].includes(request.method) && !entitlement.growth) return json({error:'Alteração indisponível.',code:'GROWTH_NOT_AUTHORIZED'},403,request);
 
         if (!env.DB) {
           return json(
@@ -390,8 +253,13 @@ export default {
           );
         }
 
-        // Self-heal D1 database schema if needed (ensures zero 500 errors)
-        await ensureDbSchema(env.DB);
+        const kind = payloadKind(request.method, url.pathname.slice(4));
+        let validatedBody: any;
+        if (kind) {
+          try { validatedBody = await request.json(); } catch { return json({error:'Payload inválido.',code:'INVALID_PAYLOAD'},400,request); }
+          if (!validPayload(kind,validatedBody)) return json({error:'Payload inválido.',code:'INVALID_PAYLOAD'},400,request);
+        }
+
 
         // --- Profile Routes: /api/profile ---
         if (url.pathname === '/api/profile') {
@@ -400,74 +268,42 @@ export default {
               'SELECT * FROM profiles WHERE clerk_user_id = ?'
             )
               .bind(userId)
-              .first<ProfileRow>()
-              .catch(() => null);
+              .first<ProfileRow>();
 
             if (!profile) {
-              const now = new Date().toISOString();
-              const newProfile: ProfileRow = {
-                id: 'prof_' + crypto.randomUUID().slice(0, 12),
-                clerk_user_id: userId,
-                display_name: 'Usuário',
-                created_at: now,
-                updated_at: now,
-              };
-
-              await env.DB.prepare(
-                'CREATE TABLE IF NOT EXISTS profiles (id TEXT PRIMARY KEY, clerk_user_id TEXT NOT NULL UNIQUE, display_name TEXT NOT NULL, created_at TEXT, updated_at TEXT)'
-              ).run().catch(() => {});
-
-              await env.DB.prepare(
-                'INSERT OR IGNORE INTO profiles (id, clerk_user_id, display_name, created_at, updated_at) VALUES (?, ?, ?, ?, ?)'
-              )
-                .bind(
-                  newProfile.id,
-                  newProfile.clerk_user_id,
-                  newProfile.display_name,
-                  newProfile.created_at,
-                  newProfile.updated_at
-                )
-                .run()
-                .catch(() => {});
-
-              return json(newProfile, 200, request);
+              // Virtual default only; persisted profile creation is explicit PUT.
+              return json({id:userId,clerk_user_id:userId,display_name:'Usuário'},200,request);
             }
 
             return json(profile, 200, request);
           }
 
           if (request.method === 'PUT') {
-            const body: any = await request.json().catch(() => ({}));
+            const body: any = validatedBody;
             const now = new Date().toISOString();
 
             const existing = await env.DB.prepare(
               'SELECT * FROM profiles WHERE clerk_user_id = ?'
             )
               .bind(userId)
-              .first<ProfileRow>()
-              .catch(() => null);
+              .first<ProfileRow>();
 
             const displayName =
               body.display_name !== undefined
                 ? body.display_name
                 : existing?.display_name || 'Usuário';
 
-            await env.DB.prepare(
-              'CREATE TABLE IF NOT EXISTS profiles (id TEXT PRIMARY KEY, clerk_user_id TEXT NOT NULL UNIQUE, display_name TEXT NOT NULL, created_at TEXT, updated_at TEXT)'
-            ).run().catch(() => {});
 
             if (existing) {
-              await env.DB.prepare(
+              await checkedWrite(env.DB.prepare(
                 'UPDATE profiles SET display_name = ?, updated_at = ? WHERE clerk_user_id = ?'
               )
-                .bind(displayName, now, userId)
-                .run();
+                .bind(displayName, now, userId));
             } else {
-              await env.DB.prepare(
+              await checkedWrite(env.DB.prepare(
                 'INSERT INTO profiles (id, clerk_user_id, display_name, created_at, updated_at) VALUES (?, ?, ?, ?, ?)'
               )
-                .bind('prof_' + crypto.randomUUID().slice(0, 12), userId, displayName, now, now)
-                .run();
+                .bind('prof_' + crypto.randomUUID().slice(0, 12), userId, displayName, now, now));
             }
 
             return json(
@@ -509,7 +345,7 @@ export default {
           }
 
           if (request.method === 'POST') {
-            const body: any = await request.json().catch(() => ({}));
+            const body: any = validatedBody;
             const title = (body.title || '').trim();
             if (!title) {
               return json({ error: 'O título da tarefa é obrigatório.' }, 400, request);
@@ -525,10 +361,11 @@ export default {
             const qa_checklist = JSON.stringify(body.qa_checklist || []);
             const qa_result = body.qa_result || 'not_started';
             const qa_notes = body.qa_notes || '';
+            if (body.images?.length) return json({error:'Novos anexos indisponíveis.',code:'NEW_IMAGES_DISABLED'},403,request);
             const images = JSON.stringify(body.images || []);
             const completed_at = status === 'done' ? now : null;
 
-            await env.DB.prepare(
+            await checkedWrite(env.DB.prepare(
               `INSERT INTO tasks (
                 id, user_id, project, title, description, status, priority,
                 due_at, qa_checklist, qa_result, qa_notes, images, completed_at,
@@ -551,8 +388,7 @@ export default {
                 completed_at,
                 now,
                 now
-              )
-              .run();
+              ));
 
             return json(
               {
@@ -614,7 +450,7 @@ export default {
           }
 
           if (request.method === 'PUT' || request.method === 'PATCH') {
-            const body: any = await request.json().catch(() => ({}));
+            const body: any = validatedBody;
             const now = new Date().toISOString();
 
             const existing = await env.DB.prepare(
@@ -640,6 +476,8 @@ export default {
                 : existing.qa_checklist;
             const qa_result = body.qa_result !== undefined ? body.qa_result : existing.qa_result;
             const qa_notes = body.qa_notes !== undefined ? body.qa_notes : existing.qa_notes;
+            const oldImages = JSON.parse(existing.images || '[]');
+            if (body.images !== undefined && !legacyImagesAllowed(oldImages,body.images)) return json({error:'Novos anexos indisponíveis.',code:'NEW_IMAGES_DISABLED'},403,request);
             const images =
               body.images !== undefined ? JSON.stringify(body.images) : (existing.images || '[]');
 
@@ -650,7 +488,7 @@ export default {
               completed_at = null;
             }
 
-            await env.DB.prepare(
+            await checkedWrite(env.DB.prepare(
               `UPDATE tasks SET
                 project = ?, title = ?, description = ?, status = ?, priority = ?,
                 due_at = ?, qa_checklist = ?, qa_result = ?, qa_notes = ?,
@@ -672,8 +510,7 @@ export default {
                 now,
                 taskId,
                 userId
-              )
-              .run();
+              ));
 
             return json(
               {
@@ -700,9 +537,10 @@ export default {
           }
 
           if (request.method === 'DELETE') {
-            await env.DB.prepare('DELETE FROM tasks WHERE id = ? AND user_id = ?')
-              .bind(taskId, userId)
-              .run();
+            const owned = await env.DB.prepare('SELECT * FROM tasks WHERE id = ? AND user_id = ?').bind(taskId,userId).first<TaskRow>();
+            if (!owned) return json({error:'Tarefa não encontrada.',code:'NOT_FOUND'},404,request);
+            await checkedWrite(env.DB.prepare('DELETE FROM tasks WHERE id = ? AND user_id = ?')
+              .bind(taskId, userId));
 
             return json({ success: true, message: 'Tarefa removida com sucesso.' }, 200, request);
           }
@@ -717,13 +555,12 @@ export default {
               'SELECT * FROM projects WHERE user_id = ? ORDER BY created_at DESC'
             )
               .bind(userId)
-              .all<any>()
-              .catch(() => ({ results: [] }));
+              .all<any>();
             return json(results || [], 200, request);
           }
 
           if (request.method === 'POST') {
-            const body: any = await request.json().catch(() => ({}));
+            const body: any = validatedBody;
             const now = new Date().toISOString();
             const newProj = {
               id: 'proj_' + crypto.randomUUID().slice(0, 8),
@@ -735,12 +572,10 @@ export default {
               updated_at: now,
             };
 
-            await env.DB.prepare(
+            await checkedWrite(env.DB.prepare(
               'INSERT INTO projects (id, user_id, name, description, archived, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)'
             )
-              .bind(newProj.id, userId, newProj.name, newProj.description, 0, now, now)
-              .run()
-              .catch(() => {});
+              .bind(newProj.id, userId, newProj.name, newProj.description, 0, now, now));
 
             return json(newProj, 201, request);
           }
@@ -755,8 +590,7 @@ export default {
               'SELECT * FROM projects WHERE id = ? AND user_id = ?'
             )
               .bind(projId, userId)
-              .first<any>()
-              .catch(() => null);
+              .first<any>();
 
             if (!row) {
               return json({ error: 'Projeto não encontrado.' }, 404, request);
@@ -765,13 +599,12 @@ export default {
           }
 
           if (request.method === 'PUT' || request.method === 'PATCH') {
-            const body: any = await request.json().catch(() => ({}));
+            const body: any = validatedBody;
             const existing = await env.DB.prepare(
               'SELECT * FROM projects WHERE id = ? AND user_id = ?'
             )
               .bind(projId, userId)
-              .first<any>()
-              .catch(() => null);
+              .first<any>();
 
             if (!existing) {
               return json({ error: 'Projeto não encontrado.' }, 404, request);
@@ -781,12 +614,10 @@ export default {
             const archived = body.archived !== undefined ? (body.archived ? 1 : 0) : existing.archived;
             const now = new Date().toISOString();
 
-            await env.DB.prepare(
+            await checkedWrite(env.DB.prepare(
               'UPDATE projects SET name = ?, description = ?, archived = ?, updated_at = ? WHERE id = ? AND user_id = ?'
             )
-              .bind(name, description, archived, now, projId, userId)
-              .run()
-              .catch(() => {});
+              .bind(name, description, archived, now, projId, userId));
 
             return json({ ...existing, name, description, archived, updated_at: now }, 200, request);
           }
@@ -796,8 +627,8 @@ export default {
 
         return json({ error: 'Endpoint não encontrado.' }, 404, request);
       } catch (err: any) {
-        console.error('API Error:', err);
-        return json({ error: err?.message || 'Erro interno ao processar a requisição.' }, 500, request);
+        console.error('API request failed');
+        return json({ error: 'Erro interno ao processar a requisição.', code: 'INTERNAL_ERROR' }, 500, request);
       }
     }
 

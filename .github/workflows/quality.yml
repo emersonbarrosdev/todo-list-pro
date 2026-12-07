@@ -42,6 +42,7 @@ jobs:
       - run: node scripts/quality-checkout-eol.mjs
       - run: npm ci --no-audit
       - run: npm run build -- --configuration production --stats-json
+      - run: node scripts/quality-m01-bundle.mjs
       - run: npm test
       - run: npm run test:coverage
       - run: npm ls --all --omit=optional > /tmp/nottiva-npm-tree.txt

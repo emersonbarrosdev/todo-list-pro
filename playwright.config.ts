@@ -19,7 +19,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'npm run start -- --host localhost --port 4288',
+    command: 'npm run start -- --configuration e2e --host localhost --port 4288',
     url: 'http://localhost:4288',
     reuseExistingServer: false,
     timeout: 120 * 1000,

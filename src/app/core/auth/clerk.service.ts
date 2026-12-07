@@ -46,7 +46,7 @@ export class ClerkService {
     this.initPromise = (async () => {
       // In test or non-browser environment
       if (typeof window === 'undefined' || !environment.clerkPublishableKey || environment.clerkPublishableKey.includes('placeholder')) {
-        this.restoreLocalMockSession();
+        this.clearSession();
         return;
       }
 
@@ -66,7 +66,7 @@ export class ClerkService {
           this.syncUserState();
         });
       } catch {
-        this.restoreLocalMockSession();
+        this.clearSession();
       }
     })();
 
@@ -77,7 +77,7 @@ export class ClerkService {
     if (!this.clerkInstance) return;
 
     const user = this.clerkInstance.user;
-    if (user) {
+    if (user && this.clerkInstance.session) {
       const email = user.primaryEmailAddress?.emailAddress || '';
       const name = user.fullName || user.firstName || email.split('@')[0] || 'Usuário';
 
@@ -95,17 +95,8 @@ export class ClerkService {
     }
   }
 
-  private restoreLocalMockSession(): void {
-    try {
-      const saved = localStorage.getItem('todo_pro_clerk_mock_user');
-      if (saved) {
-        const user = JSON.parse(saved);
-        this.state.set({ user, loaded: true, loading: false });
-        return;
-      }
-    } catch {
-      // ignore
-    }
+  private clearSession(): void {
+    this.clerkInstance = null;
     this.state.set({ user: null, loaded: true, loading: false });
   }
 
@@ -115,17 +106,8 @@ export class ClerkService {
 
     await this.initialize();
 
-    if (!this.clerkInstance) {
-      // Test / mock mode
-      localStorage.setItem('todo_pro_pending_email', normalizedEmail);
-      return { success: true };
-    }
-
-    const client = this.clerkInstance.client;
-    if (!client) {
-      localStorage.setItem('todo_pro_pending_email', normalizedEmail);
-      return { success: true };
-    }
+    const client = this.clerkInstance?.client;
+    if (!client) throw new Error('Autenticação indisponível. Tente novamente.');
 
     // 1. Tentar primeiro o Sign In (para usuários que já possuem conta)
     try {
@@ -155,8 +137,7 @@ export class ClerkService {
         );
       }
 
-      this.authFlow = 'sign_in';
-      return { success: true };
+      throw new Error('Não foi possível preparar o código por e-mail.');
     } catch (signInErr: any) {
       const errCode = signInErr?.errors?.[0]?.code;
       const errMsg = (signInErr?.errors?.[0]?.message || signInErr?.message || '').toLowerCase();
@@ -210,19 +191,7 @@ export class ClerkService {
     const cleanCode = code.trim();
     await this.initialize();
 
-    if (!this.clerkInstance || !this.clerkInstance.client) {
-      // Mock mode
-      const email = this.pendingEmail || localStorage.getItem('todo_pro_pending_email') || 'dev@todopro.com';
-      const userHash = email.replace(/[^a-z0-9]/gi, '_');
-      const mockUser: ClerkUser = {
-        id: `clerk_user_${userHash}`,
-        email,
-        name: email.split('@')[0],
-      };
-      localStorage.setItem('todo_pro_clerk_mock_user', JSON.stringify(mockUser));
-      this.state.set({ user: mockUser, loaded: true, loading: false });
-      return true;
-    }
+    if (!this.clerkInstance || !this.clerkInstance.client) return false;
 
     const client = this.clerkInstance.client;
 
@@ -236,27 +205,7 @@ export class ClerkService {
         if (completeSignUp.status === 'complete' && completeSignUp.createdSessionId) {
           await this.clerkInstance.setActive({ session: completeSignUp.createdSessionId });
           this.syncUserState();
-          return true;
-        }
-
-        // Se o painel do Clerk exigir senha ou nome para cadastro
-        if (completeSignUp.status === 'missing_requirements') {
-          const updatePayload: any = {};
-          if (completeSignUp.missingFields?.includes('password')) {
-            updatePayload.password = 'Pwd_' + crypto.randomUUID().replace(/-/g, '') + '_!9aZ#';
-          }
-          if (completeSignUp.missingFields?.includes('first_name')) {
-            updatePayload.firstName = (this.pendingEmail || 'user').split('@')[0];
-          }
-
-          if (Object.keys(updatePayload).length > 0) {
-            const finalizedSignUp = await client.signUp.update(updatePayload);
-            if (finalizedSignUp.status === 'complete' && finalizedSignUp.createdSessionId) {
-              await this.clerkInstance.setActive({ session: finalizedSignUp.createdSessionId });
-              this.syncUserState();
-              return true;
-            }
-          }
+          return this.isAuthenticated();
         }
 
         return false;
@@ -271,7 +220,7 @@ export class ClerkService {
       if (completeSignIn.status === 'complete' && completeSignIn.createdSessionId) {
         await this.clerkInstance.setActive({ session: completeSignIn.createdSessionId });
         this.syncUserState();
-        return true;
+        return this.isAuthenticated();
       }
 
       // Se a verificação for transferível para cadastro
@@ -283,24 +232,10 @@ export class ClerkService {
         if (completeSignUp.status === 'complete' && completeSignUp.createdSessionId) {
           await this.clerkInstance.setActive({ session: completeSignUp.createdSessionId });
           this.syncUserState();
-          return true;
+          return this.isAuthenticated();
         }
 
-        if (
-          completeSignUp.status === 'missing_requirements' &&
-          completeSignUp.missingFields?.includes('password')
-        ) {
-          const autoPassword = 'Pwd_' + crypto.randomUUID().replace(/-/g, '') + '_!9aZ#';
-          const finalizedSignUp = await client.signUp.update({
-            password: autoPassword,
-          });
 
-          if (finalizedSignUp.status === 'complete' && finalizedSignUp.createdSessionId) {
-            await this.clerkInstance.setActive({ session: finalizedSignUp.createdSessionId });
-            this.syncUserState();
-            return true;
-          }
-        }
       }
 
       return false;
@@ -314,7 +249,7 @@ export class ClerkService {
           if (completeSignUp.status === 'complete' && completeSignUp.createdSessionId) {
             await this.clerkInstance.setActive({ session: completeSignUp.createdSessionId });
             this.syncUserState();
-            return true;
+            return this.isAuthenticated();
           }
         } catch {
           // prossegue com o erro principal
@@ -355,10 +290,6 @@ export class ClerkService {
       if (this.clerkInstance.session) {
         return this.clerkInstance.session.getToken();
       }
-    }
-    const mockUser = this.currentUser();
-    if (mockUser) {
-      return `mock_token_${mockUser.id}`;
     }
     return null;
   }

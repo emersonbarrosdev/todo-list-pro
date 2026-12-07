@@ -1,3 +1,4 @@
+import { fixtureProviders } from '../../../testing/fixtures';
 import { describe, it, expect, beforeEach } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
@@ -19,8 +20,7 @@ describe('AuthComponent', () => {
         {
           provide: Router,
           useValue: { navigate: () => Promise.resolve(true) },
-        },
-      ],
+        }, ...fixtureProviders],
     }).compileComponents();
 
     fixture = TestBed.createComponent(AuthComponent);
