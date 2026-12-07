@@ -14,7 +14,7 @@ const trust = { CLERK_JWT_KEY: keys.publicKey.export({type:'spki',format:'pem'})
 function signedToken(sub: string, overrides: Record<string, unknown> = {}, headerOverrides: Record<string, unknown> = {}, signingKey = keys.privateKey) {
   const now = Math.floor(Date.now()/1000);
   const header = base64UrlEncode(JSON.stringify({alg:'RS256',typ:'JWT',kid:'fixture-key',...headerOverrides}));
-  const payload = base64UrlEncode(JSON.stringify({sub,sid:'sess_fixture',iss:issuer,azp,iat:now-1,nbf:now-1,exp:now+120,...overrides}));
+  const payload = base64UrlEncode(JSON.stringify({sub,sid:'sess_fixture',iss:issuer,azp,iat:now-1,nbf:now-1,exp:now+120,fva:[0,-1],...overrides}));
   const data = header+'.'+payload;
   return data+'.'+sign('RSA-SHA256',Buffer.from(data),signingKey).toString('base64url');
 }
@@ -122,6 +122,7 @@ describe('Worker Security & Cryptographic JWT Validation', () => {
     ASSETS: { fetch: async () => new Response('Asset') },
     DB: createMockDb() as any,
     ...trust,
+    M01_ACCOUNT_LIMIT: {limit:async()=>({success:true})},
     M01_ENTITLEMENTS_JSON: JSON.stringify({user_a:{state:'beta',betaAuthorized:true},user_b:{state:'beta',betaAuthorized:true}}),
     M01_CAPACITY_APPROVED:'true',
   };
@@ -304,7 +305,7 @@ describe('Worker Security & Cryptographic JWT Validation', () => {
 
   it('accepts signed session and rejects signed invalid claims and wrong key id', async () => {
     const check = (token:string,env:Env=dummyEnv) => authenticateRequest(new Request('http://localhost:8787/api/tasks',{headers:{Authorization:'Bearer '+token}}),env);
-    expect(await check(signedToken('user_a'))).toEqual({userId:'user_a'});
+    expect(await check(signedToken('user_a'))).toMatchObject({userId:'user_a'});
     const now = Math.floor(Date.now()/1000);
     for(const claims of [{iss:'https://wrong.example.invalid'},{azp:'https://wrong.example.invalid'},{azp:null},{exp:now-1},{nbf:now+100},{iat:now+100},{sid:null},{sub:''}]) {
       expect(await check(signedToken('user_a',claims))).toBeNull();
@@ -346,14 +347,30 @@ describe('Worker Security & Cryptographic JWT Validation', () => {
     const nextToken=signedToken('user_a',{}, {kid:'next-key'},next.privateKey);
     const check=(token:string,env:Env)=>authenticateRequest(new Request('http://localhost:8787/api/tasks',{headers:{Authorization:'Bearer '+token}}),env);
     const overlap={...dummyEnv,CLERK_JWT_KEYS_JSON:JSON.stringify({'fixture-key':trust.CLERK_JWT_KEY,'next-key':pem})};
-    expect(await check(oldToken,overlap)).toEqual({userId:'user_a'});
-    expect(await check(nextToken,overlap)).toEqual({userId:'user_a'});
+    expect(await check(oldToken,overlap)).toMatchObject({userId:'user_a'});
+    expect(await check(nextToken,overlap)).toMatchObject({userId:'user_a'});
     const retired={...overlap,CLERK_JWT_KEYS_JSON:JSON.stringify({'next-key':pem})};
     expect(await check(oldToken,retired)).toBeNull();
-    expect(await check(nextToken,retired)).toEqual({userId:'user_a'});
+    expect(await check(nextToken,retired)).toMatchObject({userId:'user_a'});
     expect(await check(oldToken,{...overlap,CLERK_JWT_KEYS_JSON:'{'})).toBeNull();
     expect(await check(oldToken,{...overlap,CLERK_JWT_KEYS_JSON:'{}'})).toBeNull();
     expect(await check(signedToken('user_a',{}, {kid:'next-key'}),overlap)).toBeNull();
+  });
+
+  it('enforces account limiter and verified recent factor before database operations',async()=>{
+    const req=(method='GET',claims:Record<string,unknown>={})=>new Request('http://localhost:8787/api/tasks/fixture',{method,headers:{Authorization:'Bearer '+signedToken('user_a',claims)}});
+    let observed='';
+    const limited={...dummyEnv,M01_ACCOUNT_LIMIT:{limit:async({key}:{key:string})=>{observed=key;return {success:false};}}};
+    expect((await worker.fetch(req(),limited)).status).toBe(429);
+    expect(observed).toBe('user_a');
+    expect((await worker.fetch(req(),{...dummyEnv,M01_ACCOUNT_LIMIT:undefined})).status).toBe(503);
+    expect((await worker.fetch(req(),{...dummyEnv,M01_ACCOUNT_LIMIT:{limit:async()=>{throw Error('private');}}})).status).toBe(503);
+    for(const fva of [undefined,null,[-1,-1],[10,-1],['0',-1],[0]]){
+      const response=await worker.fetch(req('DELETE',{fva}),dummyEnv);
+      expect(response.status).toBe(403);
+      expect(await response.json()).toMatchObject({code:'REAUTH_REQUIRED'});
+    }
+    expect((await worker.fetch(req('DELETE',{fva:[0,-1]}),dummyEnv)).status).toBe(200);
   });
 
   it('should return CORS headers without wildcard in production', async () => {

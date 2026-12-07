@@ -74,6 +74,7 @@ export interface Env {
   // Server-only provisional admission configuration; no client input or production activation.
   M01_ENTITLEMENTS_JSON?: string;
   M01_CAPACITY_APPROVED?: string;
+  M01_ACCOUNT_LIMIT?: { limit(input: { key: string }): Promise<{ success: boolean }> };
 }
 
 // Configuration is controlled by the Worker operator. Absence/malformed entries deny growth.
@@ -132,7 +133,7 @@ function json(data: unknown, status = 200, request?: Request): Response {
 }
 
 // Trust configuration is explicit; never select a key or issuer from an untrusted token.
-export async function authenticateRequest(request: Request, env: Env): Promise<{ userId: string } | null> {
+export async function authenticateRequest(request: Request, env: Env): Promise<{ userId: string; recentFactor: boolean } | null> {
   const match = /^Bearer ([A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)$/.exec(request.headers.get('Authorization') || '');
   if (!match || !env.CLERK_ISSUER || !env.CLERK_AUTHORIZED_PARTIES) return null;
   const parties = env.CLERK_AUTHORIZED_PARTIES.split(',').map(s => s.trim()).filter(Boolean);
@@ -160,7 +161,9 @@ export async function authenticateRequest(request: Request, env: Env): Promise<{
     if (claims.iss !== env.CLERK_ISSUER || typeof claims.azp !== 'string' || !parties.includes(claims.azp)) return null;
     if (typeof claims.sub !== 'string' || !claims.sub.trim() || typeof claims.sid !== 'string' || !claims.sid.trim()) return null;
     if (!Number.isSafeInteger(claims.exp) || claims.exp <= now || !Number.isSafeInteger(claims.nbf) || claims.nbf > now || !Number.isSafeInteger(claims.iat) || claims.iat > now) return null;
-    return { userId: claims.sub };
+    const fva: unknown = claims['fva'];
+    const recentFactor = Array.isArray(fva) && fva.length === 2 && Number.isSafeInteger(fva[0]) && fva[0] >= 0 && fva[0] * 60 + (now - claims.iat) <= 240;
+    return { userId: claims.sub, recentFactor };
   } catch {
     return null;
   }
@@ -285,6 +288,15 @@ export default {
         }
 
         const { userId } = auth;
+        try {
+          if (!env.M01_ACCOUNT_LIMIT) throw new Error('missing binding');
+          const limit = await env.M01_ACCOUNT_LIMIT.limit({key: userId});
+          if (limit.success === false) return json({error:'Limite de requisições atingido.',code:'RATE_LIMITED'},429,request);
+          if (limit.success !== true) throw new Error('invalid limiter response');
+        } catch { return json({error:'Proteção temporariamente indisponível.',code:'RATE_LIMIT_UNAVAILABLE'},503,request); }
+        if ((request.method === 'DELETE' || (request.method === 'PUT' && url.pathname === '/api/profile')) && !auth.recentFactor) {
+          return json({error:'Confirme sua autenticação novamente.',code:'REAUTH_REQUIRED'},403,request);
+        }
 
         const entitlement = accountEntitlements(env,userId);
         if (url.pathname === '/api/v1/me' && request.method === 'GET') {
