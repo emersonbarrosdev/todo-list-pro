@@ -120,6 +120,7 @@ export async function authenticateRequest(request: Request, env: Env): Promise<{
       clockSkewInMs: 0,
       ...(env.CLERK_AUDIENCE ? { audience: env.CLERK_AUDIENCE } : {}),
     });
+    if (env.CLERK_AUDIENCE && !(claims.aud === env.CLERK_AUDIENCE || (Array.isArray(claims.aud) && claims.aud.includes(env.CLERK_AUDIENCE)))) return null;
     const now = Math.floor(Date.now()/1000);
     if (claims.iss !== env.CLERK_ISSUER || typeof claims.azp !== 'string' || !parties.includes(claims.azp)) return null;
     if (typeof claims.sub !== 'string' || !claims.sub.trim() || typeof claims.sid !== 'string' || !claims.sid.trim()) return null;
