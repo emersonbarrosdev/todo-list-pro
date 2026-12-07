@@ -1,3 +1,4 @@
+import { validPayload, payloadKind } from '../packages/contracts/legacy-payload';
 import { verifyToken } from '@clerk/backend';
 /**
  * TODO PRO - Cloudflare Worker API & Static Assets Handler
@@ -259,6 +260,13 @@ export default {
           );
         }
 
+        const kind = payloadKind(request.method, url.pathname.slice(4));
+        let validatedBody: any;
+        if (kind) {
+          try { validatedBody = await request.json(); } catch { return json({error:'Payload inválido.',code:'INVALID_PAYLOAD'},400,request); }
+          if (!validPayload(kind,validatedBody)) return json({error:'Payload inválido.',code:'INVALID_PAYLOAD'},400,request);
+        }
+
         // Self-heal D1 database schema if needed (ensures zero 500 errors)
         await ensureDbSchema(env.DB);
 
@@ -306,7 +314,7 @@ export default {
           }
 
           if (request.method === 'PUT') {
-            const body: any = await request.json().catch(() => ({}));
+            const body: any = validatedBody;
             const now = new Date().toISOString();
 
             const existing = await env.DB.prepare(
@@ -378,7 +386,7 @@ export default {
           }
 
           if (request.method === 'POST') {
-            const body: any = await request.json().catch(() => ({}));
+            const body: any = validatedBody;
             const title = (body.title || '').trim();
             if (!title) {
               return json({ error: 'O título da tarefa é obrigatório.' }, 400, request);
@@ -483,7 +491,7 @@ export default {
           }
 
           if (request.method === 'PUT' || request.method === 'PATCH') {
-            const body: any = await request.json().catch(() => ({}));
+            const body: any = validatedBody;
             const now = new Date().toISOString();
 
             const existing = await env.DB.prepare(
@@ -592,7 +600,7 @@ export default {
           }
 
           if (request.method === 'POST') {
-            const body: any = await request.json().catch(() => ({}));
+            const body: any = validatedBody;
             const now = new Date().toISOString();
             const newProj = {
               id: 'proj_' + crypto.randomUUID().slice(0, 8),
@@ -634,7 +642,7 @@ export default {
           }
 
           if (request.method === 'PUT' || request.method === 'PATCH') {
-            const body: any = await request.json().catch(() => ({}));
+            const body: any = validatedBody;
             const existing = await env.DB.prepare(
               'SELECT * FROM projects WHERE id = ? AND user_id = ?'
             )
@@ -665,8 +673,8 @@ export default {
 
         return json({ error: 'Endpoint não encontrado.' }, 404, request);
       } catch (err: any) {
-        console.error('API Error:', err);
-        return json({ error: err?.message || 'Erro interno ao processar a requisição.' }, 500, request);
+        console.error('API request failed');
+        return json({ error: 'Erro interno ao processar a requisição.', code: 'INTERNAL_ERROR' }, 500, request);
       }
     }
 

@@ -1,3 +1,4 @@
+import { validPayload, payloadKind } from '../../../../packages/contracts/legacy-payload';
 import { Injectable, inject } from '@angular/core';
 import { AuthService } from './auth.service';
 import { environment } from '../../../environments/environment';
@@ -31,6 +32,8 @@ export class ApiClientService {
   ): Promise<T> {
     const cleanEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
     this.logDev(method, cleanEndpoint);
+    const kind = payloadKind(method, cleanEndpoint.split('?')[0]);
+    if (kind && !validPayload(kind, body)) throw new Error('Payload inválido.');
 
     const token = options?.skipAuth ? null : await this.auth.getToken();
 

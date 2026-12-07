@@ -313,6 +313,16 @@ describe('Worker Security & Cryptographic JWT Validation', () => {
     expect(await check(signedToken('user_a'),{...dummyEnv,CLERK_AUDIENCE:'expected'})).toBeNull();
   });
 
+  it('rejects malformed and mass-assignment payloads at all five write routes', async () => {
+    for (const [method,path] of [['PUT','profile'],['POST','tasks'],['PUT','tasks/fixture'],['POST','projects'],['PATCH','projects/fixture']]) {
+      for (const body of ['{','null','[]',JSON.stringify({user_id:'another'}),JSON.stringify({title:42,name:42,display_name:42})]) {
+        const res=await worker.fetch(new Request('http://localhost:8787/api/'+path,{method,headers:{Authorization:'Bearer '+signedToken('user_a'),'Content-Type':'application/json'},body}),dummyEnv);
+        expect(res.status).toBe(400);
+        expect(await res.json()).toMatchObject({code:'INVALID_PAYLOAD'});
+      }
+    }
+  });
+
   it('should return CORS headers without wildcard in production', async () => {
     const req = new Request('https://todo-pro.botanstudio.workers.dev/api/health', {
       headers: { Origin: 'https://todo-pro.botanstudio.workers.dev' },
