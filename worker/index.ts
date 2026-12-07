@@ -1,11 +1,12 @@
+import { verifyToken } from '@clerk/backend';
 /**
  * TODO PRO - Cloudflare Worker API & Static Assets Handler
  * Service: todo-pro
  * Database: todo-pro-db (Cloudflare D1)
  *
  * Security & Free-tier Hardening:
- * - Cryptographic RS256 JWT signature verification (Web Crypto API)
- * - Strict rejection of mock tokens in production (401 Unauthorized)
+ * - Cryptographic RS256 JWT signature verification (Clerk SDK)
+ * - Strict rejection of mock tokens in all environments (401 Unauthorized)
  * - Networkless local token verification (0 Clerk backend calls per API request)
  * - Strict CORS allowlist (No wildcard '*' in production)
  * - Automatic schema self-healing on D1 (zero 500 errors on missing columns or check constraints)
@@ -63,7 +64,10 @@ export interface Env {
   CLERK_PUBLISHABLE_KEY?: string;
   CLERK_JWT_KEY?: string;
   ENVIRONMENT?: string;
-  ALLOW_TEST_MOCK_TOKEN?: boolean;
+  CLERK_JWT_KID?: string;
+  CLERK_ISSUER?: string;
+  CLERK_AUTHORIZED_PARTIES?: string;
+  CLERK_AUDIENCE?: string;
 }
 
 // Allowed CORS origins: production Worker URL and standard local development origins
@@ -101,162 +105,26 @@ function json(data: unknown, status = 200, request?: Request): Response {
   });
 }
 
-// Clerk Instance Public JWK for networkless cryptographic RS256 signature verification
-const CLERK_JWK = {
-  kty: 'RSA',
-  use: 'sig',
-  alg: 'RS256',
-  kid: 'ins_3L3EJj8FXBURDNq1yNkH0OJli4C',
-  n: 'yldx-Q2EVJFNj9ygV3mnyLz94K6GnbJnrFVAF4H8Iz7E-e7xjIzWSRrv-i_zqc_Ep_QXGpb9Uu_qkpPsPucOVDmT4b60jG-NHszpB_ygdKYRrFxDHWyMoV96WTC2vj1aweXjOcvhQZdnevehz0eEFBIUNx_xLuwO8kTqcI0j92D7hKpNk8A8cqQ6Mhqeg7adzshgHaV7nhJ-6gyYav31SJr70V2MCZV8sunb1h2D32Smtyb-t0q8KUNLTrGDXrQIiq8GzMcX29kAp3ZiCRa22kEKEsUCBpIXZBw2prBs7Hktjio1s1aonsiqOPF5z2sByRmlbdqzyTbjTzcFGS00ew',
-  e: 'AQAB',
-};
-
-let cachedCryptoKey: CryptoKey | null = null;
-
-async function getPublicKey(jwtKeyPem?: string): Promise<CryptoKey> {
-  if (cachedCryptoKey) return cachedCryptoKey;
-
-  if (jwtKeyPem) {
-    const cleanPem = jwtKeyPem
-      .replace(/-----BEGIN PUBLIC KEY-----/, '')
-      .replace(/-----END PUBLIC KEY-----/, '')
-      .replace(/\s+/g, '');
-    const binaryDer = Uint8Array.from(atob(cleanPem), (c) => c.charCodeAt(0));
-    cachedCryptoKey = await crypto.subtle.importKey(
-      'spki',
-      binaryDer.buffer,
-      {
-        name: 'RSASSA-PKCS1-v1_5',
-        hash: 'SHA-256',
-      },
-      false,
-      ['verify']
-    );
-    return cachedCryptoKey;
-  }
-
-  cachedCryptoKey = await crypto.subtle.importKey(
-    'jwk',
-    CLERK_JWK,
-    {
-      name: 'RSASSA-PKCS1-v1_5',
-      hash: 'SHA-256',
-    },
-    false,
-    ['verify']
-  );
-  return cachedCryptoKey;
-}
-
-function base64UrlToUint8Array(base64Url: string): Uint8Array {
-  const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-  const padded = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), '=');
-  const binary = atob(padded);
-  const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i++) {
-    bytes[i] = binary.charCodeAt(i);
-  }
-  return bytes;
-}
-
-function base64UrlDecode(base64Url: string): string {
-  const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-  const padded = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), '=');
-  return decodeURIComponent(
-    atob(padded)
-      .split('')
-      .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
-      .join('')
-  );
-}
-
-/**
- * Validates JWT cryptographically using Web Crypto API.
- * In production, mock tokens are STRICTLY REJECTED with 401.
- */
-export async function authenticateRequest(
-  request: Request,
-  env: Env
-): Promise<{ userId: string } | null> {
-  const authHeader = request.headers.get('Authorization') || '';
-  if (!authHeader.startsWith('Bearer ')) {
-    return null;
-  }
-
-  const token = authHeader.substring(7).trim();
-  if (!token) return null;
-
-  // STRICT SECURITY: Reject mock tokens in production unconditionally
-  if (token.startsWith('mock_token_')) {
-    const url = new URL(request.url);
-    const isProduction =
-      url.hostname.includes('workers.dev') ||
-      env.ENVIRONMENT === 'production' ||
-      !env.ALLOW_TEST_MOCK_TOKEN;
-
-    if (isProduction) {
-      return null;
-    }
-
-    const mockId = token.replace('mock_token_', '');
-    return { userId: mockId || 'mock-user' };
-  }
-
-  const parts = token.split('.');
-  if (parts.length !== 3) {
-    return null;
-  }
-
-  const [headerB64, payloadB64, signatureB64] = parts;
-
-  let header: any;
-  let payload: any;
+// Trust configuration is explicit; never select a key or issuer from an untrusted token.
+export async function authenticateRequest(request: Request, env: Env): Promise<{ userId: string } | null> {
+  const match = /^Bearer ([A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)$/.exec(request.headers.get('Authorization') || '');
+  if (!match || !env.CLERK_JWT_KEY || !env.CLERK_JWT_KID || !env.CLERK_ISSUER || !env.CLERK_AUTHORIZED_PARTIES) return null;
+  const parties = env.CLERK_AUTHORIZED_PARTIES.split(',').map(s => s.trim()).filter(Boolean);
+  if (!parties.length) return null;
   try {
-    header = JSON.parse(base64UrlDecode(headerB64));
-    payload = JSON.parse(base64UrlDecode(payloadB64));
-  } catch {
-    return null;
-  }
-
-  if (header.alg !== 'RS256') {
-    return null;
-  }
-
-  if (!payload.sub || typeof payload.sub !== 'string') {
-    return null;
-  }
-
-  const nowSec = Math.floor(Date.now() / 1000);
-
-  if (!payload.exp || typeof payload.exp !== 'number' || payload.exp < nowSec) {
-    return null;
-  }
-
-  if (payload.nbf && typeof payload.nbf === 'number' && payload.nbf > nowSec + 10) {
-    return null;
-  }
-
-  if (payload.iss && typeof payload.iss === 'string' && !payload.iss.includes('clerk')) {
-    return null;
-  }
-
-  try {
-    const key = await getPublicKey(env.CLERK_JWT_KEY);
-    const signatureBytes = base64UrlToUint8Array(signatureB64);
-    const signedData = new TextEncoder().encode(`${headerB64}.${payloadB64}`);
-
-    const isValid = await crypto.subtle.verify(
-      'RSASSA-PKCS1-v1_5',
-      key,
-      signatureBytes,
-      signedData
-    );
-
-    if (!isValid) {
-      return null;
-    }
-
-    return { userId: payload.sub };
+    const header = JSON.parse(atob(match[1].split('.')[0].replace(/-/g, '+').replace(/_/g, '/')));
+    if (header.alg !== 'RS256' || header.kid !== env.CLERK_JWT_KID || header.typ !== 'JWT') return null;
+    const claims = await verifyToken(match[1], {
+      jwtKey: env.CLERK_JWT_KEY,
+      authorizedParties: parties,
+      clockSkewInMs: 0,
+      ...(env.CLERK_AUDIENCE ? { audience: env.CLERK_AUDIENCE } : {}),
+    });
+    const now = Math.floor(Date.now()/1000);
+    if (claims.iss !== env.CLERK_ISSUER || typeof claims.azp !== 'string' || !parties.includes(claims.azp)) return null;
+    if (typeof claims.sub !== 'string' || !claims.sub.trim() || typeof claims.sid !== 'string' || !claims.sid.trim()) return null;
+    if (!Number.isSafeInteger(claims.exp) || claims.exp <= now || !Number.isSafeInteger(claims.nbf) || claims.nbf > now || !Number.isSafeInteger(claims.iat) || claims.iat > now) return null;
+    return { userId: claims.sub };
   } catch {
     return null;
   }

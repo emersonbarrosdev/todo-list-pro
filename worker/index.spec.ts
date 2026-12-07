@@ -1,9 +1,22 @@
+import { generateKeyPairSync, sign } from 'node:crypto';
 import { describe, it, expect, beforeEach } from 'vitest';
 import worker, { authenticateRequest, Env } from './index';
 
 function base64UrlEncode(str: string): string {
   const base64 = Buffer.from(str).toString('base64');
   return base64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+const keys = generateKeyPairSync('rsa', { modulusLength: 2048 });
+const issuer = 'https://fixture.example.invalid';
+const azp = 'http://localhost:8787';
+const trust = { CLERK_JWT_KEY: keys.publicKey.export({type:'spki',format:'pem'}).toString(), CLERK_JWT_KID:'fixture-key', CLERK_ISSUER:issuer, CLERK_AUTHORIZED_PARTIES:azp };
+function signedToken(sub: string, overrides: Record<string, unknown> = {}, headerOverrides: Record<string, unknown> = {}) {
+  const now = Math.floor(Date.now()/1000);
+  const header = base64UrlEncode(JSON.stringify({alg:'RS256',typ:'JWT',kid:'fixture-key',...headerOverrides}));
+  const payload = base64UrlEncode(JSON.stringify({sub,sid:'sess_fixture',iss:issuer,azp,iat:now-1,nbf:now-1,exp:now+120,...overrides}));
+  const data = header+'.'+payload;
+  return data+'.'+sign('RSA-SHA256',Buffer.from(data),keys.privateKey).toString('base64url');
 }
 
 describe('Worker Security & Cryptographic JWT Validation', () => {
@@ -75,8 +88,8 @@ describe('Worker Security & Cryptographic JWT Validation', () => {
                 if (query.includes('INSERT INTO tasks')) {
                   mockDbStorage.tasks.push({
                     id: boundArgs[0],
-                    project_id: boundArgs[1],
-                    user_id: boundArgs[2],
+                    project: boundArgs[2],
+                    user_id: boundArgs[1],
                     title: boundArgs[3],
                     description: boundArgs[4],
                     status: boundArgs[5],
@@ -85,9 +98,10 @@ describe('Worker Security & Cryptographic JWT Validation', () => {
                     qa_checklist: boundArgs[8],
                     qa_result: boundArgs[9],
                     qa_notes: boundArgs[10],
-                    completed_at: boundArgs[11],
-                    created_at: boundArgs[12],
-                    updated_at: boundArgs[13],
+                    images: boundArgs[11],
+                    completed_at: boundArgs[12],
+                    created_at: boundArgs[13],
+                    updated_at: boundArgs[14],
                   });
                 }
                 if (query.includes('DELETE FROM tasks WHERE id = ? AND user_id = ?')) {
@@ -107,6 +121,7 @@ describe('Worker Security & Cryptographic JWT Validation', () => {
   const dummyEnv: Env = {
     ASSETS: { fetch: async () => new Response('Asset') },
     DB: createMockDb() as any,
+    ...trust,
   };
 
   beforeEach(() => {
@@ -216,14 +231,14 @@ describe('Worker Security & Cryptographic JWT Validation', () => {
     const devEnv: Env = {
       ...dummyEnv,
       ENVIRONMENT: 'test',
-      ALLOW_TEST_MOCK_TOKEN: true,
+
     };
 
     // User A creates a project and task
     const createProjReq = new Request('http://localhost:8787/api/projects', {
       method: 'POST',
       headers: {
-        Authorization: 'Bearer mock_token_user_a',
+        Authorization: 'Bearer '+signedToken('user_a'),
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({ name: 'Projeto Secreto A' }),
@@ -236,7 +251,7 @@ describe('Worker Security & Cryptographic JWT Validation', () => {
     const createTaskReq = new Request('http://localhost:8787/api/tasks', {
       method: 'POST',
       headers: {
-        Authorization: 'Bearer mock_token_user_a',
+        Authorization: 'Bearer '+signedToken('user_a'),
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
@@ -250,11 +265,13 @@ describe('Worker Security & Cryptographic JWT Validation', () => {
     const taskData = (await taskRes.json()) as any;
     const taskAId = taskData.id;
 
+    const owner = await worker.fetch(new Request('http://localhost:8787/api/tasks/'+taskAId,{headers:{Authorization:'Bearer '+signedToken('user_a')}}),devEnv);
+    expect(owner.status).toBe(200);
     // User B tries to read User A's task directly
     const accessReq = new Request(`http://localhost:8787/api/tasks/${taskAId}`, {
       method: 'GET',
       headers: {
-        Authorization: 'Bearer mock_token_user_b',
+        Authorization: 'Bearer '+signedToken('user_b'),
       },
     });
     const accessRes = await worker.fetch(accessReq, devEnv);
@@ -264,7 +281,7 @@ describe('Worker Security & Cryptographic JWT Validation', () => {
     const updateReq = new Request(`http://localhost:8787/api/tasks/${taskAId}`, {
       method: 'PUT',
       headers: {
-        Authorization: 'Bearer mock_token_user_b',
+        Authorization: 'Bearer '+signedToken('user_b'),
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({ title: 'Hacked by B' }),
@@ -276,11 +293,24 @@ describe('Worker Security & Cryptographic JWT Validation', () => {
     const projAccessReq = new Request(`http://localhost:8787/api/projects/${projAId}`, {
       method: 'GET',
       headers: {
-        Authorization: 'Bearer mock_token_user_b',
+        Authorization: 'Bearer '+signedToken('user_b'),
       },
     });
     const projAccessRes = await worker.fetch(projAccessReq, devEnv);
     expect(projAccessRes.status).toBe(404);
+  });
+
+  it('accepts signed session and rejects signed invalid claims and wrong key id', async () => {
+    const check = (token:string,env:Env=dummyEnv) => authenticateRequest(new Request('http://localhost:8787/api/tasks',{headers:{Authorization:'Bearer '+token}}),env);
+    expect(await check(signedToken('user_a'))).toEqual({userId:'user_a'});
+    const now = Math.floor(Date.now()/1000);
+    for(const claims of [{iss:'https://wrong.example.invalid'},{azp:'https://wrong.example.invalid'},{azp:null},{exp:now-1},{nbf:now+100},{iat:now+100},{sid:null},{sub:''}]) {
+      expect(await check(signedToken('user_a',claims))).toBeNull();
+    }
+    expect(await check(signedToken('user_a',{}, {kid:'wrong'}))).toBeNull();
+    expect(await check(signedToken('user_a'),{...dummyEnv,CLERK_JWT_KEY:undefined})).toBeNull();
+    expect(await check('mock_token_user_a')).toBeNull();
+    expect(await check(signedToken('user_a'),{...dummyEnv,CLERK_AUDIENCE:'expected'})).toBeNull();
   });
 
   it('should return CORS headers without wildcard in production', async () => {
