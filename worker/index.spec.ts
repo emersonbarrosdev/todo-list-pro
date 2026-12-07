@@ -11,12 +11,12 @@ const keys = generateKeyPairSync('rsa', { modulusLength: 2048 });
 const issuer = 'https://fixture.example.invalid';
 const azp = 'http://localhost:8787';
 const trust = { CLERK_JWT_KEY: keys.publicKey.export({type:'spki',format:'pem'}).toString(), CLERK_JWT_KID:'fixture-key', CLERK_ISSUER:issuer, CLERK_AUTHORIZED_PARTIES:azp };
-function signedToken(sub: string, overrides: Record<string, unknown> = {}, headerOverrides: Record<string, unknown> = {}) {
+function signedToken(sub: string, overrides: Record<string, unknown> = {}, headerOverrides: Record<string, unknown> = {}, signingKey = keys.privateKey) {
   const now = Math.floor(Date.now()/1000);
   const header = base64UrlEncode(JSON.stringify({alg:'RS256',typ:'JWT',kid:'fixture-key',...headerOverrides}));
   const payload = base64UrlEncode(JSON.stringify({sub,sid:'sess_fixture',iss:issuer,azp,iat:now-1,nbf:now-1,exp:now+120,...overrides}));
   const data = header+'.'+payload;
-  return data+'.'+sign('RSA-SHA256',Buffer.from(data),keys.privateKey).toString('base64url');
+  return data+'.'+sign('RSA-SHA256',Buffer.from(data),signingKey).toString('base64url');
 }
 
 describe('Worker Security & Cryptographic JWT Validation', () => {
@@ -337,6 +337,23 @@ describe('Worker Security & Cryptographic JWT Validation', () => {
     expect((await worker.fetch(req('tasks','POST','user_a','{"title":"test"}'),noCapacity)).status).toBe(403);
     const me=await worker.fetch(req('v1/me'),expired);
     expect(await me.json()).toMatchObject({userId:'user_a',entitlement:{read:true,export:true,growth:false,salesEnabled:false}});
+  });
+
+  it('supports overlapping trusted key rotation and denies retired or malformed trust', async()=>{
+    const next=generateKeyPairSync('rsa',{modulusLength:2048});
+    const pem=next.publicKey.export({type:'spki',format:'pem'}).toString();
+    const oldToken=signedToken('user_a');
+    const nextToken=signedToken('user_a',{}, {kid:'next-key'},next.privateKey);
+    const check=(token:string,env:Env)=>authenticateRequest(new Request('http://localhost:8787/api/tasks',{headers:{Authorization:'Bearer '+token}}),env);
+    const overlap={...dummyEnv,CLERK_JWT_KEYS_JSON:JSON.stringify({'fixture-key':trust.CLERK_JWT_KEY,'next-key':pem})};
+    expect(await check(oldToken,overlap)).toEqual({userId:'user_a'});
+    expect(await check(nextToken,overlap)).toEqual({userId:'user_a'});
+    const retired={...overlap,CLERK_JWT_KEYS_JSON:JSON.stringify({'next-key':pem})};
+    expect(await check(oldToken,retired)).toBeNull();
+    expect(await check(nextToken,retired)).toEqual({userId:'user_a'});
+    expect(await check(oldToken,{...overlap,CLERK_JWT_KEYS_JSON:'{'})).toBeNull();
+    expect(await check(oldToken,{...overlap,CLERK_JWT_KEYS_JSON:'{}'})).toBeNull();
+    expect(await check(signedToken('user_a',{}, {kid:'next-key'}),overlap)).toBeNull();
   });
 
   it('should return CORS headers without wildcard in production', async () => {

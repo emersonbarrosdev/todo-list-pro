@@ -67,6 +67,7 @@ export interface Env {
   CLERK_JWT_KEY?: string;
   ENVIRONMENT?: string;
   CLERK_JWT_KID?: string;
+  CLERK_JWT_KEYS_JSON?: string;
   CLERK_ISSUER?: string;
   CLERK_AUTHORIZED_PARTIES?: string;
   CLERK_AUDIENCE?: string;
@@ -133,14 +134,23 @@ function json(data: unknown, status = 200, request?: Request): Response {
 // Trust configuration is explicit; never select a key or issuer from an untrusted token.
 export async function authenticateRequest(request: Request, env: Env): Promise<{ userId: string } | null> {
   const match = /^Bearer ([A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)$/.exec(request.headers.get('Authorization') || '');
-  if (!match || !env.CLERK_JWT_KEY || !env.CLERK_JWT_KID || !env.CLERK_ISSUER || !env.CLERK_AUTHORIZED_PARTIES) return null;
+  if (!match || !env.CLERK_ISSUER || !env.CLERK_AUTHORIZED_PARTIES) return null;
   const parties = env.CLERK_AUTHORIZED_PARTIES.split(',').map(s => s.trim()).filter(Boolean);
   if (!parties.length) return null;
   try {
     const header = JSON.parse(atob(match[1].split('.')[0].replace(/-/g, '+').replace(/_/g, '/')));
-    if (header.alg !== 'RS256' || header.kid !== env.CLERK_JWT_KID || header.typ !== 'JWT') return null;
+    if (header.alg !== 'RS256' || typeof header.kid !== 'string' || !header.kid || header.typ !== 'JWT') return null;
+    let key: unknown;
+    if (env.CLERK_JWT_KEYS_JSON !== undefined) {
+      const keys = JSON.parse(env.CLERK_JWT_KEYS_JSON);
+      if (!keys || typeof keys !== 'object' || Array.isArray(keys) || !Object.hasOwn(keys, header.kid)) return null;
+      key = keys[header.kid];
+    } else if (header.kid === env.CLERK_JWT_KID) {
+      key = env.CLERK_JWT_KEY;
+    }
+    if (typeof key !== 'string' || !key.startsWith('-----BEGIN PUBLIC KEY-----')) return null;
     const claims = await verifyToken(match[1], {
-      jwtKey: env.CLERK_JWT_KEY,
+      jwtKey: key,
       authorizedParties: parties,
       clockSkewInMs: 0,
       ...(env.CLERK_AUDIENCE ? { audience: env.CLERK_AUDIENCE } : {}),
