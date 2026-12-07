@@ -6,9 +6,9 @@ export function resolveEntitlements(input, now = Date.now()) {
   const expiry = input?.paidUntil;
   const paid = (state === 'active' || state === 'canceled') && Number.isFinite(expiry) && expiry > now;
   const beta = state === 'beta' && input?.betaAuthorized === true;
-  const known = ['active','canceled','expired','beta'].includes(state);
+  const expired = state === 'expired' || ((state === 'active' || state === 'canceled') && Number.isFinite(expiry) && expiry <= now);
   const authenticated = input?.verifiedSession === true;
-  const read = authenticated && (paid || beta || (known && input?.legacyAccount === true));
+  const read = authenticated && (paid || beta || expired || input?.legacyAccount === true);
   const growth = authenticated && (paid || beta) && input?.capacityApproved === true;
   return {
     version: POLICY_VERSION,

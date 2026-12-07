@@ -1,3 +1,4 @@
+import { resolveEntitlements } from '../packages/domain/market-entitlements.mjs';
 import { validPayload, payloadKind } from '../packages/contracts/legacy-payload';
 import { verifyToken } from '@clerk/backend';
 /**
@@ -69,6 +70,29 @@ export interface Env {
   CLERK_ISSUER?: string;
   CLERK_AUTHORIZED_PARTIES?: string;
   CLERK_AUDIENCE?: string;
+  // Server-only provisional admission configuration; no client input or production activation.
+  M01_ENTITLEMENTS_JSON?: string;
+  M01_CAPACITY_APPROVED?: string;
+}
+
+// Configuration is controlled by the Worker operator. Absence/malformed entries deny growth.
+function accountEntitlements(env: Env, userId: string) {
+  let account: Record<string, unknown> = {};
+  try {
+    const records = JSON.parse(env.M01_ENTITLEMENTS_JSON || '{}');
+    if (records && typeof records === 'object' && !Array.isArray(records) && Object.hasOwn(records,userId)) {
+      const entry = records[userId];
+      if (entry && typeof entry === 'object' && !Array.isArray(entry)) account = entry;
+    }
+  } catch { /* unknown state */ }
+  return resolveEntitlements({
+    state: account['state'],
+    paidUntil: account['paidUntil'],
+    betaAuthorized: account['betaAuthorized'] === true,
+    legacyAccount: account['legacyAccount'] === true,
+    verifiedSession: true,
+    capacityApproved: env.M01_CAPACITY_APPROVED === 'true',
+  });
 }
 
 // Allowed CORS origins: production Worker URL and standard local development origins
@@ -251,6 +275,13 @@ export default {
         }
 
         const { userId } = auth;
+
+        const entitlement = accountEntitlements(env,userId);
+        if (url.pathname === '/api/v1/me' && request.method === 'GET') {
+          return json({userId,entitlement},200,request);
+        }
+        if (request.method === 'GET' && !entitlement.read) return json({error:'Acesso indisponível.',code:'ENTITLEMENT_REQUIRED'},403,request);
+        if (['POST','PUT','PATCH','DELETE'].includes(request.method) && !entitlement.growth) return json({error:'Alteração indisponível.',code:'GROWTH_NOT_AUTHORIZED'},403,request);
 
         if (!env.DB) {
           return json(

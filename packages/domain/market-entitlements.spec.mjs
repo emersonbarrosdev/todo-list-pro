@@ -3,7 +3,7 @@ import { resolveEntitlements, CANDIDATE_TEXT_BYTES, POLICY_VERSION } from './mar
 const now=1000;
 describe('M01 market entitlements',()=>{
   it('denies unauthenticated and unknown states',()=>{
-    for(const input of [null,{}, {state:'active',paidUntil:2000,capacityApproved:true},{verifiedSession:true,state:'unknown',legacyAccount:true}]) {
+    for(const input of [null,{}, {state:'active',paidUntil:2000,capacityApproved:true},{verifiedSession:true,state:'unknown'}]) {
       expect(resolveEntitlements(input,now)).toMatchObject({read:false,export:false,growth:false});
     }
   });
@@ -19,6 +19,10 @@ describe('M01 market entitlements',()=>{
   it('preserves expired legacy read/export without growth',()=>{
     expect(resolveEntitlements({state:'expired',verifiedSession:true,legacyAccount:true,capacityApproved:true},now)).toMatchObject({read:true,export:true,growth:false,legacyImages:true});
     expect(resolveEntitlements({state:'canceled',verifiedSession:true,legacyAccount:true,paidUntil:now},now).read).toBe(true);
+  });
+  it('preserves expired subscribers and explicitly identified legacy accounts even without capacity',()=>{
+    expect(resolveEntitlements({state:'expired',verifiedSession:true},now)).toMatchObject({read:true,export:true,growth:false});
+    expect(resolveEntitlements({state:'unknown',verifiedSession:true,legacyAccount:true},now)).toMatchObject({read:true,export:true,growth:false});
   });
   it('requires explicit beta authorization and capacity',()=>{
     const input={state:'beta',verifiedSession:true,capacityApproved:true};

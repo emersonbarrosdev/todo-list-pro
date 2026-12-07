@@ -122,6 +122,8 @@ describe('Worker Security & Cryptographic JWT Validation', () => {
     ASSETS: { fetch: async () => new Response('Asset') },
     DB: createMockDb() as any,
     ...trust,
+    M01_ENTITLEMENTS_JSON: JSON.stringify({user_a:{state:'beta',betaAuthorized:true},user_b:{state:'beta',betaAuthorized:true}}),
+    M01_CAPACITY_APPROVED:'true',
   };
 
   beforeEach(() => {
@@ -321,6 +323,20 @@ describe('Worker Security & Cryptographic JWT Validation', () => {
         expect(await res.json()).toMatchObject({code:'INVALID_PAYLOAD'});
       }
     }
+  });
+
+  it('enforces server-only admission, denies unknown growth and preserves expired reads', async()=>{
+    const req=(path:string,method='GET',sub='user_a',body?:string)=>new Request('http://localhost:8787/api/'+path,{method,headers:{Authorization:'Bearer '+signedToken(sub,{capacityApproved:true,state:'active'})},...(body?{body}:{})});
+    const absent={...dummyEnv,M01_ENTITLEMENTS_JSON:undefined};
+    expect((await worker.fetch(req('tasks','POST','user_a','{"title":"test"}'),absent)).status).toBe(403);
+    expect((await worker.fetch(req('tasks','GET','unknown'),dummyEnv)).status).toBe(403);
+    const expired={...dummyEnv,M01_ENTITLEMENTS_JSON:JSON.stringify({user_a:{state:'expired'}})};
+    expect((await worker.fetch(req('tasks'),expired)).status).toBe(200);
+    expect((await worker.fetch(req('tasks','POST','user_a','{"title":"test"}'),expired)).status).toBe(403);
+    const noCapacity={...dummyEnv,M01_CAPACITY_APPROVED:undefined};
+    expect((await worker.fetch(req('tasks','POST','user_a','{"title":"test"}'),noCapacity)).status).toBe(403);
+    const me=await worker.fetch(req('v1/me'),expired);
+    expect(await me.json()).toMatchObject({userId:'user_a',entitlement:{read:true,export:true,growth:false,salesEnabled:false}});
   });
 
   it('should return CORS headers without wildcard in production', async () => {
