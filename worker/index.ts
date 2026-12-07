@@ -11,7 +11,7 @@ import { verifyToken } from '@clerk/backend';
  * - Strict rejection of mock tokens in all environments (401 Unauthorized)
  * - Networkless local token verification (0 Clerk backend calls per API request)
  * - Strict CORS allowlist (No wildcard '*' in production)
- * - Automatic schema self-healing on D1 (zero 500 errors on missing columns or check constraints)
+ * - Existing D1 schema required; no runtime DDL
  * - User isolation enforced across all tasks
  * - Cloudflare Static Assets for SPA routes
  */
@@ -169,80 +169,20 @@ export async function authenticateRequest(request: Request, env: Env): Promise<{
   }
 }
 
-/**
- * Self-healing database schema:
- * Runs seamlessly on D1 to ensure all needed columns exist,
- * removing any restrictive legacy CHECK constraints without losing data.
- */
-let schemaEnsured = false;
-
-async function ensureDbSchema(db: D1Database): Promise<void> {
-  if (schemaEnsured) return;
-
-  try {
-    // 1. Ensure tasks table exists
-    const createTasksStmt = db.prepare(`
-      CREATE TABLE IF NOT EXISTS tasks (
-        id TEXT PRIMARY KEY,
-        user_id TEXT NOT NULL,
-        project TEXT NOT NULL DEFAULT '',
-        title TEXT NOT NULL,
-        description TEXT NOT NULL DEFAULT '',
-        status TEXT NOT NULL DEFAULT 'backlog',
-        priority TEXT NOT NULL DEFAULT 'normal',
-        due_at TEXT,
-        qa_checklist TEXT NOT NULL DEFAULT '[]',
-        qa_result TEXT NOT NULL DEFAULT 'not_started',
-        qa_notes TEXT NOT NULL DEFAULT '',
-        images TEXT NOT NULL DEFAULT '[]',
-        completed_at TEXT,
-        created_at TEXT NOT NULL,
-        updated_at TEXT NOT NULL
-      )
-    `);
-    if (typeof createTasksStmt?.run === 'function') {
-      await createTasksStmt.run().catch(() => {});
-    } else if (typeof createTasksStmt?.bind === 'function') {
-      await createTasksStmt.bind().run().catch(() => {});
-    }
-
-    // 2. Safe non-destructive column additions (if table was created with an older schema)
-    const columnsToAdd = [
-      "ALTER TABLE tasks ADD COLUMN project TEXT NOT NULL DEFAULT ''",
-      "ALTER TABLE tasks ADD COLUMN qa_checklist TEXT NOT NULL DEFAULT '[]'",
-      "ALTER TABLE tasks ADD COLUMN qa_result TEXT NOT NULL DEFAULT 'not_started'",
-      "ALTER TABLE tasks ADD COLUMN qa_notes TEXT NOT NULL DEFAULT ''",
-      "ALTER TABLE tasks ADD COLUMN images TEXT NOT NULL DEFAULT '[]'",
-    ];
-
-    for (const sql of columnsToAdd) {
-      const stmt = db.prepare(sql);
-      if (typeof stmt?.run === 'function') {
-        await stmt.run().catch(() => {});
-      } else if (typeof stmt?.bind === 'function') {
-        await stmt.bind().run().catch(() => {});
-      }
-    }
-
-    // 3. Ensure indexes exist safely
-    const idx1 = db.prepare('CREATE INDEX IF NOT EXISTS idx_tasks_user_id ON tasks(user_id)');
-    if (typeof idx1?.run === 'function') {
-      await idx1.run().catch(() => {});
-    } else if (typeof idx1?.bind === 'function') {
-      await idx1.bind().run().catch(() => {});
-    }
-
-    const idx2 = db.prepare('CREATE INDEX IF NOT EXISTS idx_tasks_user_status ON tasks(user_id, status)');
-    if (typeof idx2?.run === 'function') {
-      await idx2.run().catch(() => {});
-    } else if (typeof idx2?.bind === 'function') {
-      await idx2.bind().run().catch(() => {});
-    }
-
-    schemaEnsured = true;
-  } catch (err) {
-    console.error('ensureDbSchema error:', err);
+// Runtime must not mutate schema. Existing schema is a deployment prerequisite.
+async function checkedWrite(statement: D1PreparedStatement): Promise<void> {
+  const result = await statement.run();
+  if (result?.success !== true) throw new Error('Persistence failed');
+}
+function legacyImagesAllowed(existing: unknown, proposed: unknown): boolean {
+  if (!Array.isArray(existing) || !Array.isArray(proposed)) return false;
+  const remaining = [...existing];
+  for (const item of proposed) {
+    const index = remaining.indexOf(item);
+    if (index < 0) return false;
+    remaining.splice(index,1);
   }
+  return true;
 }
 
 export default {
@@ -320,8 +260,6 @@ export default {
           if (!validPayload(kind,validatedBody)) return json({error:'Payload inválido.',code:'INVALID_PAYLOAD'},400,request);
         }
 
-        // Self-heal D1 database schema if needed (ensures zero 500 errors)
-        await ensureDbSchema(env.DB);
 
         // --- Profile Routes: /api/profile ---
         if (url.pathname === '/api/profile') {
@@ -330,37 +268,11 @@ export default {
               'SELECT * FROM profiles WHERE clerk_user_id = ?'
             )
               .bind(userId)
-              .first<ProfileRow>()
-              .catch(() => null);
+              .first<ProfileRow>();
 
             if (!profile) {
-              const now = new Date().toISOString();
-              const newProfile: ProfileRow = {
-                id: 'prof_' + crypto.randomUUID().slice(0, 12),
-                clerk_user_id: userId,
-                display_name: 'Usuário',
-                created_at: now,
-                updated_at: now,
-              };
-
-              await env.DB.prepare(
-                'CREATE TABLE IF NOT EXISTS profiles (id TEXT PRIMARY KEY, clerk_user_id TEXT NOT NULL UNIQUE, display_name TEXT NOT NULL, created_at TEXT, updated_at TEXT)'
-              ).run().catch(() => {});
-
-              await env.DB.prepare(
-                'INSERT OR IGNORE INTO profiles (id, clerk_user_id, display_name, created_at, updated_at) VALUES (?, ?, ?, ?, ?)'
-              )
-                .bind(
-                  newProfile.id,
-                  newProfile.clerk_user_id,
-                  newProfile.display_name,
-                  newProfile.created_at,
-                  newProfile.updated_at
-                )
-                .run()
-                .catch(() => {});
-
-              return json(newProfile, 200, request);
+              // Virtual default only; persisted profile creation is explicit PUT.
+              return json({id:userId,clerk_user_id:userId,display_name:'Usuário',created_at:null,updated_at:null},200,request);
             }
 
             return json(profile, 200, request);
@@ -374,30 +286,24 @@ export default {
               'SELECT * FROM profiles WHERE clerk_user_id = ?'
             )
               .bind(userId)
-              .first<ProfileRow>()
-              .catch(() => null);
+              .first<ProfileRow>();
 
             const displayName =
               body.display_name !== undefined
                 ? body.display_name
                 : existing?.display_name || 'Usuário';
 
-            await env.DB.prepare(
-              'CREATE TABLE IF NOT EXISTS profiles (id TEXT PRIMARY KEY, clerk_user_id TEXT NOT NULL UNIQUE, display_name TEXT NOT NULL, created_at TEXT, updated_at TEXT)'
-            ).run().catch(() => {});
 
             if (existing) {
-              await env.DB.prepare(
+              await checkedWrite(env.DB.prepare(
                 'UPDATE profiles SET display_name = ?, updated_at = ? WHERE clerk_user_id = ?'
               )
-                .bind(displayName, now, userId)
-                .run();
+                .bind(displayName, now, userId));
             } else {
-              await env.DB.prepare(
+              await checkedWrite(env.DB.prepare(
                 'INSERT INTO profiles (id, clerk_user_id, display_name, created_at, updated_at) VALUES (?, ?, ?, ?, ?)'
               )
-                .bind('prof_' + crypto.randomUUID().slice(0, 12), userId, displayName, now, now)
-                .run();
+                .bind('prof_' + crypto.randomUUID().slice(0, 12), userId, displayName, now, now));
             }
 
             return json(
@@ -455,10 +361,11 @@ export default {
             const qa_checklist = JSON.stringify(body.qa_checklist || []);
             const qa_result = body.qa_result || 'not_started';
             const qa_notes = body.qa_notes || '';
+            if (body.images?.length) return json({error:'Novos anexos indisponíveis.',code:'NEW_IMAGES_DISABLED'},403,request);
             const images = JSON.stringify(body.images || []);
             const completed_at = status === 'done' ? now : null;
 
-            await env.DB.prepare(
+            await checkedWrite(env.DB.prepare(
               `INSERT INTO tasks (
                 id, user_id, project, title, description, status, priority,
                 due_at, qa_checklist, qa_result, qa_notes, images, completed_at,
@@ -481,8 +388,7 @@ export default {
                 completed_at,
                 now,
                 now
-              )
-              .run();
+              ));
 
             return json(
               {
@@ -570,6 +476,8 @@ export default {
                 : existing.qa_checklist;
             const qa_result = body.qa_result !== undefined ? body.qa_result : existing.qa_result;
             const qa_notes = body.qa_notes !== undefined ? body.qa_notes : existing.qa_notes;
+            const oldImages = JSON.parse(existing.images || '[]');
+            if (body.images !== undefined && !legacyImagesAllowed(oldImages,body.images)) return json({error:'Novos anexos indisponíveis.',code:'NEW_IMAGES_DISABLED'},403,request);
             const images =
               body.images !== undefined ? JSON.stringify(body.images) : (existing.images || '[]');
 
@@ -580,7 +488,7 @@ export default {
               completed_at = null;
             }
 
-            await env.DB.prepare(
+            await checkedWrite(env.DB.prepare(
               `UPDATE tasks SET
                 project = ?, title = ?, description = ?, status = ?, priority = ?,
                 due_at = ?, qa_checklist = ?, qa_result = ?, qa_notes = ?,
@@ -602,8 +510,7 @@ export default {
                 now,
                 taskId,
                 userId
-              )
-              .run();
+              ));
 
             return json(
               {
@@ -630,9 +537,8 @@ export default {
           }
 
           if (request.method === 'DELETE') {
-            await env.DB.prepare('DELETE FROM tasks WHERE id = ? AND user_id = ?')
-              .bind(taskId, userId)
-              .run();
+            await checkedWrite(env.DB.prepare('DELETE FROM tasks WHERE id = ? AND user_id = ?')
+              .bind(taskId, userId));
 
             return json({ success: true, message: 'Tarefa removida com sucesso.' }, 200, request);
           }
@@ -647,8 +553,7 @@ export default {
               'SELECT * FROM projects WHERE user_id = ? ORDER BY created_at DESC'
             )
               .bind(userId)
-              .all<any>()
-              .catch(() => ({ results: [] }));
+              .all<any>();
             return json(results || [], 200, request);
           }
 
@@ -665,12 +570,10 @@ export default {
               updated_at: now,
             };
 
-            await env.DB.prepare(
+            await checkedWrite(env.DB.prepare(
               'INSERT INTO projects (id, user_id, name, description, archived, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)'
             )
-              .bind(newProj.id, userId, newProj.name, newProj.description, 0, now, now)
-              .run()
-              .catch(() => {});
+              .bind(newProj.id, userId, newProj.name, newProj.description, 0, now, now));
 
             return json(newProj, 201, request);
           }
@@ -685,8 +588,7 @@ export default {
               'SELECT * FROM projects WHERE id = ? AND user_id = ?'
             )
               .bind(projId, userId)
-              .first<any>()
-              .catch(() => null);
+              .first<any>();
 
             if (!row) {
               return json({ error: 'Projeto não encontrado.' }, 404, request);
@@ -700,8 +602,7 @@ export default {
               'SELECT * FROM projects WHERE id = ? AND user_id = ?'
             )
               .bind(projId, userId)
-              .first<any>()
-              .catch(() => null);
+              .first<any>();
 
             if (!existing) {
               return json({ error: 'Projeto não encontrado.' }, 404, request);
@@ -711,12 +612,10 @@ export default {
             const archived = body.archived !== undefined ? (body.archived ? 1 : 0) : existing.archived;
             const now = new Date().toISOString();
 
-            await env.DB.prepare(
+            await checkedWrite(env.DB.prepare(
               'UPDATE projects SET name = ?, description = ?, archived = ?, updated_at = ? WHERE id = ? AND user_id = ?'
             )
-              .bind(name, description, archived, now, projId, userId)
-              .run()
-              .catch(() => {});
+              .bind(name, description, archived, now, projId, userId));
 
             return json({ ...existing, name, description, archived, updated_at: now }, 200, request);
           }

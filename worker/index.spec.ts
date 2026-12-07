@@ -373,6 +373,34 @@ describe('Worker Security & Cryptographic JWT Validation', () => {
     expect((await worker.fetch(req('DELETE',{fva:[0,-1]}),dummyEnv)).status).toBe(200);
   });
 
+  it('keeps profile reads free of DDL and writes for expired accounts',async()=>{
+    const queries:string[]=[];
+    const db={prepare:(sql:string)=>{queries.push(sql);return {bind:()=>({first:async()=>null})};}};
+    const env={...dummyEnv,DB:db as any,M01_ENTITLEMENTS_JSON:JSON.stringify({user_a:{state:'expired'}})};
+    const res=await worker.fetch(new Request('http://localhost:8787/api/profile',{headers:{Authorization:'Bearer '+signedToken('user_a')}}),env);
+    expect(res.status).toBe(200);
+    expect(queries).toHaveLength(1);
+    expect(queries[0]).toMatch(/^SELECT/);
+  });
+  it('denies new images while preserving existing legacy values',async()=>{
+    const req=(path:string,method:string,body:unknown)=>new Request('http://localhost:8787/api/'+path,{method,headers:{Authorization:'Bearer '+signedToken('user_a')},body:JSON.stringify(body)});
+    expect((await worker.fetch(req('tasks','POST',{title:'Task',images:['new']}),dummyEnv)).status).toBe(403);
+    mockDbStorage.tasks.push({id:'legacy',user_id:'user_a',title:'Task',images:'["old"]',qa_checklist:'[]',status:'backlog'});
+    expect((await worker.fetch(req('tasks/legacy','PUT',{images:['old','new']}),dummyEnv)).status).toBe(403);
+    expect((await worker.fetch(req('tasks/legacy','PUT',{images:['old','old']}),dummyEnv)).status).toBe(403);
+    expect((await worker.fetch(req('tasks/legacy','PUT',{images:['old']}),dummyEnv)).status).toBe(200);
+  });
+  it('never acknowledges rejected or unsuccessful writes',async()=>{
+    for(const run of [async()=>({success:false}),async()=>{throw Error('private SQL details');}]){
+      const env={...dummyEnv,DB:{prepare:()=>({bind:()=>({run,first:async()=>null})})} as any};
+      for(const [path,method,body] of [['projects','POST',{name:'Project'}],['profile','PUT',{display_name:'Name'}],['tasks','POST',{title:'Task'}]] as const){
+        const response=await worker.fetch(new Request('http://localhost:8787/api/'+path,{method,headers:{Authorization:'Bearer '+signedToken('user_a')},body:JSON.stringify(body)}),env);
+        expect(response.status).toBe(500);
+        expect(await response.json()).toEqual({error:'Erro interno ao processar a requisição.',code:'INTERNAL_ERROR'});
+      }
+    }
+  });
+
   it('should return CORS headers without wildcard in production', async () => {
     const req = new Request('https://todo-pro.botanstudio.workers.dev/api/health', {
       headers: { Origin: 'https://todo-pro.botanstudio.workers.dev' },
