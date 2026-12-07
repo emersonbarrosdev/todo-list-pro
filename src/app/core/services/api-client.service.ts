@@ -35,6 +35,8 @@ export class ApiClientService {
     const kind = payloadKind(method, cleanEndpoint.split('?')[0]);
     if (kind && !validPayload(kind, body)) throw new Error('Payload inválido.');
 
+    const publicHealth = method === 'GET' && cleanEndpoint === '/health';
+    if (options?.skipAuth && !publicHealth) throw new Error('Não autorizado ou sessão expirada. Faça login novamente.');
     const token = options?.skipAuth ? null : await this.auth.getToken();
 
     if ((!token && !options?.skipAuth) || token?.startsWith('mock_token_')) {
@@ -46,6 +48,7 @@ export class ApiClientService {
       ...(options?.headers || {}),
     };
 
+    for (const name of Object.keys(headers)) if (name.toLowerCase() === 'authorization') delete headers[name];
     if (token) {
       headers['Authorization'] = `Bearer ${token}`;
     }
@@ -76,15 +79,19 @@ export class ApiClientService {
     }
 
     if (!res.ok) {
+      const messages: Record<string,string> = {
+        INVALID_PAYLOAD:'Payload inválido.',
+        ENTITLEMENT_REQUIRED:'Acesso indisponível.',
+        GROWTH_NOT_AUTHORIZED:'Alteração indisponível.',
+        REAUTH_REQUIRED:'Confirme sua autenticação novamente.',
+        NEW_IMAGES_DISABLED:'Novos anexos indisponíveis.',
+        RATE_LIMIT_UNAVAILABLE:'Proteção temporariamente indisponível.',
+      };
       let errMsg = 'Erro ao processar a requisição no servidor.';
       try {
-        const errorData = await res.json();
-        if (errorData?.error && typeof errorData.error === 'string') {
-          errMsg = errorData.error;
-        }
-      } catch {
-        // ignore JSON parse failure
-      }
+        const data = await res.json();
+        if (typeof data?.code === 'string' && Object.hasOwn(messages,data.code)) errMsg = messages[data.code];
+      } catch { /* never expose arbitrary response content */ }
       throw new Error(errMsg);
     }
 

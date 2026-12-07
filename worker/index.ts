@@ -272,7 +272,7 @@ export default {
 
             if (!profile) {
               // Virtual default only; persisted profile creation is explicit PUT.
-              return json({id:userId,clerk_user_id:userId,display_name:'Usuário',created_at:null,updated_at:null},200,request);
+              return json({id:userId,clerk_user_id:userId,display_name:'Usuário'},200,request);
             }
 
             return json(profile, 200, request);
@@ -537,6 +537,8 @@ export default {
           }
 
           if (request.method === 'DELETE') {
+            const owned = await env.DB.prepare('SELECT * FROM tasks WHERE id = ? AND user_id = ?').bind(taskId,userId).first<TaskRow>();
+            if (!owned) return json({error:'Tarefa não encontrada.',code:'NOT_FOUND'},404,request);
             await checkedWrite(env.DB.prepare('DELETE FROM tasks WHERE id = ? AND user_id = ?')
               .bind(taskId, userId));
 

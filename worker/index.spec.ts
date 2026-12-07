@@ -370,6 +370,7 @@ describe('Worker Security & Cryptographic JWT Validation', () => {
       expect(response.status).toBe(403);
       expect(await response.json()).toMatchObject({code:'REAUTH_REQUIRED'});
     }
+    mockDbStorage.tasks.push({id:'fixture',user_id:'user_a'});
     expect((await worker.fetch(req('DELETE',{fva:[0,-1]}),dummyEnv)).status).toBe(200);
   });
 
@@ -399,6 +400,15 @@ describe('Worker Security & Cryptographic JWT Validation', () => {
         expect(await response.json()).toEqual({error:'Erro interno ao processar a requisição.',code:'INTERNAL_ERROR'});
       }
     }
+  });
+
+  it('does not acknowledge cross-owner deletion and preserves the owned task',async()=>{
+    mockDbStorage.tasks.push({id:'owned',user_id:'user_a'});
+    const req=(sub:string)=>new Request('http://localhost:8787/api/tasks/owned',{method:'DELETE',headers:{Authorization:'Bearer '+signedToken(sub)}});
+    expect((await worker.fetch(req('user_b'),dummyEnv)).status).toBe(404);
+    expect(mockDbStorage.tasks).toHaveLength(1);
+    expect((await worker.fetch(req('user_a'),dummyEnv)).status).toBe(200);
+    expect(mockDbStorage.tasks).toHaveLength(0);
   });
 
   it('should return CORS headers without wildcard in production', async () => {
