@@ -70,7 +70,35 @@ Escopo de QA: testes defensivos de comportamento esperado por API/UI, em ambient
 | PRIV-01 | Acessar sem aceite, recusar/aceitar/revogar, usar demo e conferir saídas de rede e armazenamento. | Sem rastreador opcional sem autorização e sem tráfego de Clerk/D1 para a demo. Dados observados coincidem com a política e a ficha da loja. |
 | PRIV-02 | Exportar e pedir exclusão com conta própria, repetir pedido, simular falha de provedor e restaurar backup sintético. | Exportação só da conta; reprocessamento idempotente; falha visível; política de retenção aplicada inclusive no restore, sem reexpor conta ou registros apagados indevidamente. |
 
-## 6. Evidências e critério de bloqueio
+## 6. Aceites granulares — interrupções, coleta e direitos
+
+Cada linha abaixo é uma verificação distinta, ainda que compartilhe o mesmo roteiro ou fixture da matriz anterior. Preencher inventário e evidências sem registrar conteúdo pessoal. Onde o recurso estiver fora do escopo, provar a ausência em UI, permissões e/ou rede conforme aplicável e manter o caso de comportamento para o módulo que o habilitar.
+
+| ID | Verificação | Aceite |
+|---|---|---|
+| MOB-01 | Trocar de app durante exportação ou transferência de um arquivo legado de teste. | Ao voltar, estado correto; arquivo completo ou erro com tentativa explícita; nunca duplicar. Confirmar que upload novo está indisponível. |
+| MOB-02 | Bloquear a tela durante operação ativa; checar se existe produção de vídeo. | Na exportação existente, recuperação conforme a capacidade real da plataforma. Sem produção de vídeo no escopo: registrar não aplicável à gravação e comprovar que nenhum fluxo ou SDK a inicia. |
+| MOB-03 | Ativar economia de bateria durante trabalho pendente. | O app não perde fila nem promete tarefa em segundo plano. Ao retornar e recuperar conectividade, retoma ou explica por que não pode. |
+| MOB-04 | Disparar alarme de teste com edição não concluída. | Rascunho preservado; nenhum clique ou confirmação automática no retorno. |
+| MOB-05 | Abrir e fechar a central de controle durante formulário e ação sensível. | Volta ao mesmo contexto; a ação sensível ainda exige confirmação deliberada. |
+| MOB-06 | Notificação do sistema sobre botão de salvar, cancelar ou comprar. | Não dispara a ação por baixo da sobreposição; quando o usuário volta, a interface reflete o estado real. |
+| DAD-01 | Para cada campo e evento, comparar formulário, payload, schema, fila local, telemetria e integração com o inventário. | Cada dado observado tem finalidade, base legal, origem, acesso, destino e prazo definidos; bloquear campos extras e coleta sem justificativa. Incluir e-mail, tarefas, projetos, perfil, cache, logs e identificadores de compra, quando usados. |
+| DAD-02 | Navegar, usar demo, entrar com conta sintética, criar/editar tarefas e provocar erros previsíveis; conferir destinos e SDKs. | Não há terceiro não declarado, nem envio de e-mail, título, descrição, token ou identificadores desnecessários. Demo não usa autenticação, banco remoto ou dados reais. |
+| DAD-03 | Recusar e aceitar cookies por categoria, revogar e religar sessão. | Opcionais, se aprovados, só rodam após o aceite correspondente; rejeição e revogação impedem novos envios. Sem opcionais, comprovar ausência de rastreamento e de banner desnecessário. |
+| DAD-04 | Conferir privacidade, aviso de cookies, termos e ficha Data Safety lado a lado com a versão testada. | Textos públicos acessíveis e coerentes com a coleta, terceiros, retenção, transferências aplicáveis, canal de direitos e práticas reais. Nenhuma afirmação genérica de ausência de coleta sem evidência. |
+| DAD-05 | Testar captura de e-mail para login/recibo e, separadamente, newsletter se aprovada. | Consentimento de marketing separado e desmarcado quando usado, opt-in verificável e descadastro funcional. Sem newsletter no lançamento, provar que conta/recibo não inscrevem a pessoa em marketing. |
+| DAD-06 | Solicitar acesso/correção/exportação com conta fictícia e conferir o canal de atendimento. | Requisição autenticada, registro de recebimento e resposta rastreável; exportação só com dados da própria conta e sem chaves; endereço do canal publicado e testado. |
+| DAD-07 | Pedir exclusão dentro e fora do app, simular prazo de retenção e restaurar backup em ambiente de teste. | Solicitação acessível pelos dois caminhos quando exigido pela Play; apagar/segregar conforme política e obrigação aplicável; não reintegrar dados já eliminados ao restaurar backup. |
+| DAD-08 | Verificar conteúdo privado, opções de publicação e canal de denúncia se exposição pública surgir no futuro. | Nesta versão, sem publicação pública de tarefas e sem upload novo. Se aprovado no futuro, fluxo de denúncia com responsável, análise, registro e cumprimento da política; não confiar só em cláusula. |
+| DAD-09 | Indisponibilidade ou quota de um serviço; simular incidente com dados fictícios. | Sem perda silenciosa nem mudança para plano pago. Preservar rascunhos, limitar crescimento com segurança e ensaiar: triagem, contenção, registro de data, avaliação de risco e decisão sobre comunicação ao titular e à ANPD nos prazos aplicáveis. Não fazer comunicação externa durante um exercício. |
+| CON-01 | Revisar identificação do fornecedor e suporte antes de qualquer oferta real. | Pessoa física identificada conforme orientação aplicável e revisão humana; contato funcional e endereço adequado. Não inventar CNPJ nem publicar dados pessoais no repositório. |
+| CON-02 | Jornada de checkout: escolher cada meio disponível e inspecionar antes de confirmar e na confirmação. | Preço total R$ 7,99/mês, modalidade e eventual renovação automática claros. Meio não suportado fica oculto; Pix avulso nunca aparece como recorrente. |
+| CON-03 | Encontrar e efetuar cancelamento em cada canal, com compra em sandbox. | Acesso direto ao gerenciamento, confirmação e data de fim; sem nova renovação; não apagar tarefas ao cancelar. |
+| CON-04 | Solicitar arrependimento pelo meio da contratação, com falha simulada e posterior sucesso. | FAQ aponta para um caminho real; confirmar recebimento, encaminhar estorno e mostrar o estado correto. Cancelar renovação não equivale a reembolsar. |
+
+Fonte de incidente: [Regulamento de Comunicação de Incidente da ANPD](https://www.gov.br/anpd/pt-br/assuntos/incidente-de-seguranca). Confirmar enquadramento e prazos aplicáveis antes de operacionalizar; não presumir prazo em dobro nem isenção por ser operação pequena.
+
+## 7. Evidências e critério de bloqueio
 
 - **CI:** testes de contrato/API, persistência, segurança negativa, integração e e2e Web; verificação de configuração de preço, dados são fictícios, verificação de segredos em artefatos, auditoria de dependências e licenças. Reusar os runners existentes e adicionar verificações no módulo autorizado; não trocar testes por checagem textual.
 - **Manual independente:** Web e Android físico, artefato/hash, SO e navegador, conta sintética, interrupções, compra em sandbox e jornada de suporte. Não promover o build com sessão incompatível, dados cruzados, perda de conteúdo, cobrança indevida, requisito crítico sem evidência ou defeito corrigível conhecido no escopo. Não confundir emulação ou mock com validação de aparelho ou provedor.
